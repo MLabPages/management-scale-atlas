@@ -1,8 +1,21 @@
 # Current state
 
-最終更新: 2026-11-28
+最終更新: 2026-11-29
 
 アプリと開発ツールのソースコードに [MIT License](../LICENSE) を適用した。尺度データと転載項目については [README のライセンス欄](../README.md#ライセンス) を参照。
+
+## v0.147.0 の追加（コンフリクト・インテリジェント・リーダーシップ CIQ-L、UWES-9・BAT-12 の使用研究）
+
+- 171概念・224尺度・271使用研究・107選択ガイド・16関係。概念は170から171。尺度は223から224。使用研究は269から271。選択ガイドは106から107（新概念に選択ガイド1件を既存の流儀どおり追加）。関係は16のまま。`meta.version` は `0.147.0`。`meta.updated` は 2026-11-29。`meta.scope` は `171概念・224尺度`。開発論文は使用研究に入れない。機能用とデータ用で版を分けない。`app.js`、`items.js`、`index.html`、CSS、`relations.js`、`relation-model.js`、`verify-data.mjs` は変えていない。項目本文は載せていない（14尺度・160項目のまま）。
+- 概念 `conflict-intelligent-leadership`（コンフリクト・インテリジェント・リーダーシップ）と尺度 `phan-ciql-18`（CIQ-L）を追加した。分野は「組織行動・人的資源」。変革型リーダーシップ、虐待的監督、心理的安全性、リーダー・メンバー交換関係、ワーク・エンゲイジメントとは別概念であり、得点は合算しない。`relatedConcepts` は存在する `transformational-leadership`、`abusive-supervision`、`psychological-safety`、`leader-member-exchange`、`work-engagement`。相手側への逆リンクは足していない。関係レコードは追加していない。既存概念への caution 追記はしていない。
+- CIQ-L は Phan、Coleman、Ojo（2026）。Frontiers in Organizational Psychology, 4, 1777594。DOI `10.3389/forgp.2026.1777594`。`sourceUrl` は DOI のみ。Crossref で著者 Lan H. Phan、Peter T. Coleman、Vivian Ojo、題名、4巻、issued 2026-05-28、license CC BY 4.0 が一致。原典の略称は CIQ-L。18項目・3次元（Stabilizing Presence 8、Contextual-Strategic Alignment 7、Conflict-Positive Framing 3。件数は Table 1）。過去6か月の頻度5件法（1＝Never～5＝Always）。逆転なし。理論の AESOPR 6次元と Empirically 残った3因子は一致しない。第2因子は Context-Strategic Alignment／Contextual Strategic Alignment／Contextual–Strategic Alignment、第3因子は Conflict-Positive Framing／Conflict-Positive Orientation が本文に並存。寄せない。Table 1（EFA n1=246）の α：0.92／0.90／0.78（ω 0.94／0.92／0.79）。全体 α の記載はない。バイファクターは一般因子の解釈を支持（ECV 83.71%）。Study 1 Time 1 N=496（n1=246／n2=250）、Study 2 N=314。`usagePermission` は `unknown`。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。`itemPublicationStatus` は `source-open`。Table 1 に項目がある。転載しない。`items` は空。`usageStudies` は空。`japaneseVersionStatus` は `unconfirmed`。`verifiedAt` は 2026-11-29。
+- UWES-9（`uwes-9`）の使用研究は既存の後ろに1件追加（計5件）。旗艦の7件法（0–6）・9項目平均・日本語 `validated` は変えていない。尺度の `verifiedAt` は 2026-11-29。
+- Kulisz & Wontorczyk（2026）。Frontiers in Public Health。DOI `10.3389/fpubh.2026.1755139`。`url` は DOI のみ。Crossref で著者 Michał Kulisz、Antoni Wontorczyk、題名、issued 2026-03-16、license CC BY 4.0 が一致。国外就労のポーランド人移民労働者。最終 N=388。Szabowska-Walaszczyk らのポーランド語版 UWES-9。7件法（0＝never～6＝always/every day）。この標本の全体 α＝0.92。開発者は著者に含まれない。検証研究ではない。
+- BAT-12（`hadzibajramovic-bat-12`）の使用研究は1件から2件。既存の Kleine ら（2026）は残し、その後ろに同じ論文を追加した。旗艦の responseFormat・usagePermission・日本語 unconfirmed・開発論文の PSI は変えていない。尺度の `verifiedAt` は 2026-11-29。
+- 同じ Kulisz & Wontorczyk（2026）。本文は shortened BAT-C（4下位尺度×各3＝12）。5件法（1＝never～5＝always）。ポーランド語版。この標本の全体 α＝0.95、下位尺度 α＝0.83–0.92。開発者は著者に含まれない。検証研究ではない。
+- 日本語の検証済みは28のまま。関連版は14のまま。未確認は148から149（追加した CIQ-L が `unconfirmed`）。日本語使用例は18のまま。言語的妥当性確認は2、翻訳・因子構造等の検討は5、日本語で独自開発は7、開発論文内の日本語検証は1のまま。登録版そのものが3・4項目の尺度は32のまま（CIQ-L は18項目）。使用研究側の3・4項目は29のまま（追加は9項目と12項目。UWES-9／BAT-12 には既に同項目数の旗艦と使用がある）。
+- 次回候補は AE-24・GWQ-12・WRCQ・CLS-27・LTCB-15・OHBI-17・SAIACE-16・CIQ-L の使用研究、GAIL（根拠が揃えば）。
+- 見送りは、GAIL（次元別 Cronbach α が開発標本で閉じない）、food brand personality（Fair vs Rugged・回答形式が閉じない）、DES Li Frontiers（Hosany 2015 引用・α 不記載／CR）、Alshammari UWES（方法の9項目と SEM 表の8負荷が食い違う）、GWQ-12 Atta JAN（paywall／指定 HOLD）、QQS 適応＝検証研究、AE-24・WRCQ・LTCB-15・CLS-27・OHBI-17・SAIACE の適格な独立使用（未確認または指定 HOLD）、QF、TAI の usagePermission、α 不記載の使用研究、ATAI 日本語版、OSA トルコ語版、Li OSAT。`items.js` は変えていない。確認は [2026-11-29ログ](dev/logs/2026-11-29-ciql-uwes-bat.md)。
 
 ## v0.146.0 の追加（組織健康行動 OHBI-17、OSA-18・DES-15 の使用研究）
 
