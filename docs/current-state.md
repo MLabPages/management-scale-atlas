@@ -1,8 +1,19 @@
 # Current state
 
-最終更新: 2026-11-29
+最終更新: 2026-11-30
 
 アプリと開発ツールのソースコードに [MIT License](../LICENSE) を適用した。尺度データと転載項目については [README のライセンス欄](../README.md#ライセンス) を参照。
+
+## v0.148.0 の追加（両利きのジョブ・クラフティング AJC-41、Colquitt OJ の使用研究）
+
+- 171概念・225尺度・272使用研究・107選択ガイド・16関係。概念は171のまま。尺度は224から225。使用研究は271から272。選択ガイドは107のまま（既存概念への尺度追加のため選択ガイドは足さない。慣例は新概念追加時に1件）。関係は16のまま。`meta.version` は `0.148.0`。`meta.updated` は 2026-11-30。`meta.scope` は `171概念・225尺度`。開発論文は使用研究に入れない。機能用とデータ用で版を分けない。`app.js`、`items.js`、`index.html`、CSS、`relations.js`、`relation-model.js`、`verify-data.mjs` は変えていない。項目本文は載せていない（14尺度・160項目のまま）。
+- 既存概念 `job-crafting`（ジョブ・クラフティング）に尺度 `dai-ajc-41`（AJC-41）を追加した。新概念は作らない。分野は「組織行動・人的資源」。既存 JCS（Tims ら）とは理論枠・得点化が異なり、合算しない。`relatedConcepts` は変えていない。関係レコードは追加していない。既存概念への caution 追記はしていない。選択ガイドは足していない。
+- AJC-41 は Dai、Wang、Tims、Guan、Yu（2026）。Frontiers in Psychology, 17, 1767375。DOI `10.3389/fpsyg.2026.1767375`。`sourceUrl` は DOI のみ。Crossref で著者 Yiming Dai、Wenjin Wang、Maria Tims、Xiaoyu Guan、Haibo Yu、題名、17巻、article 1767375、issued 2026-05-01、license CC BY 4.0 が一致。原典の略称は AJC。アトラス側の表示略称は AJC-41（項目数を付記）。日本語の説明では「両利きのジョブ・クラフティング（促進志向・予防志向）」と併記。41項目・10次元（促進志向 Pro-SC 5、Pro-CC 4、Pro-TC 4、Pro-EC 3、Pro-RC 3＝計19／予防志向 Pre-EC 5、Pre-SC 5、Pre-TC 4、Pre-CC 4、Pre-RC 4＝計22）。二次因子は促進志向・予防志向。5件法（1＝strongly disagree～5＝strongly agree）。現在または過去の仕事行動。逆転項目の記載なし。得点は促進・予防の各下位尺度平均。両利き性は差（ProJC−PreJC）と積（ProJC×PreJC）。EFA（Sample 1.2, N=344）の10因子 α .68～.87。CFA（Sample 1.3, N=461）α .720（Pre-RC）～.869（Pro-SC）。Study 2（N=387）α .628（Pre-EC）～.803（Pro-SC）、全体 α .831。再検査（24日）r 促進 .543・予防 .502。適合度は弱め：Sample 1.3 の二次10因子モデル χ2/df 2.354、CFI .852、TLI .842、NFI .769、RMSEA .054。Study 2 では CFI .793、TLI .779、RMSEA .068。著者は acceptable と記載しているが CFI/TLI は慣例的基準 .90 未満であることを事実として注記。標本は中国。Study 1 合計 1,424（自由記述 MBA/MPA 有効118、EFA 344、CFA 461）、Study 2 国有企業 N=387。共著者に既存 JCS（`job-crafting-scale-tims`）の開発者 Maria Tims が含まれる。`usagePermission` は `unknown`。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。`itemPublicationStatus` は `source-open`。Appendix A に項目がある。転載しない。`items` は空。`usageStudies` は空。`japaneseVersionStatus` は `unconfirmed`。`verifiedAt` は 2026-11-30。
+- Colquitt OJ Scale（`colquitt-organizational-justice-scale`）の使用研究は0件から1件。旗艦の5件法・20項目・japaneseVersionStatus（related-version）は変えていない。尺度の `verifiedAt` は 2026-11-30。
+- Nantamu、Grazi、Cromie（2025）。Leadership in Health Services, 38(5), 16–34。DOI `10.1108/LHS-05-2024-0048`。`url` は DOI のみ。Crossref で著者 Simon Nantamu、Adele Grazi、Sam Cromie、題名、issued 2025-03-04、license CC BY 4.0 が一致。ウガンダの公立地域中核病院13施設の医療従事者。最終 N=355（看護師・助産師166、医師15、臨床オフィサー61、その他113）。横断調査。紙の自記式。Colquitt（2001）の20項目・4下位尺度（手続7・分配4・対人4・情報5）。本文の回答形式は「5-point Likert-type scale, 1 (Very often) to 5 (Rarely)」。原典の anchors（to a small extent～to a large extent）と異なり、同論文の SLS の記載と同じ文言。本文記載どおりに記録し、寄せない。例示項目は上司に向けた文言に改変されている。この標本の全体 α＝0.95（下位尺度別 α の記載なし）。合計得点として分析（平均 3.552, SD 0.729）。サーバント・リーダーシップとの r＝0.678。論文は SLS（Van Dierendonck & Nuijten 2011）の検証研究であり、Colquitt 尺度にとっては検証ではなく使用。Colquitt は著者に含まれない。言語は本文に明記なし。
+- 日本語の検証済みは28のまま。関連版は14のまま。未確認は149から150（追加した AJC-41 が `unconfirmed`）。日本語使用例は18のまま。言語的妥当性確認は2、翻訳・因子構造等の検討は5、日本語で独自開発は7、開発論文内の日本語検証は1のまま。登録版そのものが3・4項目の尺度は32のまま（AJC-41 は41項目）。使用研究側の3・4項目は29のまま（追加は20項目。Colquitt には既に20項目の旗艦がある）。
+- 次回候補は AE-24・WRCQ・LTCB-15・CLS-27・OHBI-17・CIQ-L・SAIACE-16・AJC-41 の使用研究、Colquitt OJ の下位尺度別 α を報告する使用研究、JSS・TCM など使用研究0件の定番尺度の厚み付け、GAIL（根拠が揃えば）。
+- 見送りは、GWQ-12 の使用研究候補（ペルシャ語版・韓国語版 Asian Nursing Research 2026・パキスタン看護師版など。いずれも検証研究で使用研究に数えられない）、既存 HOLD（QF 静かな解雇、α不記載使用研究の扱い、TAI 許諾表記、GAIL など）。`items.js` は変えていない。確認は [2026-11-30ログ](dev/logs/2026-11-30-ajc-colquitt.md)。
 
 ## v0.147.0 の追加（コンフリクト・インテリジェント・リーダーシップ CIQ-L、UWES-9・BAT-12 の使用研究）
 
