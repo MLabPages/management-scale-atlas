@@ -1,8 +1,20 @@
 # Current state
 
-最終更新: 2026-12-01
+最終更新: 2026-12-02
 
 アプリと開発ツールのソースコードに [MIT License](../LICENSE) を適用した。尺度データと転載項目については [README のライセンス欄](../README.md#ライセンス) を参照。
+
+## v0.150.0 の追加（デジタル・リーダーシップ DLS-CN、FSS の使用研究）
+
+- 173概念・227尺度・276使用研究・109選択ガイド・16関係。概念は172から173。尺度は226から227。使用研究は274から276。選択ガイドは108から109（新概念に選択ガイド1件を既存の流儀どおり追加）。関係は16のまま。`meta.version` は `0.150.0`。`meta.updated` は 2026-12-02。`meta.scope` は `173概念・227尺度`。開発論文は使用研究に入れない。機能用とデータ用で版を分けない。`app.js`、`items.js`、`index.html`、CSS、`relations.js`、`relation-model.js`、`verify-data.mjs` は変えていない。項目本文は載せていない（14尺度・160項目のまま）。
+- 概念 `digital-leadership-clinical-nurses`（デジタル・リーダーシップ（臨床看護師））と尺度 `lee-jung-dls-cn-29`（DLS-CN）を追加した。分野は「組織行動・人的資源」。一般企業向けのデジタル・リーダーシップ尺度、看護管理者のケアリング・リーダーシップ、AIリテラシー、変革型リーダーシップとは別概念であり、得点は合算しない。`relatedConcepts` は存在する `ai-literacy`、`caring-leadership`、`transformational-leadership`。相手側への逆リンクは足していない。関係レコードは追加していない。既存概念への caution 追記はしていない。
+- DLS-CN は Lee & Jung（2026）。JMIR Nursing, 9, e82101。DOI `10.2196/82101`。`sourceUrl` は DOI のみ。Crossref で著者 Ji-Hyeon Lee、Sun-Young Jung、題名、9巻、e82101、issued 2026-06-22 が一致。PMC 表示の license は CC BY 4.0。原典の略称は DLS-CN。29項目・4次元（Ability to use digital technology 8、Digital safety management 5、Digital collaboration mindset 8、Organizational influence 8。件数は最終 Table 5）。5件法（両端の語は本文に明記なし。合計得点の範囲29–145から各項目1–5採点とは読める）。逆転なし。旗艦の係数αは全体 0.95、次元別 0.88／0.78／0.86／0.87（N=446 を EFA 223／CFA 223 に分割したうえでの信頼性。本文は29項目の信頼性として記載）。CFA：Table 2 は χ²=661.64、df=371、χ²/df=1.78、CFI=0.91、RMSEA=0.06、SRMR=0.5。本文は SRMR を 0.05 とも書く。一方に寄せない。弁別妥当性は著者自身が十分には満たさないと記載。EFA の累積分散 56.9%。標本は韓国の三次・総合病院の臨床看護師（直接ケア、経験1年以上）。実施言語は本文に明記なし。`usagePermission` は `unknown`。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。`itemPublicationStatus` は `source-open`。Table 5 に項目がある。転載しない。`items` は空。`usageStudies` は空。`japaneseVersionStatus` は `unconfirmed`。`verifiedAt` は 2026-12-02。
+- FSS（`flow-state-scale`）の使用研究は0件から2件（従来は systematic-review-count の usageEvidence のみ）。旗艦の36項目・5件法・日本語 translation-study・`usagePermission`（unknown）は変えていない。尺度の `verifiedAt` は 2026-12-02。
+- Domínguez-González、Reigal、Morales-Sánchez、Hernández-Mendo（2024）。Sports, 12(1), 20。DOI `10.3390/sports12010020`。`url` は DOI のみ。Crossref で著者4名・題名・issued 2024-01-08、license CC BY 4.0 が一致。スペイン・マラガ州のユースサッカー選手 N=328。Jackson & Marsh（1996）のフル36項目・9因子。5件法（1＝Strongly Disagree～5＝Strongly Agree）。この標本の次元別 α は 0.73–0.82。全体 α の記載はない。実施言語は本文に明記なし。開発者は著者に含まれない。検証研究ではない。
+- Albo、Dahan、Horovitz、Peleg、Ben-Shachar、Sciaky-Tamir（2025）。Frontiers in Global Women's Health, 6, 1599885。DOI `10.3389/fgwh.2025.1599885`。`url` は DOI のみ。Crossref で著者6名・題名・issued 2025-07-15、license CC BY 4.0 が一致。イスラエル北部の医療センター。最終 N=126。出産後72時間以内の回顧。フル36項目。5件法（両端の語は本文に明記なし。合計36–180）。この標本の全体 α＝0.944。次元別 α の記載はない。実施言語は本文に明記なし。開発者は著者に含まれない。検証研究ではない。
+- 日本語の検証済みは28のまま。関連版は14のまま。未確認は151から152（追加した DLS-CN が `unconfirmed`）。日本語使用例は18のまま。言語的妥当性確認は2、翻訳・因子構造等の検討は5、日本語で独自開発は7、開発論文内の日本語検証は1のまま。登録版そのものが3・4項目の尺度は32のまま（DLS-CN は29項目）。使用研究側の3・4項目は29のまま（追加は36項目×2。FSS には既に36項目の旗艦がある）。
+- 次回候補は AE-24・WRCQ・LTCB-15・CLS-27・OHBI-17・CIQ-L・SAIACE-16・AJC-41・LLAS の使用研究、Colquitt OJ の下位尺度別 α、SPOS-36・MLQ-5X など使用研究0件の定番尺度の厚み付け、GAIL（根拠が揃えば）。
+- 見送りは、RESD-W（DOI `10.3389/fpsyt.2025.1571324`。Table 1 の因子名と AIB／CIB の対応が本文で入れ替わって読めるため、次元ラベルを閉じきれず今回見送り）、CLS-27 の Zhang ら BMC Nursing 2024（開発者共著のため使用研究にしない・前回どおり）、SPOS-36 のフル36項目の独立使用（適格な本文が今回見つからず）、MLQ-5X（商用・短縮・改変が多く適格なフル通例45項目の独立使用を今回確定できず）、GAIL・QF・TAI 許諾表記・GWQ-12 検証研究・OSA トルコ語版／OSAT・DES Li・Alshammari UWES・TCM Nguyen Ngoc・RRMQ・Nyrhinen など既存 HOLD。`items.js` は変えていない。確認は [2026-12-02ログ](dev/logs/2026-12-02-dls-cn-fss.md)。
 
 ## v0.149.0 の追加（リーダーシップ学習アジリティ LLAS、JSS・TCM の使用研究）
 
