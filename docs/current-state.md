@@ -1,8 +1,17 @@
 # Current state
 
-最終更新: 2026-12-02
+最終更新: 2026-12-03
 
 アプリと開発ツールのソースコードに [MIT License](../LICENSE) を適用した。尺度データと転載項目については [README のライセンス欄](../README.md#ライセンス) を参照。
+
+## v0.151.0 の追加（AIによる職業代替リスク知覚 ORRP）
+
+- 174概念・228尺度・276使用研究・110選択ガイド・16関係。概念は173から174。尺度は227から228。使用研究は276のまま。選択ガイドは109から110（新概念に選択ガイド1件を既存の流儀どおり追加）。関係は16のまま。`meta.version` は `0.151.0`。`meta.updated` は 2026-12-03。`meta.scope` は `174概念・228尺度`。開発論文は使用研究に入れない。機能用とデータ用で版を分けない。`app.js`、`items.js`、`index.html`、CSS、`relations.js`、`relation-model.js`、`verify-data.mjs` は変えていない。項目本文は載せていない（14尺度・160項目のまま）。
+- 概念 `ai-occupational-replacement-risk-perception`（AIによる職業代替リスク知覚）と尺度 `yang-orrp-6`（ORRP）を追加した。分野は「組織行動・人的資源」。定義は「自分の職業の中核的な業務がAIに置き換えられる可能性と、置き換えられた場合の自分への帰結の深刻さについての従業員の主観的評価」。TAI、AIAS-21 の Job replacement、雇用不安とは別概念であり、得点は合算しない。`relatedConcepts` は存在する `perceived-ai-threat`、`job-insecurity`、`meaningful-work`、`ai-anxiety`、`attitudes-toward-ai-at-work`。相手側への逆リンクは足していない。関係レコードは追加していない。既存概念への caution 追記はしていない。
+- ORRP は Yang（2026）。Frontiers in Psychology, 17, 1922666。DOI `10.3389/fpsyg.2026.1922666`。`sourceUrl` は DOI のみ。Crossref で単著者 Hui Yang、題名、17巻、article 1922666、issued 2026-10-13、license CC BY 4.0 が一致。受理 2026-09-21、公開 2026-10-13。所属 East China Normal University（中国）。表示略称 ORRP は原典 Study 2 の表の変数略称で、尺度の正式名ではない。6項目・2次元（発生の可能性 Likelihood 3、帰結の深刻さ Severity 3）。5件法（1＝very unlikely～5＝very likely。表1注で全6項目に適用）。逆転なし（当初8項目のうち逆転2項目は CITC<.40 で削除）。Wilson ほか 2019、Brougham & Haar 2020、Wilczek ほか 2025、Wissing & Reinhard 2018 からの翻案。専門家8名の内容確認（関連性平均 4.15／4.03、rwg .86／.82）。Study 1（N=387、国・職種・実施言語は本文に記載なし）：EFA KMO .80、2因子累積説明率 80.55%。α 可能性 .91・深刻さ .83（全体αなし）。CR/AVE .91/.78、.84/.65。CFA χ²=18.07, df=8, GFI=.98, TLI=.98, RFI=.97, RMSEA=.05。Study 2（独立標本 N=443、中国、3波・4週間隔、勤続1年以上のフルタイム従業員、6職業区分）：α 可能性 .84・深刻さ .83・全体 .86、CR .85・AVE .55。2因子 CFA 報告値 χ²=140.21, df=8, CFI=.93, RMSEA=.05。χ²・df・N から計算すると RMSEA は約 .19 で報告値と合わないことを notes に注記し、寄せない。項目は英語で掲載、実施言語は本文に明記なし。`usagePermission` は `unknown`。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。`itemPublicationStatus` は `source-open`。原典に項目がある。転載しない。`items` は空。`usageStudies` は空。`japaneseVersionStatus` は `unconfirmed`。`verifiedAt` は 2026-12-03。
+- 日本語の検証済みは28のまま。関連版は14のまま。未確認は152から153（追加した ORRP が `unconfirmed`）。日本語使用例は18のまま。言語的妥当性確認は2、翻訳・因子構造等の検討は5、日本語で独自開発は7、開発論文内の日本語検証は1のまま。登録版そのものが3・4項目の尺度は32のまま（ORRP は6項目）。使用研究側の3・4項目は29のまま。
+- 次回候補は AE-24・WRCQ・LTCB-15・CLS-27・OHBI-17・CIQ-L・SAIACE-16・AJC-41・LLAS・DLS-CN・ORRP の使用研究、Colquitt OJ の下位尺度別 α、SPOS-36・MLQ-5X など使用研究0件の定番尺度の厚み付け、GAIL（根拠が揃えば）。
+- 見送りは、MLQ-5X 使用研究 Long & Sochalski 2025（BMC Nursing 24:1049, DOI 10.1186/s12912-025-03665-x。本研究自身の α が記載なし。α 不記載の使用研究の扱いはユーザー判断待ちのため保留）、MLQ-5X Gregoriou ほか 2025（ギリシャ語版の出典追跡不可・下位尺度αなし）、LLAS Mahmood & Fatima 2026（5件法→7件法に変更）、GWQ-12 Moisoglou 2025（別尺度 GWS を使用）、TAI Zhu 2026（TAI と AIAS の混合翻案）、OHBI-17（測定に使う独立研究なし）。既存 HOLD は変更しない。`items.js` は変えていない。確認は [2026-12-03ログ](dev/logs/2026-12-03-orrp.md)。
 
 ## v0.150.0 の追加（デジタル・リーダーシップ DLS-CN、FSS の使用研究）
 
