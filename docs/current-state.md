@@ -1,8 +1,21 @@
 # Current state
 
-最終更新: 2026-12-03
+最終更新: 2026-12-04
 
 アプリと開発ツールのソースコードに [MIT License](../LICENSE) を適用した。尺度データと転載項目については [README のライセンス欄](../README.md#ライセンス) を参照。
+
+## v0.152.0 の追加（職場の内巻に対する態度 WIAS、WFCS-18・WDS-19 の使用研究）
+
+- 175概念・229尺度・278使用研究・111選択ガイド・16関係。概念は174から175。尺度は228から229。使用研究は276から278。選択ガイドは110から111（新概念に選択ガイド1件を既存の流儀どおり追加）。関係は16のまま。`meta.version` は `0.152.0`。`meta.updated` は 2026-12-04。`meta.scope` は `175概念・229尺度`。開発論文は使用研究に入れない。機能用とデータ用で版を分けない。`app.js`、`items.js`、`index.html`、CSS、`relations.js`、`relation-model.js`、`verify-data.mjs` は変えていない。項目本文は載せていない（14尺度・160項目のまま）。
+- 概念 `workplace-involution-attitude`（職場の内巻（インボリューション）に対する態度）と尺度 `li-tang-wias-12`（WIAS）を追加した。分野は「組織行動・人的資源」。定義は「激しい内部競争のもとで投入した努力に見合う成果が得られにくい職場の状態（内巻）を、本人がどう感じ（感情）、どう行動しようとし（行動意図）、どう評価するか（認知）という多次元の態度」。内巻の知覚（IPMQ）、ワーカホリズム、静かな退職とは別概念であり、得点は合算しない。`relatedConcepts` は存在する `workaholism`、`quiet-quitting`、`burnout`、`turnover-intention`。相手側への逆リンクは足していない。関係レコードは追加していない。既存概念への caution 追記はしていない。
+- WIAS は Li、Tang、English（2026）。Humanities and Social Sciences Communications, 13(1), 1998。DOI `10.1057/s41599-026-08150-7`。`sourceUrl` は DOI のみ。Crossref で著者 Qian Li、Yusheng Tang、Alexander English、題名、13巻1号、article 1998、issued 2026-07-13、license CC BY-NC-ND 4.0 が一致。受理 2026-06-23、公開 2026-07-13。所属 Wenzhou-Kean University（中国）。原典の正式略称は WIAS。12項目・3次元（感情的反応5・行動意図3・認知的評価4。感情5項目はすべて逆転）。7件法（両端のアンカーは記載なし）。高得点ほど内巻に肯定的。当初18項目から専門家審査・パイロット・EFA・CFA を経て12項目。α 感情 .87・行動 .76・認知 .88（全体αなし）、AVE .567／.514／.658。CFA 3因子 CFI=.97, TLI=.96, RMSEA=.06。感情次元は他2次元とほぼ無相関で、著者自身が合計点は統一した態度構成概念ではないと記述。基準関連妥当性は未検証（著者の限界）。`usagePermission` は `unknown`。論文は CC BY-NC-ND 4.0 だが、尺度の利用許諾の明記はない。`itemPublicationStatus` は `source-open`。原典に項目がある。転載しない。`items` は空。`usageStudies` は空。`japaneseVersionStatus` は `unconfirmed`。`verifiedAt` は 2026-12-04。
+- WFCS-18（`carlson-wfcs-18`）の使用研究は0件から1件（初）。旗艦の18項目・5件法・日本語 validated・`usagePermission`（unknown）は変えていない。尺度の `verifiedAt` は 2026-12-04。
+- Wang、Qiao、Wang、Wang、Ye（2025）。Frontiers in Public Health, 12, 1513514。DOI `10.3389/fpubh.2024.1513514`。`url` は DOI のみ。Crossref で著者5名・題名・issued 2025-01-08、license CC BY 4.0 が一致。中国・広東省の幼稚園教諭 N=1,200（女性97.2%）。Carlson ほか 2000 の18項目・6次元、5件法。中国語版（Gan 2008）。この標本の全体 α＝.95。次元別 α なし。開発者は著者に含まれない。検証研究ではない。
+- WDS-19（`bennett-robinson-deviance-19`）の使用研究は0件から1件（初）。旗艦の19項目・通例7件法頻度・日本語 unconfirmed・`usagePermission`（unknown）は変えていない。尺度の `verifiedAt` は 2026-12-04。
+- Li & Chen（2018）。Frontiers in Psychology, 9, 1273。DOI `10.3389/fpsyg.2018.01273`。`url` は DOI のみ。Crossref で著者 Shuang Li、Yang Chen、題名・issued 2018-07-27、license CC BY 4.0 が一致。中国北部の国有エネルギー企業5社の現場従業員 N=484（男性86.2%）。19項目（対人7・組織12）、7件法（1＝never～7＝every day）。中国語（逆翻訳）。この標本の α は全体 .94・対人 .77・組織 .96。本文は測定の出典を Robinson & Bennett（1995）と書くが、19項目・7/12構成は Bennett & Robinson（2000）と一致。表3の M1/M2 の χ² 不整合は寄せない。開発者は著者に含まれない。検証研究ではない。
+- 日本語の検証済みは28のまま。関連版は14のまま。未確認は153から154（追加した WIAS が `unconfirmed`）。日本語使用例は18のまま。言語的妥当性確認は2、翻訳・因子構造等の検討は5、日本語で独自開発は7、開発論文内の日本語検証は1のまま。登録版そのものが3・4項目の尺度は32のまま（WIAS は12項目）。使用研究側の3・4項目は29のまま（追加は18項目と19項目。WFCS／WDS には既に同項目数の旗艦がある）。
+- 次回候補は AE-24・WRCQ・LTCB-15・CLS-27・OHBI-17・CIQ-L・SAIACE-16・AJC-41・LLAS・DLS-CN・ORRP・WIAS の使用研究、選択過多尺度 Musial 2026、消費者のイノベーション疲れ Ajina 2026（本文未確認）、Colquitt OJ の下位尺度別 α、SPOS-36・MLQ-5X など使用研究0件の定番、根拠が揃えば GAIL。
+- 見送りは、WFCS-18 Hussein ほか 2025（信頼性の値が不明瞭）、WFCS-18 Alhosseini ほか 2025（3次元と記述・α帰属曖昧）、WDS-19 Wang & Chen 2022（5件法同意形式に変更）、LLAS Behavioral Sciences 2026（混合翻案）、WCS Varyani ほか 2025（開発者共著）、GWQ-12 Katsiroumpa 2026（別尺度 GWS）、SL-28 2025（14項目の別構成）、CS-12 日本語版（12項目版の日本語検証なし）、SPOS-36・MLQ-5X（適格な独立使用なし）。保留継続：MLQ-5X Long & Sochalski 2025（α不記載の扱いはユーザー判断待ち）。既存 HOLD は変更しない。`items.js` は変えていない。確認は [2026-12-04ログ](dev/logs/2026-12-04-wias-wfcs-wds.md)。
 
 ## v0.151.0 の追加（AIによる職業代替リスク知覚 ORRP）
 
