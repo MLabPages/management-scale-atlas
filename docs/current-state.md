@@ -1,8 +1,19 @@
 # Current state
 
-最終更新: 2026-12-04
+最終更新: 2026-12-05
 
 アプリと開発ツールのソースコードに [MIT License](../LICENSE) を適用した。尺度データと転載項目については [README のライセンス欄](../README.md#ライセンス) を参照。
+
+## v0.153.0 の追加（選択過多 COS-8、EmpRes の使用研究）
+
+- 176概念・230尺度・279使用研究・112選択ガイド・16関係。概念は175から176。尺度は229から230。使用研究は278から279。選択ガイドは111から112（新概念に選択ガイド1件を既存の流儀どおり追加）。関係は16のまま。`meta.version` は `0.153.0`。`meta.updated` は 2026-12-05。`meta.scope` は `176概念・230尺度`。開発論文は使用研究に入れない。機能用とデータ用で版を分けない。`app.js`、`items.js`、`index.html`、CSS、`relations.js`、`relation-model.js`、`verify-data.mjs` は変えていない。項目本文は載せていない（14尺度・160項目のまま）。
+- 概念 `choice-overload`（選択過多（選択のオーバーロード））と尺度 `musial-cos-8`（COS-8）を追加した。分野は「消費者意思決定」。定義は「選択肢や製品情報が多すぎて、情報処理や選択肢の比較評価が難しくなり、混乱や圧倒感を伴う、購買決定時の主観的な負担の状態。特定の決定場面について事後に答える状態尺度」。最大化傾向などの一般的な意思決定スタイルとは別であり、得点は合算しない。`relatedConcepts` は存在する `perceived-risk`、`consumer-involvement`、`need-for-cognition`、`customer-satisfaction`。相手側への逆リンクは足していない。関係レコードは追加していない。既存概念への caution 追記はしていない。
+- COS-8 は Musial（2026）。Journal of Consumer Behaviour, 25(5), 2701–2719。DOI `10.1002/cb.70194`。`sourceUrl` は DOI のみ。Crossref で単著者 Jennifer Musial、題名、25巻5号、2701–2719、issued 2026-06-22、license CC BY 4.0 が一致。所属 University of Duisburg-Essen（ドイツ）。アトラス便宜略称は COS-8（原典に正式略称なし）。8項目・単一次元（情報処理の困難、比較評価の困難、混乱・圧倒感を理論的に含むが下位尺度は分けない）。ドイツ語版は7件法 Likert（両端アンカー記載なし）。米国英語版（Study 6）は5件法。項目平均、高いほど選択過多。逆転項目の記載は確認できず。Study 4 EFA ドイツ N=400（比較サイトで冷蔵庫を選ぶ課題）、19項目→8項目、説明率66.1%、α .939。Study 5 CFA ドイツ N=287、α .914、AVE .562、CR .911、χ²(24)=31.565、CFI .994、RMSEA .034。Study 6 米国 Prolific N=500、α .945、AVE .679、CR .944、CFI .977、RMSEA .078（robust）。法則的妥当性（Study 6）：決定後の満足 r=−.286、確信 −.299、後悔 +.343。測定不変性（Study 6、§3.7）：独7件法と米5件法でメトリック不変は支持、スカラー不変は不支持（8項目中6項目の切片が非等価）→ 言語・件法をまたいだ平均比較は不可。8項目1因子＋残差共分散3本なら df は17のはずで報告 df=24 と合わない。米国標本の RMSEA は通常の χ² からは約 .066 で報告 .078（robust）と異なる。寄せない。`usagePermission` は `unknown`。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。`itemPublicationStatus` は `source-open`。原典 Table 2 に英語項目がある。転載しない。`items` は空。`usageStudies` は空。`japaneseVersionStatus` は `unconfirmed`。`verifiedAt` は 2026-12-05。Wiley Online Library の全文を開き、表2・表3・§3.5〜3.9 を照合した（値は親側の要確認値と一致）。
+- EmpRes（`naswall-empres-9`）の使用研究は3件から4件。旗艦の9項目・7件法頻度・日本語 unconfirmed・`usagePermission`（research-use）は変えていない。尺度の `verifiedAt` は 2026-12-05。
+- Jin、Yang、Zhang（2026）。Systems, 14(1), 58。DOI `10.3390/systems14010058`。`url` は DOI のみ。Crossref で著者 Tiezeng Jin、Xinglan Yang、Li Zhang、題名・14巻1号・58、issued 2026-01-07、license CC BY 4.0 が一致。中国・ハルビンの大型国有ハイテク研究所。従業員・上司の対応ペア N=326（女性73、平均34.6歳）。2波（2024-10-14、11-04）。Näswall et al. 2019 の9項目・単一次元、5件法（1＝strongly disagree～5＝strongly agree）。実施言語は本文に明記なし（wjx.cn。翻訳手続きの記載なし）。この標本の α＝.91（Table 1）。PLS-SEM：レジリエンスは AI の挑戦的ストレッサー→AI の個人的有用性の正の効果を強め、キャリア成長への媒介も強めた。本文は全尺度を AI 文脈に合わせて翻案と一般的に書くが、EmpRes の例示項目は AI 文脈ではなく、改変の程度は不明。原版の7件法頻度形式ではなく5件法同意形式。開発者は著者に含まれない。検証研究ではない。
+- 日本語の検証済みは28のまま。関連版は14のまま。未確認は154から155（追加した COS-8 が `unconfirmed`）。日本語使用例は18のまま。言語的妥当性確認は2、翻訳・因子構造等の検討は5、日本語で独自開発は7、開発論文内の日本語検証は1のまま。登録版そのものが3・4項目の尺度は32のまま（COS-8 は8項目）。使用研究側の3・4項目は29のまま（追加は9項目。EmpRes には既に9項目の旗艦と使用がある）。
+- 次回候補は GWQ-12 使用研究（DOI `10.1177/01492063261426014`）、ATAI／GAAIS 使用研究（DOI `10.3389/fpubh.2026.1772946` ほか）、AE-24・WRCQ・LTCB-15・CLS-27・OHBI-17・CIQ-L・SAIACE-16・AJC-41・LLAS・DLS-CN・ORRP・WIAS・COS-8 の使用研究、Colquitt OJ の下位尺度別 α、SPOS-36・MLQ-5X など使用研究0件の定番、根拠が揃えば GAIL。
+- 見送りは、HOLD：CIF（消費者のイノベーション疲れ）Ajina 2026（DOI `10.3390/jtaer21060191`。α 不記載、表2の負荷から計算した AVE≈.49・CR≈.85 が報告値 AVE .553・CR .881 と合わない）。見送り：QQBS Gündem 2026（実際は別尺度 Quiet Quitting Scale）、WPS 関連 Frontiers 2025（別尺度 FIPS）、ZEF Zhang & Deng 2025（大きな翻案）、MAILS 2024（11件法→6件法）、AAAW Jin 2026（2下位尺度のみ）。LMCS・CLS-27・AE-24・WRCQ・SAIACE-16・CIQ-L・AJC-41・DLS-CN は独立使用研究なし、OHBI-17 は検証研究のみ。保留継続：MLQ-5X Long & Sochalski 2025（α不記載の扱いはユーザー判断待ち）。既存 HOLD は変更しない。`items.js` は変えていない。確認は [2026-12-05ログ](dev/logs/2026-12-05-cos8-empres.md)。
 
 ## v0.152.0 の追加（職場の内巻に対する態度 WIAS、WFCS-18・WDS-19 の使用研究）
 
