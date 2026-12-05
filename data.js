@@ -2,7 +2,7 @@
 // DOI、原典、項目数、下位次元は原著論文または公式資料で確認。
 const ATLAS_DATA = {
   meta: {
-    version: "0.153.0",
+    version: "0.154.0",
     status: "initial-real-data",
     updated: "2026-12-05",
     scope: "176概念・230尺度",
@@ -163,21 +163,37 @@ const ATLAS_DATA = {
   ],
 
   concepts: [
-    {
+{
       id: "general-self-efficacy", nameJa: "一般性自己効力感", nameEn: "General Self-Efficacy",
       definitionJa: "特定の職務や単一課題を越えた、日常の行動を遂行できるという自己の能力への確信。職務特異的な自己効力感、PCQの自己効力感下位尺度、自尊感情とは区別する。同じGSES略称でも日本語独自16項目と英語起源の10項目等は別尺度。",
       domain: "組織行動・人的資源", relatedConcepts: ["psychological-capital", "work-engagement"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.24468/jjbt.12.1_73"],
+      workplacePhrases: [
+        "何をやっても自信が持てない",
+        "自分には能力がないと感じる",
+        "新しいことにも挑戦できそう",
+        "うまくやれる気がしない",
+        "困難でも乗り越えられそう",
+        "自己効力感を高めたい",
+      ],
     },
-    {
+{
       id: "organizational-learning-capability", nameJa: "組織学習能力", nameEn: "Organizational Learning Capability",
       definitionJa: "組織の学習を促す組織的・管理的な条件。Chiva系は実験、リスクテイキング、外部環境との相互作用、対話、参加的意思決定を測る。学習への価値観・志向、学習プロセス、個人の学習能力とは区別する。",
       domain: "戦略・組織能力", relatedConcepts: ["market-orientation", "entrepreneurial-orientation", "psychological-safety"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1108/01437720710755227"],
+      workplacePhrases: [
+        "失敗から学ぶ仕組みがない",
+        "部署をまたいだ学びが弱い",
+        "実験や試行が許されない",
+        "外部の知見を取り入れたい",
+        "対話から学び合う文化が欲しい",
+        "学びを組織で回したい",
+      ],
     },
-    {
+{
       id: "brand-experience",
       nameJa: "ブランド経験",
       nameEn: "Brand Experience",
@@ -193,8 +209,16 @@ const ATLAS_DATA = {
         caution: "顧客接点全体の経験を測るEXQやオムニチャネルCX尺度、身体反応だけを測る尺度とは対象範囲が異なります。研究対象がブランド刺激か、ジャーニー全体かを先に決めてください。",
       },
       references: ["10.1509/jmkg.73.3.052"],
+      workplacePhrases: [
+        "ブランド接点の体験が薄い",
+        "触れたときの印象が残らない",
+        "感覚的な体験が弱い",
+        "ブランド体験をもっと豊かにしたい",
+        "店頭での体験が他社と差がない",
+        "体験でファンになってほしい",
+      ],
     },
-    {
+{
       id: "customer-experience",
       nameJa: "顧客経験",
       nameEn: "Customer Experience",
@@ -211,8 +235,16 @@ const ATLAS_DATA = {
         caution: "ブランド刺激への反応だけならBrand Experience Scaleの方が対象と合います。調査対象の期間、接点数、ブランド単位かサービス・ジャーニー単位かを明記してください。",
       },
       references: ["10.1108/09564231211208952", "10.1177/10946705221126590"],
+      workplacePhrases: [
+        "顧客体験が分断している",
+        "接点ごとの印象がバラバラ",
+        "カスタマージャーニーが悪い",
+        "問い合わせ体験を良くしたい",
+        "全体の顧客体験を揃えたい",
+        "体験の不満が口に出る",
+      ],
     },
-    {
+{
       id: "consumer-bodily-response",
       nameJa: "消費者の身体的反応",
       nameEn: "Consumer Bodily Response",
@@ -221,8 +253,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["brand-experience", "customer-experience", "flow"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["customer-satisfaction", "brand-loyalty"],
       references: [],
+      workplacePhrases: [
+        "使っていると体が反応する",
+        "触ると心拍が上がる感覚がある",
+        "身体的な心地よさが残る",
+        "手触りで体がリラックスする",
+        "体験後に体の緊張が残る",
+      ],
     },
-    {
+{
       id: "brand-attachment",
       nameJa: "ブランド愛着",
       nameEn: "Brand Attachment",
@@ -231,8 +270,16 @@ const ATLAS_DATA = {
       relatedConcepts: ["brand-experience", "consumer-brand-engagement"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1509/jmkg.74.6.1"],
+      workplacePhrases: [
+        "このブランドが手放せない",
+        "ブランドへの愛着が薄い",
+        "思い入れのあるブランドがない",
+        "離れがたいブランドになってほしい",
+        "自分ごとのブランドにしたい",
+        "愛着が購買につながっていない",
+      ],
     },
-    {
+{
       id: "sense-of-agency",
       nameJa: "主体感",
       nameEn: "Sense of Agency",
@@ -250,8 +297,15 @@ const ATLAS_DATA = {
         caution: "アバター身体を用いない画面操作・乗り物操作では、VEQの4項目をそのまま採用できるとは限りません。操作対象と質問文の一致、翻訳、因子構造を事前に確認してください。",
       },
       references: ["10.3389/fpsyg.2017.01552", "10.1016/j.concog.2013.04.003", "10.1109/TVCG.2020.3023603"],
+      workplacePhrases: [
+        "自分が操っている感じがしない",
+        "操作している主体感が弱い",
+        "自分で動かしている実感が欲しい",
+        "操作感が他人事に感じる",
+        "行為の主導感を高めたい",
+      ],
     },
-    {
+{
       id: "presence",
       nameJa: "プレゼンス",
       nameEn: "Presence",
@@ -260,8 +314,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["sense-of-agency", "flow"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1162/105474601300343612"],
+      workplacePhrases: [
+        "その場にいる感覚が薄い",
+        "画面の中に入り込めていない",
+        "没入感が足りない",
+        "あたかも現地にいる感じが欲しい",
+        "臨場感を高めたい",
+      ],
     },
-    {
+{
       id: "flow",
       nameJa: "フロー",
       nameEn: "Flow",
@@ -270,8 +331,16 @@ const ATLAS_DATA = {
       relatedConcepts: ["presence", "sense-of-agency"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1123/jsep.18.1.17", "10.1123/jsep.30.5.561"],
+      workplacePhrases: [
+        "作業に没頭できていない",
+        "時間を忘れて取り組めない",
+        "夢中になれる仕事が欲しい",
+        "フロー状態に入れない",
+        "集中が続きにくい",
+        "没頭できる課題設計にしたい",
+      ],
     },
-    {
+{
       id: "brand-personality",
       nameJa: "ブランド・パーソナリティ",
       nameEn: "Brand Personality",
@@ -280,8 +349,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["brand-experience", "brand-attachment"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1177/002224379703400304"],
+      workplacePhrases: [
+        "ブランドの人柄が伝わらない",
+        "性格らしい印象がぼやけている",
+        "ブランドを人に例えると何もない",
+        "人格イメージをはっきりさせたい",
+        "親しみやすい性格に見せたい",
+      ],
     },
-    {
+{
       id: "service-quality",
       nameJa: "サービス品質",
       nameEn: "Service Quality",
@@ -290,8 +366,16 @@ const ATLAS_DATA = {
       relatedConcepts: [],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: [],
+      workplacePhrases: [
+        "サービスの質が安定しない",
+        "期待した対応が受けられない",
+        "接客のばらつきが大きい",
+        "サービス品質を底上げしたい",
+        "待ち時間や対応に不満が出る",
+        "品質のばらつきを抑えたい",
+      ],
     },
-    {
+{
       id: "market-orientation",
       nameJa: "市場志向",
       nameEn: "Market Orientation",
@@ -309,8 +393,16 @@ const ATLAS_DATA = {
         caution: "MARKORとMKTORは同じ項目群の長短違いではなく、市場志向を行動と文化のどちらから捉えるかが異なります。項目数だけで選ばないでください。",
       },
       references: ["10.1177/002224379303000406"],
+      workplacePhrases: [
+        "現場の声が経営に届かない",
+        "顧客情報が部門で止まっている",
+        "市場の変化に反応が遅い",
+        "顧客ニーズを組織で共有したい",
+        "競合や市場の情報が活きない",
+        "市場志向の文化にしたい",
+      ],
     },
-    {
+{
       id: "organizational-identification",
       nameJa: "組織同一視",
       nameEn: "Organizational Identification",
@@ -319,8 +411,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["psychological-ownership", "person-organization-fit"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1002/job.4030130202"],
+      workplacePhrases: [
+        "会社の成功を自分ごとと感じない",
+        "うちの会社という一体感がない",
+        "組織への同一視が弱い",
+        "会社の一員だと誇りを持ちたい",
+        "組織と自分がつながっていない",
+      ],
     },
-    {
+{
       id: "entrepreneurial-orientation",
       nameJa: "起業家志向",
       nameEn: "Entrepreneurial Orientation",
@@ -329,8 +428,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["market-orientation"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1002/smj.4250100107"],
+      workplacePhrases: [
+        "新規挑戦が社内で起きない",
+        "リスクを取る姿勢が弱い",
+        "先手を打つ動きが少ない",
+        "起業家的な攻めが欲しい",
+        "革新と先行性を高めたい",
+      ],
     },
-    {
+{
       id: "consumer-brand-engagement",
       nameJa: "消費者ブランド・エンゲージメント",
       nameEn: "Consumer Brand Engagement",
@@ -348,8 +454,16 @@ const ATLAS_DATA = {
         caution: "同じCBEという名称でも、SNS内の相互作用、一般的なブランド関与、日本語で再構成された版では対象範囲が異なります。接点と構成概念を揃えてください。",
       },
       references: ["10.1016/j.intmar.2013.12.002"],
+      workplacePhrases: [
+        "ブランドとの関わりが浅い",
+        "投稿や参加が続かない",
+        "ファン活動が広がらない",
+        "ブランドに積極的に関わってほしい",
+        "エンゲージメントが低い",
+        "触れるたびに関わりを深めたい",
+      ],
     },
-    {
+{
       id: "brand-trust",
       nameJa: "ブランド信頼",
       nameEn: "Brand Trust",
@@ -366,8 +480,15 @@ const ATLAS_DATA = {
         caution: "4項目版とBTS 8項目版は単純な原版・短縮版の関係ではありません。信頼を総合得点で使うか、信頼性と善意的意図を分けるかで選んでください。",
       },
       references: ["10.1177/147078530304500103", "10.1509/jmkg.65.2.81.18255"],
+      workplacePhrases: [
+        "ブランドを信じきれない",
+        "約束が守られるか不安",
+        "信頼できるブランドにしたい",
+        "トラブル時に任せられない",
+        "ブランド信頼を回復したい",
+      ],
     },
-    {
+{
       id: "brand-affect",
       nameJa: "ブランド感情",
       nameEn: "Brand Affect",
@@ -376,8 +497,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["brand-experience", "brand-trust", "brand-loyalty"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["brand-experience"], typicalOutcomes: ["brand-loyalty"],
       references: ["10.1509/jmkg.65.2.81.18255"],
+      workplacePhrases: [
+        "ブランドに好感が湧かない",
+        "触れると気分が上がるブランドにしたい",
+        "好きという感情が弱い",
+        "ブランドへの好意を高めたい",
+        "接するだけで嬉しくなる体験が欲しい",
+      ],
     },
-    {
+{
       id: "brand-loyalty",
       nameJa: "ブランド・ロイヤルティ",
       nameEn: "Brand Loyalty",
@@ -386,8 +514,16 @@ const ATLAS_DATA = {
       relatedConcepts: ["brand-trust", "brand-affect", "brand-experience", "brand-attachment", "customer-satisfaction", "relationship-commitment"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["brand-trust", "brand-affect", "brand-experience", "customer-satisfaction"], typicalOutcomes: [],
       references: ["10.1509/jmkg.65.2.81.18255"],
+      workplacePhrases: [
+        "他ブランドにすぐ流れる",
+        "固定ファンが増えない",
+        "ブランド忠誠が弱い",
+        "ずっと選ばれ続ける関係にしたい",
+        "乗り換えられにくいファンを増やしたい",
+        "態度的な忠誠が育っていない",
+      ],
     },
-    {
+{
       id: "customer-satisfaction",
       nameJa: "顧客満足",
       nameEn: "Customer Satisfaction",
@@ -396,8 +532,16 @@ const ATLAS_DATA = {
       relatedConcepts: ["service-quality"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1177/002224299606000403"],
+      workplacePhrases: [
+        "顧客満足が伸びない",
+        "期待を下回ると言われる",
+        "総合満足を上げたい",
+        "満足度調査の点が悪い",
+        "不満の声が減らない",
+        "期待どおりだったと言ってほしい",
+      ],
     },
-    {
+{
       id: "consumer-based-brand-equity",
       nameJa: "消費者ベース・ブランド・エクイティ",
       nameEn: "Consumer-Based Brand Equity",
@@ -406,8 +550,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["brand-trust", "brand-personality"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1016/S0148-2963(99)00098-3"],
+      workplacePhrases: [
+        "ブランドの資産価値が弱い",
+        "名前の認知以外の強みがない",
+        "連想や品質の印象が薄い",
+        "消費者視点のブランド力を高めたい",
+        "ブランドエクイティが積み上がらない",
+      ],
     },
-    {
+{
       id: "organizational-commitment",
       nameJa: "組織コミットメント",
       nameEn: "Organizational Commitment",
@@ -416,8 +567,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["organizational-identification", "job-satisfaction", "psychological-ownership", "organizational-citizenship-behavior", "relationship-commitment", "turnover-intention", "person-organization-fit", "job-embeddedness"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1111/j.2044-8325.1990.tb00506.x"],
+      workplacePhrases: [
+        "会社に残る気持ちが薄い",
+        "組織へのコミットが弱い",
+        "愛着はあるが義務感だけになっている",
+        "長く勤めたいと思える会社にしたい",
+        "組織への関わりを深めたい",
+      ],
     },
-    {
+{
       id: "job-satisfaction",
       nameJa: "職務満足",
       nameEn: "Job Satisfaction",
@@ -426,8 +584,16 @@ const ATLAS_DATA = {
       relatedConcepts: ["organizational-commitment", "psychological-empowerment", "psychological-ownership", "organizational-citizenship-behavior", "turnover-intention"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1007/BF00929796"],
+      workplacePhrases: [
+        "仕事に満足していない",
+        "給与や上司への不満が強い",
+        "職務満足を上げたい",
+        "やりがいと待遇のバランスが悪い",
+        "今の仕事内容に不満がある",
+        "満足して働ける環境にしたい",
+      ],
     },
-    {
+{
       id: "psychological-empowerment",
       nameJa: "心理的エンパワーメント",
       nameEn: "Psychological Empowerment",
@@ -436,8 +602,16 @@ const ATLAS_DATA = {
       relatedConcepts: ["job-satisfaction", "sense-of-agency", "job-characteristics", "role-ambiguity-role-conflict", "meaningful-work", "empowering-leadership"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.5465/256865"],
+      workplacePhrases: [
+        "自分の仕事に意味を感じない",
+        "裁量がなく決められない",
+        "影響力がないと感じる",
+        "主体的に動けない",
+        "有能感を持てる仕事にしたい",
+        "エンパワーメントを高めたい",
+      ],
     },
-    {
+{
       id: "perceived-value",
       nameJa: "知覚価値",
       nameEn: "Perceived Value",
@@ -456,8 +630,15 @@ const ATLAS_DATA = {
         caution: "総合価値4項目とPERVAL短縮版は、同じ尺度の長短違いではありません。総合得点が必要か、価値の下位次元が必要かを先に決めてください。",
       },
       references: ["10.1016/S0022-4359(01)00041-0"],
+      workplacePhrases: [
+        "値段に見合う価値が感じられない",
+        "コスパが悪いと言われる",
+        "得した感覚が残らない",
+        "支払いに見合う便益を伝えたい",
+        "価値の感じ方を高めたい",
+      ],
     },
-    {
+{
       id: "brand-authenticity",
       nameJa: "ブランド真正性",
       nameEn: "Brand Authenticity",
@@ -466,8 +647,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["brand-trust", "brand-experience"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1016/j.jbusres.2013.06.001"],
+      workplacePhrases: [
+        "ブランドが本物らしく感じない",
+        "作り物っぽい印象がある",
+        "誠実さが伝わらない",
+        "真正性のあるブランドにしたい",
+        "一貫した本物感が欲しい",
+      ],
     },
-    {
+{
       id: "consumer-ethnocentrism",
       nameJa: "消費者エスノセントリズム",
       nameEn: "Consumer Ethnocentrism",
@@ -476,8 +664,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["consumer-based-brand-equity", "country-of-origin-image"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1177/002224378702400304"],
+      workplacePhrases: [
+        "国産を選ぶべきだという声が強い",
+        "外国製品への抵抗感がある",
+        "自国製品を応援したい客層がいる",
+        "輸入品購入への道徳的抵抗がある",
+        "国産志向の顧客に刺さりたい",
+      ],
     },
-    {
+{
       id: "organizational-justice",
       nameJa: "組織的公正",
       nameEn: "Organizational Justice",
@@ -486,8 +681,16 @@ const ATLAS_DATA = {
       relatedConcepts: ["job-satisfaction", "organizational-commitment", "psychological-contract-breach", "role-ambiguity-role-conflict"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1037/0021-9010.86.3.386"],
+      workplacePhrases: [
+        "評価の納得感がない",
+        "配分が不公平だと感じる",
+        "手続きが公正に見えない",
+        "説明不足で不公平感が残る",
+        "公正な扱いを実感したい",
+        "処遇の公正さを高めたい",
+      ],
     },
-    {
+{
       id: "psychological-safety",
       nameJa: "心理的安全性",
       nameEn: "Psychological Safety",
@@ -503,8 +706,16 @@ const ATLAS_DATA = {
         caution: "旗艦は Edmondson（1999）の7項目です。Liang 系の発言尺度、Ochiai & Otsuka（2021）の別系統、根拠未確認の18項目版（PSI-18）、Plouffe らの30項目 Psychological Safety Inventory は旗艦にしません。先行登録の edmondson-team-psychological-safety-scale は、4項目への文脈調整使用と Ochiai & Otsuka（2022）の日本語検証を載せた別レコードです。本旗艦の7項目原版、逆転3項目、Matsuo ら（2024）の日本語検証とは混ぜないでください。開発論文と日本語検証論文は使用研究に入れていません。項目本文は掲載しません。",
       },
       references: ["10.2307/2666999"],
+      workplacePhrases: [
+        "会議で誰も意見を言わない",
+        "失敗を言うと責められそう",
+        "率直に話せない空気がある",
+        "質問しやすい場にしたい",
+        "異論を出しても大丈夫なチームにしたい",
+        "安心して発言できる雰囲気が欲しい",
+      ],
     },
-    {
+{
       id: "work-engagement",
       nameJa: "ワーク・エンゲイジメント",
       nameEn: "Work Engagement",
@@ -513,8 +724,16 @@ const ATLAS_DATA = {
       relatedConcepts: ["job-satisfaction", "psychological-safety", "organizational-commitment", "turnover-intention", "job-characteristics", "workaholism", "thriving-at-work"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1177/0013164405282471"],
+      workplacePhrases: [
+        "いきいき働いてほしい",
+        "やる気が下がっている",
+        "仕事に熱意が湧かない",
+        "活力を持って働けていない",
+        "没頭できる働き方にしたい",
+        "朝から前向きに仕事したい",
+      ],
     },
-    {
+{
       id: "perceived-usefulness",
       nameJa: "知覚有用性",
       nameEn: "Perceived Usefulness",
@@ -523,8 +742,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["perceived-ease-of-use", "social-influence", "facilitating-conditions"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.2307/249008"],
+      workplacePhrases: [
+        "このシステムを使っても成果が上がらない",
+        "仕事に役立つか分からない",
+        "導入しても効率が変わらない",
+        "有用だと実感できる使い方にしたい",
+        "業務成果につながるツールにしたい",
+      ],
     },
-    {
+{
       id: "perceived-ease-of-use",
       nameJa: "知覚容易性",
       nameEn: "Perceived Ease of Use",
@@ -533,8 +759,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["perceived-usefulness", "social-influence", "facilitating-conditions"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.2307/249008"],
+      workplacePhrases: [
+        "操作が難しすぎる",
+        "覚えるのに時間がかかりすぎる",
+        "直感的に使えない",
+        "もっと簡単に使えるようにしたい",
+        "手間が少なく使える画面にしたい",
+      ],
     },
-    {
+{
       id: "perceived-organizational-support",
       nameJa: "知覚組織支援",
       nameEn: "Perceived Organizational Support",
@@ -543,8 +776,16 @@ const ATLAS_DATA = {
       relatedConcepts: ["organizational-commitment", "organizational-justice", "work-engagement", "psychological-contract-breach"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1037/0021-9010.71.3.500", "10.1093/joccuh/uiae034"],
+      workplacePhrases: [
+        "会社が自分を大切にしてくれない",
+        "貢献が評価されていない",
+        "組織の支援を感じられない",
+        "体調や幸福を気遣われていない",
+        "支えられている実感が欲しい",
+        "組織サポートを見える化したい",
+      ],
     },
-    {
+{
       id: "leader-member-exchange",
       nameJa: "リーダー・メンバー交換関係",
       nameEn: "Leader–Member Exchange",
@@ -553,8 +794,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["organizational-justice", "job-satisfaction", "transformational-leadership", "authentic-leadership", "trust-in-supervisor"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1016/1048-9843(95)90036-5"],
+      workplacePhrases: [
+        "上司との関係が薄い",
+        "信頼し合える上下関係がない",
+        "特定の人だけが優遇されている",
+        "上司ともっと良い関係を築きたい",
+        "支援し合える交換関係が欲しい",
+      ],
     },
-    {
+{
       id: "job-crafting",
       nameJa: "ジョブ・クラフティング",
       nameEn: "Job Crafting",
@@ -563,8 +811,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["work-engagement", "psychological-empowerment", "proactive-personality", "job-characteristics", "thriving-at-work"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1016/j.jvb.2011.05.009"],
+      workplacePhrases: [
+        "仕事のやり方を自分で変えられない",
+        "役割を工夫する余地がない",
+        "自分なりに仕事を組み立てたい",
+        "仕事の意味づけを変えたい",
+        "関わる人を増やして仕事を豊かにしたい",
+      ],
     },
-    {
+{
       id: "burnout",
       nameJa: "バーンアウト",
       nameEn: "Burnout",
@@ -581,8 +836,16 @@ const ATLAS_DATA = {
         caution: "ワーク・エンゲイジメント（UWES）やワーカホリズム（DUWAS）とは別概念です。BAT の二次症状 BAT-S（心理的愁訴5・心身症的愁訴5）は別尺度として登録していません。抑うつ気分は BAT に含まれず、著者は 4DSQ の抑うつ下位尺度の併用を推奨しています。臨床カットオフは開発論文では確立されていません。原典と日本語版で下位尺度の項目番号の並び表記が異なるため、項目番号で下位尺度を対応づけないでください。開発論文と日本語検証論文は使用研究に入れていません。",
       },
       references: ["10.1002/job.4030020205", "10.4992/jjpsy.75.415", "10.3390/ijerph17249495", "10.3389/fpsyg.2020.01819"],
+      workplacePhrases: [
+        "燃え尽きている",
+        "仕事に虚しさを感じる",
+        "疲れが抜けない",
+        "人に冷たくなってきた",
+        "もう限界だと感じる",
+        "消耗しきっている",
+      ],
     },
-    {
+{
       id: "consumer-innovativeness",
       nameJa: "消費者革新性",
       nameEn: "Consumer Innovativeness",
@@ -591,8 +854,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["consumer-ethnocentrism", "innovative-work-behavior"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1177/009207039101900306"],
+      workplacePhrases: [
+        "新商品を試す人が少ない",
+        "いち早く取り入れる層が薄い",
+        "新しいもの好きの顧客が少ない",
+        "アーリーアダプターを増やしたい",
+        "新製品を先に試してほしい",
+      ],
     },
-    {
+{
       id: "brand-love",
       nameJa: "ブランド・ラブ",
       nameEn: "Brand Love",
@@ -601,8 +871,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["brand-attachment", "brand-affect", "brand-loyalty", "self-brand-connection", "brand-hate"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["brand-experience", "brand-authenticity"], typicalOutcomes: ["brand-loyalty"],
       references: ["10.1007/s11002-006-4219-2", "10.1007/s11002-016-9406-1"],
+      workplacePhrases: [
+        "ブランドを好きでたまらない人がいない",
+        "情熱的なファンが育っていない",
+        "大好きと言えるブランドにしたい",
+        "愛されるブランドになっていない",
+        "ブランドへの強い愛情を育てたい",
+      ],
     },
-    {
+{
       id: "brand-hate",
       nameJa: "ブランド・ヘイト",
       nameEn: "Brand Hate",
@@ -611,8 +888,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["brand-love", "brand-affect", "brand-attachment"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1108/JPBM-01-2015-0799", "10.1146/annurev-psych-010419-051008"],
+      workplacePhrases: [
+        "ブランドへの嫌悪が広がっている",
+        "怒りや侮蔑の声が出ている",
+        "嫌われているブランドになっている",
+        "ヘイトをどう鎮めるか分からない",
+        "負の感情を減らしたい",
+      ],
     },
-    {
+{
       id: "self-brand-connection",
       nameJa: "自己とブランドの結びつき",
       nameEn: "Self-Brand Connection",
@@ -621,8 +905,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["brand-attachment", "brand-love", "brand-personality"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["brand-personality"], typicalOutcomes: ["brand-attachment", "brand-love"],
       references: ["10.1207/S15327663JCP1303_14"],
+      workplacePhrases: [
+        "自分らしさとブランドがつながらない",
+        "このブランドは私だと言えない",
+        "自己表現に使われていない",
+        "自分ごととして結びつけてほしい",
+        "理想の自分に近づくブランドにしたい",
+      ],
     },
-    {
+{
       "id": "consumer-involvement",
       "nameJa": "消費者関与",
       "nameEn": "Consumer Involvement",
@@ -660,9 +951,16 @@ const ATLAS_DATA = {
           }
         ],
         "caution": "両極の向きと採点を揃える。原著の高低カットオフを全標本へ流用しない。PII-20の日本語訳は3因子と訳の問題が報告され、RPII-10の日本語根拠へ転用しない。CIPやMPIIは別系統。"
-      }
+      },
+      workplacePhrases: [
+        "この商品カテゴリへの関心が薄い",
+        "買う前に深く考えてもらえない",
+        "関与が低く比較もされない",
+        "もっと自分ごととして考えてほしい",
+        "関心を高めてじっくり選んでほしい",
+      ],
     },
-    {
+{
       id: "purchase-intention",
       nameJa: "購買意向",
       nameEn: "Purchase Intention",
@@ -671,8 +969,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["perceived-value", "consumer-involvement", "brand-loyalty"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-value", "consumer-involvement"], typicalOutcomes: [],
       references: ["10.1080/10641734.2004.10505164"],
+      workplacePhrases: [
+        "買う気になってくれない",
+        "購入意向が上がらない",
+        "検討止まりで決まらない",
+        "買いたいと思わせたい",
+        "次は買うつもりになってほしい",
+      ],
     },
-    {
+{
       id: "switching-intention",
       nameJa: "スイッチング意向",
       nameEn: "Switching Intention",
@@ -681,8 +986,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["customer-satisfaction", "perceived-value", "brand-loyalty"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["customer-satisfaction", "perceived-value"], typicalOutcomes: [],
       references: ["10.1177/0092070304267928"],
+      workplacePhrases: [
+        "乗り換えを検討している客が増えた",
+        "他社に替えたいと言われる",
+        "スイッチしたい気持ちが強い",
+        "流出意向を抑えたい",
+        "他社比較で乗り換えられそう",
+      ],
     },
-    {
+{
       id: "positive-word-of-mouth",
       nameJa: "肯定的クチコミ意向",
       nameEn: "Positive Word-of-Mouth Intention",
@@ -691,8 +1003,16 @@ const ATLAS_DATA = {
       relatedConcepts: ["electronic-word-of-mouth", "brand-loyalty", "customer-satisfaction", "brand-love", "purchase-intention", "customer-citizenship-behavior"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["customer-satisfaction", "brand-love"], typicalOutcomes: ["purchase-intention"],
       references: ["10.1177/002224299606000203"],
+      workplacePhrases: [
+        "口コミで広がらない",
+        "人に勧めてもらえない",
+        "良い話が伝わらない",
+        "すすめたくなる体験にしたい",
+        "好意的な推奨を増やしたい",
+        "周りに話してもらえるようにしたい",
+      ],
     },
-    {
+{
       id: "electronic-word-of-mouth",
       nameJa: "電子クチコミ（eWOM）",
       nameEn: "Electronic Word-of-Mouth",
@@ -701,8 +1021,16 @@ const ATLAS_DATA = {
       relatedConcepts: ["positive-word-of-mouth", "consumer-brand-engagement", "purchase-intention", "perceived-risk"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["customer-satisfaction", "consumer-brand-engagement"], typicalOutcomes: ["purchase-intention", "brand-attitude"],
       references: ["10.1002/cjas.129", "10.2501/IJA-30-1-047-075"],
+      workplacePhrases: [
+        "ネット上の評判が集まらない",
+        "レビュー投稿が少ない",
+        "SNSでの言及が増えない",
+        "オンライン口コミを増やしたい",
+        "悪い書き込みばかりが目立つ",
+        "検索で見つかる評価が弱い",
+      ],
     },
-    {
+{
       id: "consumer-brand-identification",
       nameJa: "消費者‐ブランド同一視",
       nameEn: "Consumer-Brand Identification",
@@ -711,8 +1039,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["self-brand-connection", "brand-attachment", "brand-love", "brand-loyalty"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["brand-experience", "consumer-involvement"], typicalOutcomes: ["brand-loyalty", "positive-word-of-mouth"],
       references: ["10.1016/j.ijresmar.2012.06.001"],
+      workplacePhrases: [
+        "ブランドと一体だと思われない",
+        "帰属感を持ってもらえない",
+        "自分たちのブランドだと感じてもらえない",
+        "同一視されるブランドにしたい",
+        "ファンがブランドと自分を重ねたい",
+      ],
     },
-    {
+{
       id: "brand-attitude",
       nameJa: "ブランド態度",
       nameEn: "Attitude Toward the Brand",
@@ -721,8 +1056,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["brand-affect", "purchase-intention", "brand-loyalty", "advertising-skepticism", "attitude-toward-the-ad", "hedonic-utilitarian-attitude"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["brand-experience", "advertising-skepticism"], typicalOutcomes: ["purchase-intention"],
       references: ["10.1080/10641734.2004.10505164"],
+      workplacePhrases: [
+        "ブランドへの印象が悪い",
+        "好き嫌いの評価が低い",
+        "全体的な好感度が上がらない",
+        "ブランド態度を好転させたい",
+        "好意的に見てもらえていない",
+      ],
     },
-    {
+{
       id: "perceived-risk",
       nameJa: "知覚リスク",
       nameEn: "Perceived Risk",
@@ -739,8 +1081,15 @@ const ATLAS_DATA = {
         caution: "全体リスク3項目で個別リスクの種類は診断できません。後続研究が一部次元だけを選んだ版も、原版18項目と同一版として一般化しないでください。",
       },
       references: ["10.1108/03090569310026637"],
+      workplacePhrases: [
+        "買うのが不安だと言われる",
+        "失敗しそうで踏み切れない",
+        "損するリスクが気になる",
+        "不安を減らして選びやすくしたい",
+        "購入後の心配を軽くしたい",
+      ],
     },
-    {
+{
       id: "price-fairness",
       nameJa: "価格公平性",
       nameEn: "Perceived Price Fairness",
@@ -749,8 +1098,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["perceived-value", "customer-satisfaction", "brand-trust", "repurchase-intention"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-value"], typicalOutcomes: ["customer-satisfaction", "repurchase-intention"],
       references: ["10.1086/508435", "10.1086/346244"],
+      workplacePhrases: [
+        "価格が不当だと感じられる",
+        "値上げの納得感がない",
+        "他店と比べて不公平に見える",
+        "公正な価格だと伝わりたい",
+        "値段の妥当性を説明したい",
+      ],
     },
-    {
+{
       id: "switching-costs",
       nameJa: "知覚スイッチング・コスト",
       nameEn: "Perceived Switching Costs",
@@ -759,8 +1115,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["switching-intention", "repurchase-intention", "brand-loyalty", "customer-satisfaction"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["switching-intention", "repurchase-intention"],
       references: ["10.1016/S0022-4359(00)00024-5"],
+      workplacePhrases: [
+        "乗り換えの手間が小さく感じられる",
+        "切り替え負担が軽くて流出しやすい",
+        "学習コストが低いので替えやすい",
+        "関係を失うコストを感じてもらいたい",
+        "乗り換えにくさを適切に設計したい",
+      ],
     },
-    {
+{
       id: "willingness-to-pay-premium",
       nameJa: "価格プレミアム支払意思",
       nameEn: "Willingness to Pay a Price Premium",
@@ -769,8 +1132,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["consumer-based-brand-equity", "brand-loyalty", "perceived-value", "brand-trust", "luxury-value-perception"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["brand-loyalty", "perceived-value"], typicalOutcomes: [],
       references: ["10.1016/S0148-2963(01)00303-4"],
+      workplacePhrases: [
+        "高くても買ってもらえない",
+        "プレミアム価格が通らない",
+        "追加料金を払う理由が見えない",
+        "多少高くても選ばれたい",
+        "価格プレミアムを受け入れてほしい",
+      ],
     },
-    {
+{
       id: "repurchase-intention",
       nameJa: "再購買意図",
       nameEn: "Repurchase Intention",
@@ -779,8 +1149,16 @@ const ATLAS_DATA = {
       relatedConcepts: ["purchase-intention", "brand-loyalty", "customer-satisfaction", "switching-intention", "switching-costs"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["customer-satisfaction", "perceived-value", "switching-costs"], typicalOutcomes: [],
       references: ["10.1108/03090560310495456"],
+      workplacePhrases: [
+        "リピートが増えない",
+        "二回目が続かない",
+        "また買いたいと思われない",
+        "再購買意向を高めたい",
+        "次も同じ店を選んでほしい",
+        "継続利用の意向が弱い",
+      ],
     },
-    {
+{
       id: "advertising-skepticism",
       nameJa: "広告懐疑",
       nameEn: "Skepticism Toward Advertising",
@@ -789,8 +1167,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["brand-attitude", "purchase-intention", "consumer-involvement", "attitude-toward-the-ad", "need-for-cognition", "persuasion-knowledge"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["brand-attitude", "purchase-intention"],
       references: ["10.1207/s15327663jcp0702_03"],
+      workplacePhrases: [
+        "広告を信用してもらえない",
+        "宣伝は大げさだと疑われる",
+        "広告全般への不信が強い",
+        "懐疑を越えて信じてもらいたい",
+        "うさんくさいと言われる",
+      ],
     },
-    {
+{
       id: "materialism",
       nameJa: "物質主義",
       nameEn: "Materialism",
@@ -799,8 +1184,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["consumer-involvement", "buying-impulsiveness", "willingness-to-pay-premium", "green-consumption-values", "luxury-value-perception"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["buying-impulsiveness"],
       references: ["10.1086/383436"],
+      workplacePhrases: [
+        "持ち物で成功を測る傾向が強い",
+        "所有が幸せの中心になっている",
+        "物欲が購買を動かしている",
+        "物質的な豊かさを求めている層",
+        "持つことが人生の軸になっている",
+      ],
     },
-    {
+{
       id: "buying-impulsiveness",
       nameJa: "衝動購買傾向",
       nameEn: "Buying Impulsiveness",
@@ -809,8 +1201,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["materialism", "consumer-involvement", "purchase-intention", "compulsive-buying"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["materialism"], typicalOutcomes: ["purchase-intention"],
       references: ["10.1086/209452"],
+      workplacePhrases: [
+        "つい衝動買いしてしまう客が多い",
+        "考えずに買ってしまう",
+        "その場の勢いで決めてしまう",
+        "衝動購買を促す仕掛けが弱い",
+        "計画なしで買いたくなる導線にしたい",
+      ],
     },
-    {
+{
       id: "need-for-touch",
       nameJa: "触覚欲求",
       nameEn: "Need for Touch",
@@ -819,8 +1218,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["consumer-bodily-response", "brand-experience", "consumer-involvement", "purchase-intention"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["purchase-intention", "brand-attitude"],
       references: ["10.1086/378619"],
+      workplacePhrases: [
+        "触ってみないと決められない",
+        "手触りを確かめたい客が多い",
+        "触覚情報が足りない",
+        "触れられる体験を増やしたい",
+        "オンラインだと触れず不安になる",
+      ],
     },
-    {
+{
       id: "consumer-need-for-uniqueness",
       nameJa: "消費者の独自性欲求",
       nameEn: "Consumers' Need for Uniqueness",
@@ -829,8 +1235,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["consumer-innovativeness", "brand-personality", "self-brand-connection", "materialism", "luxury-value-perception"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["purchase-intention", "brand-attitude"],
       references: ["10.1086/321947", "10.1108/02651330810851872"],
+      workplacePhrases: [
+        "人と違うものを求めている",
+        "同じものを避けたい客がいる",
+        "独自性のある商品が欲しいと言われる",
+        "差別化できる選択肢を増やしたい",
+        "自分だけ感を出したい層に刺さりたい",
+      ],
     },
-    {
+{
       id: "shopping-value",
       nameJa: "買物価値",
       nameEn: "Shopping Value",
@@ -839,8 +1252,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["perceived-value", "customer-experience", "consumer-involvement", "purchase-intention", "hedonic-utilitarian-attitude"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["service-quality"], typicalOutcomes: ["customer-satisfaction", "repurchase-intention"],
       references: ["10.1086/209376"],
+      workplacePhrases: [
+        "買い物自体が楽しくない",
+        "効率よく買えないと言われる",
+        "買物体験の楽しさが弱い",
+        "用事が済むだけになっている",
+        "楽しさと便利さの両方を高めたい",
+      ],
     },
-    {
+{
       id: "internet-privacy-concerns",
       nameJa: "インターネット利用者の情報プライバシー懸念",
       nameEn: "Internet Users' Information Privacy Concerns",
@@ -849,8 +1269,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["perceived-risk", "brand-trust", "perceived-usefulness", "perceived-ease-of-use"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-risk"], typicalOutcomes: ["purchase-intention"],
       references: ["10.1287/isre.1040.0032"],
+      workplacePhrases: [
+        "個人情報の扱いが不安",
+        "ネット上のプライバシーが心配",
+        "データ収集が過剰に感じる",
+        "同意なしで使われそうで怖い",
+        "情報管理への懸念を減らしたい",
+      ],
     },
-    {
+{
       id: "brand-credibility",
       nameJa: "ブランド信憑性（ブランド・クレディビリティ）",
       nameEn: "Brand Credibility",
@@ -859,8 +1286,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["brand-trust", "consumer-based-brand-equity", "brand-loyalty", "purchase-intention", "perceived-risk", "source-credibility"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["brand-experience"], typicalOutcomes: ["purchase-intention", "brand-loyalty", "perceived-risk"],
       references: ["10.1086/383434"],
+      workplacePhrases: [
+        "ブランドの発信が信じられない",
+        "約束を実行できそうに見えない",
+        "言っていることが信用できない",
+        "信憑性のあるブランドにしたい",
+        "専門性と誠実さを感じてもらいたい",
+      ],
     },
-    {
+{
       id: "status-consumption",
       nameJa: "ステータス消費",
       nameEn: "Status Consumption",
@@ -869,8 +1303,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["materialism", "consumer-need-for-uniqueness", "willingness-to-pay-premium", "brand-personality", "luxury-value-perception"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["materialism"], typicalOutcomes: ["willingness-to-pay-premium", "purchase-intention"],
       references: ["10.1080/10696679.1999.11501839"],
+      workplacePhrases: [
+        "ステータスを示せる商品が欲しい",
+        "見栄えのするブランドを求めている",
+        "地位を感じさせる消費が弱い",
+        "威信のある選択肢として見られたい",
+        "周囲に誇れるブランドにしたい",
+      ],
     },
-    {
+{
       id: "perceived-brand-globalness",
       nameJa: "知覚ブランド・グローバル性",
       nameEn: "Perceived Brand Globalness",
@@ -879,8 +1320,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["brand-local-iconness", "consumer-based-brand-equity", "brand-attitude", "purchase-intention", "country-of-origin-image"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["brand-attitude", "purchase-intention", "consumer-based-brand-equity"],
       references: ["10.1057/palgrave.jibs.8400002", "10.1177/1069031X20973184"],
+      workplacePhrases: [
+        "世界で知られている感じがしない",
+        "グローバルなブランドに見えない",
+        "海外でも通用する印象が弱い",
+        "世界展開している印象を強めたい",
+        "グローバル感が伝わらない",
+      ],
     },
-    {
+{
       id: "brand-local-iconness",
       nameJa: "ブランドのローカル象徴性",
       nameEn: "Brand Local Iconness",
@@ -889,8 +1337,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["perceived-brand-globalness", "consumer-based-brand-equity", "brand-attitude", "purchase-intention", "country-of-origin-image"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["brand-attitude", "purchase-intention", "consumer-based-brand-equity"],
       references: ["10.1057/palgrave.jibs.8400002", "10.1177/1069031X20973184"],
+      workplacePhrases: [
+        "地域らしさを象徴していない",
+        "地元の顔としての印象が薄い",
+        "文化を代表するブランドに見えない",
+        "ローカルアイコンとして育てたい",
+        "この土地ならでは感が欲しい",
+      ],
     },
-    {
+{
       id: "perceived-brand-authenticity",
       nameJa: "知覚ブランド真正性",
       nameEn: "Perceived Brand Authenticity",
@@ -899,8 +1354,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["brand-credibility", "brand-trust", "self-brand-connection", "brand-attachment", "advertising-skepticism"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["brand-experience"], typicalOutcomes: ["brand-attachment", "word-of-mouth-intention", "purchase-intention"],
       references: ["10.1016/j.jcps.2014.11.006"],
+      workplacePhrases: [
+        "本物らしさが伝わらない",
+        "一貫性がなく作り物に見える",
+        "誠実なブランドだと感じてもらえない",
+        "時間を超えた本物感が欲しい",
+        "真正だと評価されたい",
+      ],
     },
-    {
+{
       id: "brand-anthropomorphism",
       nameJa: "ブランド擬人化知覚",
       nameEn: "Brand Anthropomorphism",
@@ -909,8 +1371,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["brand-personality", "brand-trust", "brand-attachment", "brand-loyalty"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["brand-experience"], typicalOutcomes: ["brand-trust", "brand-loyalty", "brand-attachment"],
       references: ["10.1016/j.ijresmar.2020.02.007"],
+      workplacePhrases: [
+        "ブランドに人間らしさを感じない",
+        "人格があるように見えない",
+        "話しかける対象になっていない",
+        "人のように感じるブランドにしたい",
+        "感情や意思があるように見せたい",
+      ],
     },
-    {
+{
       id: "customer-inspiration",
       nameJa: "顧客インスピレーション",
       nameEn: "Customer Inspiration",
@@ -919,8 +1388,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["customer-experience", "brand-experience", "purchase-intention", "buying-impulsiveness", "brand-loyalty"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["customer-experience", "brand-experience"], typicalOutcomes: ["purchase-intention", "brand-loyalty", "word-of-mouth-intention"],
       references: ["10.1509/jm.15.0007"],
+      workplacePhrases: [
+        "新しい着想が生まれない",
+        "刺激を受けて動きたくならない",
+        "インスピレーションが湧かない",
+        "ひらめきから行動につなげたい",
+        "着想を与えるマーケにしたい",
+      ],
     },
-    {
+{
       id: "brand-coolness",
       nameJa: "ブランド・クールネス",
       nameEn: "Brand Coolness",
@@ -929,8 +1405,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["perceived-brand-authenticity", "status-consumption", "consumer-need-for-uniqueness", "brand-personality", "willingness-to-pay-premium"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["brand-experience"], typicalOutcomes: ["brand-attitude", "word-of-mouth-intention", "willingness-to-pay-premium"],
       references: ["10.1177/0022242919857698", "10.1108/JPBM-05-2024-5146"],
+      workplacePhrases: [
+        "クールだと思われていない",
+        "かっこいい印象が弱い",
+        "流行り廃りで埋もれている",
+        "独自のクールさを出したい",
+        "センスが良いと評価されたい",
+      ],
     },
-    {
+{
       id: "psychological-ownership",
       nameJa: "心理的所有感",
       nameEn: "Psychological Ownership",
@@ -939,8 +1422,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["organizational-commitment", "organizational-identification", "job-satisfaction", "organizational-citizenship-behavior"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["organizational-citizenship-behavior"],
       references: ["10.1002/job.249", "10.5465/amr.2001.4378028"],
+      workplacePhrases: [
+        "自分の仕事だと感じられない",
+        "私たちの案件という感覚がない",
+        "所有感が薄く他人事になっている",
+        "自分ごととして引き受けてほしい",
+        "心理的な持ち分を育てたい",
+      ],
     },
-    {
+{
       id: "organizational-citizenship-behavior",
       nameJa: "組織市民行動",
       nameEn: "Organizational Citizenship Behavior",
@@ -949,8 +1439,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["organizational-commitment", "job-satisfaction", "psychological-ownership", "organizational-identification", "customer-citizenship-behavior", "workplace-deviance"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: ["job-satisfaction", "organizational-commitment", "psychological-ownership"], typicalOutcomes: [],
       references: ["10.1177/014920639101700305"],
+      workplacePhrases: [
+        "頼まれていない助け合いが起きない",
+        "役割外の貢献が少ない",
+        "自発的な協力が広がらない",
+        "周りを助ける行動を増やしたい",
+        "プラスアルファの行動が欲しい",
+      ],
     },
-    {
+{
       id: "servant-leadership",
       nameJa: "サーバント・リーダーシップ",
       nameEn: "Servant Leadership",
@@ -967,8 +1464,15 @@ const ATLAS_DATA = {
         caution: "Ehrhart（2004）、van DierendonckらのServant Leadership Survey（SLS）と小林らのSLS-J、劉培（2013）の24項目日本版は、LidenのSL-28／SL-7とは別尺度です。LMX-7とも同一視しないでください。",
       },
       references: ["10.1016/j.leaqua.2008.01.006", "10.1016/j.leaqua.2014.12.002"],
+      workplacePhrases: [
+        "上司が部下の成長を後回しにする",
+        "奉仕するリーダーがいない",
+        "現場を支える姿勢が弱い",
+        "人を育てるリーダーシップが欲しい",
+        "部下に尽くす上司像を広げたい",
+      ],
     },
-    {
+{
       id: "ethical-leadership",
       nameJa: "倫理的リーダーシップ",
       nameEn: "Ethical Leadership",
@@ -977,8 +1481,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["leader-member-exchange", "servant-leadership", "organizational-justice", "transformational-leadership", "authentic-leadership"],
       parentConcepts: [], childConcepts: [],       typicalAntecedents: [], typicalOutcomes: ["job-satisfaction"],
       references: ["10.1016/j.obhdp.2005.03.002"],
+      workplacePhrases: [
+        "上司の行動が手本にならない",
+        "倫理的な見本が見えない",
+        "正しい行動を示す上司が少ない",
+        "規範的なリーダーを増やしたい",
+        "不正を許さない上司文化にしたい",
+      ],
     },
-    {
+{
       id: "employee-voice",
       nameJa: "従業員の発言行動",
       nameEn: "Employee Voice (extra-role promotive voice)",
@@ -987,8 +1498,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["organizational-citizenship-behavior"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.2307/256902"],
+      workplacePhrases: [
+        "改善提案が出てこない",
+        "問題を言っても取り上げられない",
+        "建設的な意見が現場から上がらない",
+        "声を上げやすい仕組みにしたい",
+        "発言行動を増やしたい",
+      ],
     },
-    {
+{
       id: "abusive-supervision",
       nameJa: "虐待的監督",
       nameEn: "Abusive Supervision",
@@ -997,8 +1515,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["ethical-leadership", "leader-member-exchange", "servant-leadership", "employee-voice", "workplace-incivility", "workplace-deviance", "transformational-leadership", "workplace-ostracism"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.2307/1556375"],
+      workplacePhrases: [
+        "上司から侮辱的な扱いを受ける",
+        "怒鳴られることが続いている",
+        "敵意のある言動に苦しんでいる",
+        "虐待的な監督を止めたい",
+        "上司の威圧をなくしたい",
+      ],
     },
-    {
+{
       id: "workplace-incivility",
       nameJa: "職場インシビリティ",
       nameEn: "Workplace Incivility",
@@ -1007,8 +1532,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["abusive-supervision", "workplace-deviance", "workplace-ostracism"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1037/1076-8998.6.1.64"],
+      workplacePhrases: [
+        "些細な無礼が続いている",
+        "見下した態度を取られる",
+        "挨拶もされない空気がある",
+        "インシビリティを減らしたい",
+        "軽んじられる経験がつらい",
+      ],
     },
-    {
+{
       id: "innovative-work-behavior",
       nameJa: "革新的業務行動",
       nameEn: "Innovative Work Behavior",
@@ -1017,8 +1549,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["consumer-innovativeness", "proactive-personality", "job-crafting"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.5465/256701"],
+      workplacePhrases: [
+        "新しいアイデアが出てこない",
+        "提案が実装まで届かない",
+        "現場の革新行動が弱い",
+        "アイデアを形にする動きが欲しい",
+        "創造的な業務行動を増やしたい",
+      ],
     },
-    {
+{
       id: "transformational-leadership",
       nameJa: "変革型リーダーシップ",
       nameEn: "Transformational Leadership",
@@ -1034,8 +1573,15 @@ const ATLAS_DATA = {
         caution: "倫理的リーダーシップ（ELS-10）、サーバント・リーダーシップ（SL-28／SL-7）、LMX、虐待的監督とは別概念です。GTL などの代替短尺、Long 版、Actual/Ought（90項目）は登録していません。開発論文1本に固定された学術尺度ではなく、商業器です。ライセンスなしの項目転載はできません。",
       },
       references: ["10.1037/t03624-000"],
+      workplacePhrases: [
+        "ビジョンで鼓舞される感じがない",
+        "変革を促すリーダーがいない",
+        "知的刺激を与えられない",
+        "変革型の上司を育てたい",
+        "理想で人を動かすリーダーが欲しい",
+      ],
     },
-    {
+{
       id: "authentic-leadership",
       nameJa: "真正なリーダーシップ",
       nameEn: "Authentic Leadership",
@@ -1051,8 +1597,15 @@ const ATLAS_DATA = {
         caution: "Mind Garden では研究許可と License to Administer が分かれます。項目本文は掲載しません。ELS-10、SL の倫理的行動、MLQ とは別尺度です。次元ごとの項目配分（二次ソースの例）は確定内訳にしていません。",
       },
       references: ["10.1177/0149206307308913"],
+      workplacePhrases: [
+        "上司が本音で話していない",
+        "自己認識が弱いリーダーが多い",
+        "透明性のないマネジメントだ",
+        "真正なリーダーシップが欲しい",
+        "建前だけの上司を減らしたい",
+      ],
     },
-    {
+{
       id: "turnover-intention",
       nameJa: "離職意向",
       nameEn: "Turnover Intention",
@@ -1068,8 +1621,16 @@ const ATLAS_DATA = {
         caution: "Mobley 系、Kelloway らの3項目運用、Roodt（2004）の15項目原版は登録していません。組織コミットメントや職務満足の逆転項目として扱わないでください。Bothma & Roodt（2013）は短尺の検証論文であり、使用研究には入れていません。",
       },
       references: ["10.4102/sajhrm.v11i1.507"],
+      workplacePhrases: [
+        "若手がすぐ辞める",
+        "転職を本気で考えている",
+        "辞めたい気持ちが強い",
+        "退職意向が高まっている",
+        "この会社に残る気がない",
+        "離職を止めたい",
+      ],
     },
-    {
+{
       id: "workplace-deviance",
       nameJa: "逆生産的仕事行動（職場逸脱）",
       nameEn: "Counterproductive Work Behavior / Workplace Deviance",
@@ -1085,8 +1646,15 @@ const ATLAS_DATA = {
         caution: "Cortina らの WIS-7（低強度・意図が曖昧）、Tepper の AS-15（上司の敵意）、Williams–Anderson の OCB は別尺度です。Spector らの CWB-C は登録していません。",
       },
       references: ["10.1037/0021-9010.85.3.349"],
+      workplacePhrases: [
+        "ルール破りが目につく",
+        "組織を傷つける行為がある",
+        "遅刻やサボりが増えている",
+        "対人的な嫌がらせが起きている",
+        "逸脱行動を抑えたい",
+      ],
     },
-    {
+{
       id: "person-organization-fit",
       nameJa: "個人–組織適合",
       nameEn: "Person–Organization Fit",
@@ -1102,8 +1670,15 @@ const ATLAS_DATA = {
         caution: "ニーズ–供給適合と要求–能力適合は、同じ論文の別次元であり、今回は登録していません。組織同一視や組織コミットメントの短縮版ではありません。通例は7件法ですが、研究により5件法も使われます。",
       },
       references: ["10.1037/0021-9010.87.5.875"],
+      workplacePhrases: [
+        "会社の価値観が自分に合わない",
+        "組織文化とのミスマッチを感じる",
+        "ここで働く意味がしっくりこない",
+        "価値観の合う採用をしたい",
+        "個人と組織のフィットを高めたい",
+      ],
     },
-    {
+{
       id: "work-family-conflict",
       nameJa: "ワーク・ファミリー・コンフリクト",
       nameEn: "Work–Family Conflict",
@@ -1121,8 +1696,15 @@ const ATLAS_DATA = {
         caution: "Netemeyer-10とCarlson-18は別の測定系統です。渡井らの検証をNetemeyer-10へ転用しません。Carlson系の6次元には高い因子間相関や分析による構造の違いがあり、英日間の測定不変性は未確認です。概念水準のメタ分析も18項目版だけの結果ではありません。",
       },
       references: ["10.1037/0021-9010.81.4.400", "10.1006/jvbe.1999.1713", "10.1539/sangyoeisei.48.71", "10.1037/a0022170"],
+      workplacePhrases: [
+        "仕事が家庭を圧迫している",
+        "家庭の事情が仕事に響く",
+        "両立ができず苦しんでいる",
+        "ワークファミリーの衝突を減らしたい",
+        "仕事と家庭の両立を支えたい",
+      ],
     },
-    {
+{
       id: "psychological-contract-breach",
       nameJa: "心理的契約の不履行",
       nameEn: "Psychological Contract Breach",
@@ -1138,8 +1720,15 @@ const ATLAS_DATA = {
         caution: "violation は感情的反応であり、今回は登録していません。知覚組織支援や組織的公正と近接しますが、約束の不履行認知として分けてください。開発・検証の縦断論文は使用研究に入れていません。回答形式の件数は根拠上未確定です。",
       },
       references: ["10.1002/1099-1379(200008)21:5<525::AID-JOB40>3.0.CO;2-T"],
+      workplacePhrases: [
+        "約束が守られていないと感じる",
+        "入社時の話と違う",
+        "期待を裏切られた気分だ",
+        "心理的契約の不履行を減らしたい",
+        "言っていた待遇と違う",
+      ],
     },
-    {
+{
       id: "job-insecurity",
       nameJa: "職の不安定性",
       nameEn: "Job Insecurity",
@@ -1155,8 +1744,15 @@ const ATLAS_DATA = {
         caution: "Hellgren らの量的・質的な多次元版は登録していません。感情的な不安と同一視しないでください。1項目逆転は通説であり、どの項目かは原典の表を開いて確定していません。",
       },
       references: ["10.1080/1359432X.2012.745989"],
+      workplacePhrases: [
+        "この先も雇ってもらえるか不安",
+        "職が危ういと感じる",
+        "リストラの噂で落ち着かない",
+        "雇用の不安を和らげたい",
+        "職の安定感が欲しい",
+      ],
     },
-    {
+{
       id: "trust-in-supervisor",
       nameJa: "上司への信頼",
       nameEn: "Trust in Supervisor",
@@ -1172,8 +1768,15 @@ const ATLAS_DATA = {
         caution: "Mayer & Davis（1999、DOI 10.1037/0021-9010.84.1.123）の trustworthiness と信頼は登録していません。原文脈は経営層と人事評価制度です。LMX やブランド信頼とも別概念です。組織への信頼は別候補です。回答形式の件数は根拠上未確定です。",
       },
       references: ["10.2307/256727"],
+      workplacePhrases: [
+        "上司を信頼できない",
+        "上司に本音を話せない",
+        "上司の判断が信じられない",
+        "上司との信頼を築きたい",
+        "任せられる上司になってほしい",
+      ],
     },
-    {
+{
       id: "proactive-personality",
       nameJa: "プロアクティブ・パーソナリティ",
       nameEn: "Proactive Personality",
@@ -1190,8 +1793,15 @@ const ATLAS_DATA = {
         caution: "Parker らのプロアクティブ行動尺度、ジョブ・クラフティング、Scott & Bruce の革新的業務行動は行動であり、この特性尺度ではありません。10項目は任意抜粋ではなく、1999年論文の短尺です。開発論文は使用研究に入れていません。",
       },
       references: ["10.1002/job.4030140202", "10.1037/0021-9010.84.3.416"],
+      workplacePhrases: [
+        "自ら動く人が少ない",
+        "待ちの姿勢が強い",
+        "機会を見つけて動ける人材が欲しい",
+        "先回りする人が育っていない",
+        "プロアクティブな人材を増やしたい",
+      ],
     },
-    {
+{
       id: "role-ambiguity-role-conflict",
       nameJa: "役割曖昧性・役割葛藤",
       nameEn: "Role Ambiguity and Role Conflict",
@@ -1207,8 +1817,15 @@ const ATLAS_DATA = {
         caution: "原プールは約29項目で、研究により6–8項目ずつの抜粋があります。登録しているのは通例の14項目（8+6）です。心理的エンパワーメントの自己決定や組織的公正とは別です。曖昧性項目の逆転は、明晰さ表現のためという通説です。",
       },
       references: ["10.2307/2391486"],
+      workplacePhrases: [
+        "何を期待されているか分からない",
+        "矛盾した指示を同時に受ける",
+        "役割が曖昧で動けない",
+        "役割の衝突で困っている",
+        "期待をはっきりさせたい",
+      ],
     },
-    {
+{
       id: "job-characteristics",
       nameJa: "職務特性",
       nameEn: "Job Characteristics (Work Design)",
@@ -1224,8 +1841,15 @@ const ATLAS_DATA = {
         caution: "自律性3側面×各3項目＝9項目などの下位抜粋は、正式な短縮版として登録していません。任意抜粋を WDQ そのものと呼ばないでください。Hackman & Oldham（1975）の JDS（DOI 10.1037/h0076546。通例は中核15項目）は古典の代替であり、今回は登録していません。心理的エンパワーメントやジョブ・クラフティングの代わりにはなりません。",
       },
       references: ["10.1037/0021-9010.91.6.1321"],
+      workplacePhrases: [
+        "仕事の単調さがつらい",
+        "スキルが活きない設計になっている",
+        "フィードバックが少ない仕事だ",
+        "やりがいのある職務設計にしたい",
+        "仕事の自律性が低い",
+      ],
     },
-    {
+{
       id: "workaholism",
       nameJa: "ワーカホリズム",
       nameEn: "Workaholism (Work Addiction)",
@@ -1241,8 +1865,15 @@ const ATLAS_DATA = {
         caution: "ワーク・エンゲイジメントは充実した仕事への心理状態、バーンアウトは慢性ストレスに伴う消耗状態です。ワーカホリズムは過度かつ強迫的に働く傾向として原典で両者から弁別されます。仕事後の自由時間でのリカバリー経験（Sonnentag & Fritz の REQ-16、島津らの REQ-J）は別概念です。心理的距離だけの利用はフル16項目ではありません。長尺DUWAS（17項目・20項目系）、WART、WorkBAT は登録していません。名称は Workaholism と Work Addiction の揺れがあります。開発論文は使用研究に入れていません。",
       },
       references: ["10.1177/1069397109337239"],
+      workplacePhrases: [
+        "休まず働いてしまう",
+        "働かないと落ち着かない",
+        "無理に働き続けている",
+        "強迫的に仕事してしまう",
+        "働き過ぎを抑えたい",
+      ],
     },
-    {
+{
       id: "thriving-at-work",
       nameJa: "職場での繁栄（スライビング）",
       nameEn: "Thriving at Work",
@@ -1258,8 +1889,15 @@ const ATLAS_DATA = {
         caution: "ワーク・エンゲイジメントは活力・熱意・没頭です。活力の側面は重なりますが、スライビングは学習を必須とする同時状態です。心理的安全性はチームの対人リスクについての共有信念、ジョブ・クラフティングは仕事を作り変える行動です。Spreitzer ら（2005）は概念枠であり、尺度の旗艦は2012年論文です。開発論文は使用研究に入れていません。",
       },
       references: ["10.1002/job.756"],
+      workplacePhrases: [
+        "学びながら成長している実感がない",
+        "活力と学習が同時に感じられない",
+        "職場で栄えている感じがしない",
+        "成長と活気の両方を高めたい",
+        "スライビングできる職場にしたい",
+      ],
     },
-    {
+{
       id: "meaningful-work",
       nameJa: "意味のある仕事",
       nameEn: "Meaningful Work",
@@ -1275,8 +1913,15 @@ const ATLAS_DATA = {
         caution: "心理的エンパワーメントは Spreitzer の4認知（意味、有能感、自己決定、影響力）です。その「意味」は一側面であり、WAMI の職業意義とは別概念です。Lips-Wiersma 系と、より大きな善の単項目運用は登録していません。開発論文は使用研究に入れていません。",
       },
       references: ["10.1177/1069072711436160"],
+      workplacePhrases: [
+        "この仕事に意味を感じない",
+        "何のために働いているか分からない",
+        "社会への貢献が見えない",
+        "意味のある仕事だと感じたい",
+        "仕事の意義を高めたい",
+      ],
     },
-    {
+{
       id: "workplace-ostracism",
       nameJa: "職場排斥",
       nameEn: "Workplace Ostracism",
@@ -1292,8 +1937,15 @@ const ATLAS_DATA = {
         caution: "職場インシビリティは、低強度で加害意図が曖昧な無礼・見下しです。虐待的監督は、上司による持続的な敵意的な言語的・非言語的行動で、身体的接触を含みません。職場排斥の中核は、何もされないこと、無視・排除の知覚です。社会的陰謀（social undermining）などの近接尺度は旗艦にしていません。開発論文は使用研究に入れていません。",
       },
       references: ["10.1037/a0012743"],
+      workplacePhrases: [
+        "職場で無視されている",
+        "会話に入れてもらえない",
+        "排斥されている感覚がある",
+        "仲間外れをなくしたい",
+        "孤立させられる経験がつらい",
+      ],
     },
-    {
+{
       id: "empowering-leadership",
       nameJa: "エンパワーリング・リーダーシップ",
       nameEn: "Empowering Leadership",
@@ -1310,8 +1962,15 @@ const ATLAS_DATA = {
         caution: "心理的エンパワーメント（Spreitzer）は部下の認知状態です。ArnoldらのELQは別尺度です。Zhang & Bartol（2010）付録の12項目はAhearne Methodsの10項目と一致しません。12項目版をLEB-10と同一視しないでください。PELS は24項目・6次元の別尺度です。LEB-10 や Arnold らの ELQ と同一視しないでください。",
       },
       references: ["10.1037/0021-9010.90.5.945", "10.3389/fpsyg.2025.1539085"],
+      workplacePhrases: [
+        "裁量を与えてくれない上司だ",
+        "意思決定に参加させてもらえない",
+        "自信を後押ししてくれない",
+        "エンパワーする上司が欲しい",
+        "部下に権限を渡すリーダーにしたい",
+      ],
     },
-    {
+{
       id: "attitude-toward-the-ad",
       nameJa: "広告態度",
       nameEn: "Attitude Toward the Ad (Aad)",
@@ -1327,8 +1986,15 @@ const ATLAS_DATA = {
         caution: "開発一論文が固定項目数を定めた尺度ではありません。4–6項目版も流通します。登録しているのは通例の3項目意味微分です。ブランド態度、広告懐疑、Mitchell & Olson（1981）や Muehling & McCann（1993）のレビューが扱う別項目セットと同一視しないでください。",
       },
       references: ["10.1177/002224378602300205", "10.1177/002224298905300204"],
+      workplacePhrases: [
+        "広告そのものが嫌いだと感じる",
+        "このCMの好感度が低い",
+        "広告への印象が悪い",
+        "広告態度を良くしたい",
+        "見ていて不快な広告になっている",
+      ],
     },
-    {
+{
       id: "hedonic-utilitarian-attitude",
       nameJa: "快楽的・功利的態度",
       nameEn: "Hedonic and Utilitarian Attitudes",
@@ -1344,8 +2010,15 @@ const ATLAS_DATA = {
         caution: "買物価値（Babinらの買物体験における快楽的価値・功利的価値）とは別概念です。ブランド態度をこの2次元に分解して使う場合も、全体的なブランド態度尺度の短縮版ではありません。",
       },
       references: ["10.1509/jmkr.40.3.310.19238"],
+      workplacePhrases: [
+        "楽しさも実用性も弱い",
+        "役に立つ印象だけでつまらない",
+        "快感としての魅力が足りない",
+        "快楽と実用の両方で評価されたい",
+        "便利だが楽しくないと言われる",
+      ],
     },
-    {
+{
       id: "consumer-susceptibility-to-interpersonal-influence",
       nameJa: "対人的影響への消費者感受性",
       nameEn: "Consumer Susceptibility to Interpersonal Influence",
@@ -1354,8 +2027,15 @@ const ATLAS_DATA = {
       relatedConcepts: [],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1086/209186"],
+      workplacePhrases: [
+        "他人の意見で買い方が変わる",
+        "周囲の目を気にして選ぶ",
+        "おすすめに流されやすい客層",
+        "対人影響を受けやすい層に届けたい",
+        "評判や期待に左右される",
+      ],
     },
-    {
+{
       id: "need-for-cognition",
       nameJa: "認知欲求",
       nameEn: "Need for Cognition",
@@ -1372,8 +2052,15 @@ const ATLAS_DATA = {
         caution: "日本語15項目はNFC-18の逐語翻訳や正式な15項目短縮版ではありません。1991年の1因子と2020年のWeb標本の3因子を区別し、対象者・回答形式・逆転項目の影響を確認します。",
       },
       references: ["10.1207/s15327752jpa4803_13", "10.14966/jssp.KJ00003725148"],
+      workplacePhrases: [
+        "深く考えてから決めたい客が多い",
+        "情報を読んで楽しむ層がいる",
+        "考えることが好きな人向けにしたい",
+        "認知欲求の高い層に刺さる説明が欲しい",
+        "簡単すぎる訴求では物足りない",
+      ],
     },
-    {
+{
       id: "source-credibility",
       nameJa: "情報源信頼性（エンドーサー）",
       nameEn: "Source Credibility (Celebrity Endorser Credibility)",
@@ -1389,8 +2076,15 @@ const ATLAS_DATA = {
         caution: "ブランド信憑性はブランド属性の評価です。インフルエンサー研究への転用は多いですが、原典はセレブリティ・エンドーサー文脈です。",
       },
       references: ["10.1080/00913367.1990.10673191"],
+      workplacePhrases: [
+        "推薦者が信じられない",
+        "タレントの専門性が弱い",
+        "情報源としての魅力が足りない",
+        "信頼できる発信者にしたい",
+        "エンドーサーの説得力が弱い",
+      ],
     },
-    {
+{
       id: "perceived-csr",
       nameJa: "企業の社会的責任の知覚",
       nameEn: "Perceived Corporate Social Responsibility",
@@ -1399,8 +2093,15 @@ const ATLAS_DATA = {
       relatedConcepts: ["green-consumption-values"],
       parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
       references: ["10.1007/s10551-008-9780-6"],
+      workplacePhrases: [
+        "社会的責任を果たしていない印象",
+        "CSRが伝わっていない",
+        "従業員や環境への配慮が見えない",
+        "責任ある企業だと感じてもらいたい",
+        "社会貢献の取り組みが知られていない",
+      ],
     },
-    {
+{
       id: "relationship-commitment",
       nameJa: "関係的コミットメント",
       nameEn: "Relationship Commitment",
@@ -1416,8 +2117,15 @@ const ATLAS_DATA = {
         caution: "組織コミットメントは従業員と組織の関係です。ブランド・ロイヤルティは再購買や態度的忠誠です。付録Aのサンプル3項目を、原版が3項目であることの根拠にはしません。3項目だけの短縮利用は、方法が明示された使用研究を開くまで登録していません。顧客向けに文言を変えた適応や、Allen & Meyerの感情的コミットメントの転用は、この原版7項目そのものではありません。",
       },
       references: ["10.1177/002224299405800302"],
+      workplacePhrases: [
+        "長く付き合う関係になっていない",
+        "関係を続けたい気持ちが弱い",
+        "取引先との継続意向が薄い",
+        "関係維持に力を入れてほしい",
+        "関係的コミットを高めたい",
+      ],
     },
-    {
+{
       id: "customer-citizenship-behavior",
       nameJa: "顧客市民行動",
       nameEn: "Customer Citizenship Behavior",
@@ -1433,8 +2141,15 @@ const ATLAS_DATA = {
         caution: "同一論文の参加行動（Participation）側と、8次元・計29項目の共創全体は登録していません。肯定的クチコミ意向より広い役割外貢献です。従業員のOCBI/OCBOとは別概念です。",
       },
       references: ["10.1016/j.jbusres.2012.02.026"],
+      workplacePhrases: [
+        "顧客からの自発的な協力がない",
+        "フィードバックをもらえない",
+        "他の客を助けてくれない",
+        "推奨や寛容な行動を増やしたい",
+        "顧客のプラスの貢献が欲しい",
+      ],
     },
-    {
+{
       id: "country-of-origin-image",
       nameJa: "原産国イメージ",
       nameEn: "Country-of-Origin Image",
@@ -1450,8 +2165,15 @@ const ATLAS_DATA = {
         caution: "Roth & Romeo（1992）の4評価次元は枠組み寄りのため登録していません。同一系統の24項目・6次元への精選も別レコードです。特定製品属性は自動車など製品特化です。長尺のため、複数概念調査では回答負担を確認してください。",
       },
       references: ["10.1080/00913367.1994.10673430"],
+      workplacePhrases: [
+        "原産国のイメージが弱い",
+        "どこの国の製品か伝わらない",
+        "国のイメージが購買を左右する",
+        "原産国の好印象を活かしたい",
+        "国イメージが足を引っ張っている",
+      ],
     },
-    {
+{
       id: "social-influence",
       nameJa: "社会的影響",
       nameEn: "Social Influence (UTAUT)",
@@ -1467,8 +2189,15 @@ const ATLAS_DATA = {
         caution: "知覚有用性はパフォーマンス期待、知覚容易性は努力期待に対応するため、今回は追加していません。促進条件、UTAUT2の快楽動機・価格価値・習慣もこの尺度には含めません。組織の必須利用と消費者の任意利用では、社会的影響の効き方が異なります。",
       },
       references: ["10.2307/30036540"],
+      workplacePhrases: [
+        "周りが使っていないと導入しにくい",
+        "重要な人が勧めてくれない",
+        "周囲の期待が利用を後押ししない",
+        "社会的影響で導入を促したい",
+        "みんなが使うべきだと思われたい",
+      ],
     },
-    {
+{
       id: "facilitating-conditions",
       nameJa: "促進条件",
       nameEn: "Facilitating Conditions (UTAUT)",
@@ -1484,8 +2213,15 @@ const ATLAS_DATA = {
         caution: "知覚有用性と知覚容易性は既存概念です。社会的影響は別概念として登録しています。UTAUTを一つのメガ概念にはせず、UTAUT2の快楽動機・価格価値・習慣は今回入れていません。",
       },
       references: ["10.2307/30036540"],
+      workplacePhrases: [
+        "使える環境が整っていない",
+        "サポート体制が足りない",
+        "導入の土台が弱い",
+        "利用を支える条件を整えたい",
+        "インフラや助けが不足している",
+      ],
     },
-    {
+{
       id: "compulsive-buying",
       nameJa: "強迫購買",
       nameEn: "Compulsive Buying",
@@ -1501,8 +2237,15 @@ const ATLAS_DATA = {
         caution: "衝動購買傾向は、熟考せずその場で買いやすい個人差です。オンライン・ショッピング依存（OSA-18）は別概念です。Faber & O'Guinn（1992）の7項目臨床スクリーナ（DOI 10.1086/209315）は登録していません。臨床カットオフは原典の表を開いていないため採用しません。診断ツールとしては使わないでください。",
       },
       references: ["10.1086/591108"],
+      workplacePhrases: [
+        "買わずにいられない状態がある",
+        "買い物をコントロールできない",
+        "繰り返し買ってしまい苦しむ",
+        "強迫的な購買を抑えたい",
+        "衝動が止まらない買い方が問題",
+      ],
     },
-    {
+{
       id: "green-consumption-values",
       nameJa: "グリーン消費価値",
       nameEn: "Green Consumption Values",
@@ -1518,8 +2261,15 @@ const ATLAS_DATA = {
         caution: "知覚CSRは企業側の責任知覚です。物質主義は所有の中心性です。DunlapらのNEPのような一般環境関心は登録していません。学会発表段階のGREEN-Jは、検証済み日本語版としては扱いません。",
       },
       references: ["10.1016/j.jcps.2013.11.002"],
+      workplacePhrases: [
+        "環境に良い選択をしたい客がいる",
+        "エコ消費の価値が伝わらない",
+        "グリーンな購買を増やしたい",
+        "環境配慮が決め手になっていない",
+        "地球に優しい買い方を後押ししたい",
+      ],
     },
-    {
+{
       "id": "persuasion-knowledge",
       "nameJa": "説得知識",
       "nameEn": "Persuasion Knowledge",
@@ -1559,9 +2309,16 @@ const ATLAS_DATA = {
         "10.1086/321951",
         "10.1086/209380",
         "10.1080/02650487.2018.1470485"
-      ]
+      ],
+      workplacePhrases: [
+        "売り込みだと見抜かれている",
+        "説得の手口がバレている",
+        "広告の狙いを警戒されている",
+        "説得知識に配慮した伝え方にしたい",
+        "操作されていると感じさせたくない",
+      ],
     },
-    {
+{
       id: "luxury-value-perception",
       nameJa: "ラグジュアリー価値知覚",
       nameEn: "Luxury Value Perception",
@@ -1577,8 +2334,15 @@ const ATLAS_DATA = {
         caution: "長尺です。概念上の上位枠には財務も含まれますが、2009年の探索的因子分析で残った10因子に財務次元はなく、価格は調整変数として述べられています。Hennigsら（2012）の短縮版と、Vigneron & Johnsonのブランド・ラグジュアリー指標は登録していません。ステータス消費は地位表示の動機、物質主義は所有の中心性、独自性欲求は差異化、知覚価値は便益と犠牲の総合、価格プレミアム支払意思は追加支払いの意向です。",
       },
       references: ["10.1002/mar.20292"],
+      workplacePhrases: [
+        "ラグジュアリーの価値が伝わらない",
+        "高級である理由が分からない",
+        "機能以外の価値が見えない",
+        "贅沢の価値を感じてもらいたい",
+        "社会的価値が弱いと言われる",
+      ],
     },
-    {
+{
       id: "job-embeddedness",
       nameJa: "職務埋め込み",
       nameEn: "Job Embeddedness",
@@ -1594,8 +2358,15 @@ const ATLAS_DATA = {
         caution: "Mitchell, Holtom, Lee, Sablynski, & Erez（2001）の複合職務埋め込み（Crossley らの方法節では40項目。組織と地域社会の links・fit・sacrifice）は登録していません。Lee らの on/off 版、Allen ら（2016）Study 2 の Mitchell 短縮9項目も別物です。離職意向は Bothma & Roodt の TIS-6、組織への心理的絆は組織コミットメントとして分けてください。開発論文と2011年の正誤は使用研究に入れていません。正誤の本文は未開封です。Allen ら Study 1 の日本語使用は7件法への改変と逆翻訳であり、検証済み日本語版ではありません。項目本文は掲載しません。",
       },
       references: ["10.1037/0021-9010.92.4.1031"],
+      workplacePhrases: [
+        "職場に留まる結びつきが弱い",
+        "離れても惜しくない状態だ",
+        "埋め込みが浅く辞めやすい",
+        "人や仕事への結びつきを強めたい",
+        "ここに根づいている実感が欲しい",
+      ],
     },
-    {
+{
       id: "recovery-experience",
       nameJa: "リカバリー経験",
       nameEn: "Recovery Experiences",
@@ -1612,8 +2383,15 @@ const ATLAS_DATA = {
         caution: "ワーカホリズムは過度かつ強迫的に働く傾向、バーンアウトは慢性的な仕事ストレスに伴う消耗状態です。リカバリー経験はそのどちらでもなく、仕事後の自由時間での回復経験です。心理的距離（psychological detachment）だけ、または他の1下位尺度だけの利用は、フル16項目の REQ-16／REQ-J ではありません。その利用は使用研究に登録していません。開発論文と日本語の検証論文は使用研究に入れていません。項目本文は掲載しません。",
       },
       references: ["10.1037/1076-8998.12.3.204", "10.1539/joh.11-0220-OA"],
+      workplacePhrases: [
+        "仕事後に頭が休まらない",
+        "オフでも仕事のことが離れない",
+        "リラックスできる時間が取れない",
+        "リカバリーできる休み方が欲しい",
+        "自由時間を自分で決められない",
+      ],
     },
-    {
+{
       id: "psychological-capital",
       nameJa: "心理的資本",
       nameEn: "Psychological Capital (PsyCap)",
@@ -1630,8 +2408,15 @@ const ATLAS_DATA = {
         caution: "PCQ-24 は職場文脈の商用尺度です。研究許可と License to Administer は分かれ、ライセンスなしの項目転載はできません。項目本文は掲載しません。CPC-12R は別レコード dudasova-cpc-12r として登録済みの、職場に限らない別尺度です。池田・波多野・田中・中原（2023、DOI 10.3389/fpsyg.2022.1053601）の日本語検証は CPC-12R のものであり、PCQ-24 の日本語検証ではありません。CPC-12 は別レコードとして未登録です。PCQ-12 は短縮の別レコードとして未登録です。PCQJ は査読誌での PCQ-24 検証としては未確認です。開発論文と、構造を確認した公開論文は使用研究に入れていません。",
       },
       references: ["10.1111/j.1744-6570.2007.00083.x", "10.1371/journal.pone.0247114", "10.3389/fpsyg.2022.1053601"],
+      workplacePhrases: [
+        "前向きな心理資源が足りない",
+        "希望や楽観が持てない",
+        "立ち直る力が弱い",
+        "心理的資本を高めたい",
+        "効力感とレジリエンスが欲しい",
+      ],
     },
-    {
+{
       id: "perceived-enjoyment",
       nameJa: "知覚楽しさ",
       nameEn: "Perceived Enjoyment",
@@ -1647,8 +2432,15 @@ const ATLAS_DATA = {
         caution: "UTAUT2の快楽動機（Venkatesh, Thong, & Xu 2012、DOI 10.2307/41410412）は Kim et al.（2005）から適応した Likert 同意形式の3項目で、別の項目セットです。van der Heijden（2004、DOI 10.2307/25148660）の4組の意味微分も別尺度です。いずれも未登録です。フロー（FSS）やプレゼンスは別概念で、快楽的・功利的態度や買物価値は製品・買物の評価であり、システム利用の楽しさではありません。研究1は現在形、研究2は「would」形の予期形式で、システム名を研究文脈に差し替えます。",
       },
       references: ["10.1111/j.1559-1816.1992.tb00945.x"],
+      workplacePhrases: [
+        "使うこと自体が楽しくない",
+        "操作が退屈で続かない",
+        "楽しさがないと使われない",
+        "使う楽しさを高めたい",
+        "成果以外の楽しさが欲しい",
+      ],
     },
-    {
+{
       id: "technology-readiness",
       nameJa: "技術レディネス",
       nameEn: "Technology Readiness",
@@ -1664,8 +2456,15 @@ const ATLAS_DATA = {
         caution: "TRI 1.0（Parasuraman 2000、36項目）、Lin & Hsieh（2012）の16項目短縮、Radius Insights の10項目版は別の項目セットであり、登録しない。TRI 2.0 は特定システムを指さない特性的傾向で、TAM・UTAUT の知覚有用性・知覚容易性・社会的影響・促進条件・知覚楽しさ（いずれも対象システムへの信念）とは合算しない。項目本文は著作権の対象であり掲載しない。",
       },
       references: ["10.1177/1094670514539730"],
+      workplacePhrases: [
+        "新しい技術への構えが弱い",
+        "技術に不安が強い層がいる",
+        "楽観的に試す人が少ない",
+        "技術レディネスを高めたい",
+        "不快感や不安で導入が進まない",
+      ],
     },
-    {
+{
       id: "absorptive-capacity",
       nameJa: "吸収能力",
       nameEn: "Absorptive Capacity",
@@ -1681,8 +2480,15 @@ const ATLAS_DATA = {
         caution: "研究開発費比率や特許数は代理指標であり、尺度の代わりにしない。Zahra & George（2002）は概念枠で、尺度ではない。Chiva らの組織学習能力（OLC-14）は学習促進条件の従業員知覚であり、合算しない。後続研究の11項目などの短縮・改変は ACAP-14 として扱わない。企業水準の構成概念で、原典の回答者は CEO などのキー・インフォーマント。",
       },
       references: ["10.1016/j.emj.2010.11.002"],
+      workplacePhrases: [
+        "外部の知識を取り込めない",
+        "学んだことを事業に活かせない",
+        "知識の吸収と活用が弱い",
+        "吸収能力を組織で高めたい",
+        "外の知見が社内で止まっている",
+      ],
     },
-    {
+{
       id: "dynamic-capabilities",
       nameJa: "ダイナミック・ケイパビリティ",
       nameEn: "Dynamic Capabilities",
@@ -1698,8 +2504,15 @@ const ATLAS_DATA = {
         caution: "Teece（2007）は概念枠で尺度ではない。特許数・研究開発費・組織再編回数などの代理指標や、提携・新製品開発など特定機能の DC 尺度は旗艦にしない。Wilden ら（2013）の活動頻度型尺度は別の項目集合であり合算しない。捕捉の一部は Flatten らの吸収能力（ACAP-14）の内容を改作しているため、ACAP-14 と同時に使うときは弁別に注意する。感知は反応的な市場志向に近い挙動を示した（原典 §5.2）。企業水準の構成概念で、原典の回答者は CEO などの経営層。",
       },
       references: ["10.1093/icc/dty054"],
+      workplacePhrases: [
+        "環境変化に資源を組み替えられない",
+        "既存のやり方を変えられない",
+        "機会を察知して動けない",
+        "ダイナミックな能力が欲しい",
+        "変化に合わせて再構成したい",
+      ],
     },
-    {
+{
       id: "inclusive-leadership",
       nameJa: "インクルーシブ・リーダーシップ",
       nameEn: "Inclusive Leadership",
@@ -1715,8 +2528,15 @@ const ATLAS_DATA = {
         caution: "原典の因子分析は1因子であり、3側面は内容上の区分として扱い、下位尺度得点の妥当性は原典で検証されていない。Nembhard & Edmondson（2006）の短いリーダー包摂性尺度、Randel ら（2018）系の所属感・独自性に基づく包摂的リーダーシップ、謙虚なリーダーシップ（Owens ら 2013）は別の項目集合であり合算しない。心理的安全性（TPS）は原典では結果変数であり、同じ尺度として扱わない。後続研究の6項目などの抜粋は IL-9 として扱わない。",
       },
       references: ["10.1080/10400419.2010.504654"],
+      workplacePhrases: [
+        "意見を聞いてくれない上司だ",
+        "近づきにくいリーダーが多い",
+        "相談しづらい雰囲気がある",
+        "インクルーシブな上司が欲しい",
+        "誰の声も拾うリーダーにしたい",
+      ],
     },
-    {
+{
       id: "humble-leadership",
       nameJa: "謙虚なリーダーシップ",
       nameEn: "Humble Leadership (Expressed Humility)",
@@ -1732,8 +2552,15 @@ const ATLAS_DATA = {
         caution: "インクルーシブ・リーダーシップ（Carmeli らの IL-9）は開放性・availability・accessibility であり、expressed humility とは別の項目集合です。サーバント・リーダーシップ、エンパワーリング・リーダーシップ、真正なリーダーシップ、倫理的リーダーシップ、LMX とも合算しないでください。Ou ら（2014）の19項目拡張、HEXACO の honesty-humility、modesty は旗艦にしません。自己評定ではありません。著者PDFの terms では研究・教育・私的研究は認められ、商業利用は出版社の明示許諾が必要です。開発論文は使用研究に入れていません。項目本文は掲載しません。",
       },
       references: ["10.1287/orsc.1120.0795"],
+      workplacePhrases: [
+        "上司が自分の弱みを認めない",
+        "他者の貢献を評価しない",
+        "教えられる姿勢がない",
+        "謙虚なリーダーシップが欲しい",
+        "学ぶ姿勢のある上司にしたい",
+      ],
     },
-    {
+{
       id: "creative-self-efficacy",
       nameJa: "創造的自己効力感",
       nameEn: "Creative Self-Efficacy",
@@ -1749,8 +2576,15 @@ const ATLAS_DATA = {
         caution: "Karwowski らの SSCS に含まれる CSE-6、Beghetto（2006）の3項目、Abbott（2010）の多次元版は別の項目集合であり、登録していません。心理的資本（PCQ-24）の Efficacy は希望・レジリエンス・楽観と組む職場の効力感下位であり、創造性に特化した CSE-3 と同一視しないでください。創造的パーソナルアイデンティティ（自分が創造的であるという自己定義）とも分けてください。開発論文は使用研究に入れていません。項目本文は掲載しません。",
       },
       references: ["10.5465/3069429"],
+      workplacePhrases: [
+        "新しいアイデアを出せる自信がない",
+        "創造的に考えられそうにない",
+        "発想への自己効力感が低い",
+        "創造できるという自信を育てたい",
+        "斬新な案を出す力が欲しい",
+      ],
     },
-    {
+{
       id: "knowledge-hiding",
       nameJa: "知識隠蔽",
       nameEn: "Knowledge Hiding",
@@ -1766,8 +2600,15 @@ const ATLAS_DATA = {
         caution: "知識共有の単なる欠如、知識ホーディング、逆生産的仕事行動（CWB）と同一視しないでください。Peng らの短縮版などは旗艦にしません。開発論文の標本αは未確認のため記していません。確認できたフル12項目の標本αは、使用研究 Hu ら（2023）の全体 α=0.95 です。下位パーセルαで置き換えません。開発論文は使用研究に入れていません。項目本文は掲載しません。",
       },
       references: ["10.1002/job.737"],
+      workplacePhrases: [
+        "聞いても知識を出してくれない",
+        "ノウハウを隠している感じがする",
+        "意図的に教えられない",
+        "知識隠蔽を減らしたい",
+        "必要な情報が握られている",
+      ],
     },
-    {
+{
       id: "workplace-loneliness",
       nameJa: "職場の孤独感",
       nameEn: "Workplace loneliness",
@@ -1784,8 +2625,15 @@ const ATLAS_DATA = {
         caution: "UCLA 孤独感尺度などの一般的孤独感、職場排斥（WOS-10）、ソーシャル・サポート、心理的安全性と同一視しないでください。ソーシャル・サポートは概念として未登録です。7件法のアンカーは60項目パイロット（p.61）の記述で、最終16項目の研究1・2では再記述されていません。研究1の得点範囲16–107（平均40.38、SD=17.09）と整合すると記録しています。逆転は原典 Table 1 の8項目（5, 6, 10, 11, 12, 14, 15, 16）です。Sasaki ら（2025）は逆転を9項目と書くため、その食い違いは使用研究の adaptation に残し、原典の reverseItems は変えません。Nagano ら（2024）の抄録は未開封なので、検証済み日本語版にはしません。開発論文は使用研究に入れていません。項目本文は掲載しません。DOI はなく、原文は出版元の公開 PDF です。SLAW-3 は LAWS-16 の項目削除版ではなく、一般的孤独感の3項目尺度を職場向けに改めた短い代替です。同じ論文の SLAW-1（1項目）は登録していません。LAWS-16 と SLAW-3 の得点は合算しないでください。",
       },
       references: ["https://www.psychology.org.nz/journal-archive/NZJP-Vol352-2006-1-Wright.pdf", "10.1093/joccuh/uiaf068"],
+      workplacePhrases: [
+        "職場に話し相手がいない",
+        "つながりがなく孤独を感じる",
+        "良い関係が職場にない",
+        "職場の孤独感を和らげたい",
+        "一人で仕事している感覚が強い",
+      ],
     },
-    {
+{
       id: "paradoxical-leadership",
       nameJa: "パラドキシカル・リーダーシップ",
       nameEn: "Paradoxical Leadership",
@@ -1801,8 +2649,15 @@ const ATLAS_DATA = {
         caution: "両利きリーダーシップ（opening/closing）、paradox mindset、トップ層の戦略的パラドックス・リーダーシップ、行動的複雑性（Lawrence ら 2009、Denison ら 1995）、managerial flexibility（Kaiser ら 2007）は別の項目集合であり、登録していません。謙虚なリーダーシップは Owens らの EH-9、LMX は交換関係の質、変革型リーダーシップは MLQ です。取引型と家父長型は概念として未登録です。それらと合算しないでください。項目は両極を1文に含む double-barreled 設計です。実施言語は中国語で、項目は英語で論文に掲載されています。開発論文は使用研究に入れていません。利用条件は未確認で、項目本文は掲載しません。",
       },
       references: ["10.5465/amj.2012.0995"],
+      workplacePhrases: [
+        "相反する要求を同時に出せない",
+        "厳しさと優しさの両立ができない",
+        "矛盾する行動をうまく示せない",
+        "パラドックスを扱える上司が欲しい",
+        "両立するリーダーシップが弱い",
+      ],
     },
-    {
+{
       id: "knowledge-sharing",
       nameJa: "知識共有",
       nameEn: "Knowledge Sharing",
@@ -1818,8 +2673,15 @@ const ATLAS_DATA = {
         caution: "知識隠蔽（Connelly らの KH-12）は、求められた知識を意図的に出さない行為であり、知識共有の欠如と同一視しないでください。Lee（2001）の原典は、韓国公共部門195組織における IS アウトソーシングのサービス受託側と提供者の知識共有です。職場チーム内の「私たちは…互いに共有している」への転用は文脈適応であり、原典そのものではありません。全体7項目の単一αは原典にないため記していません。開発論文と日本語検証論文は使用研究に入れていません。項目本文は掲載しません。",
       },
       references: ["10.1016/S0378-7206(00)00074-4"],
+      workplacePhrases: [
+        "知識が共有されない",
+        "ノウハウが個人に閉じている",
+        "学びが横に広がらない",
+        "知識共有を促したい",
+        "暗黙知が伝わらない",
+      ],
     },
-    {
+{
       id: "quiet-quitting",
       nameJa: "静かな退職（クワイエット・クイッティング）",
       nameEn: "Quiet Quitting",
@@ -1836,8 +2698,16 @@ const ATLAS_DATA = {
         caution: "離職意向、ワーク・エンゲイジメントの低さ、バーンアウトとは別概念です。それらと合算しないでください。QQS-9 と QQBS は別尺度です。得点を混ぜないでください。QQBS は医療職標本でのみ検証されています。QQS-9 の原典の基準（cut-off）は別論文（Arch Hellen Med 2024）にあり、未確認のため使いません。開発論文は使用研究に入れていません。項目本文は掲載しません。QQS-9 の原典番号の逆転は #3、#5、#12 です。中国語版などの他言語版は別レコードにしていません。",
       },
       references: ["10.3934/publichealth.2023055", "10.3389/fpubh.2026.1773183"],
+      workplacePhrases: [
+        "最低限しかやらない",
+        "役割以上は動かない",
+        "辞めずに手を抜いている",
+        "余計な仕事は引き受けない",
+        "心が仕事から離れている",
+        "静かな退職が増えている",
+      ],
     },
-    {
+{
       id: "calling",
       nameJa: "コーリング（天職感）",
       nameEn: "Calling",
@@ -1853,8 +2723,15 @@ const ATLAS_DATA = {
         caution: "意味のある仕事（WAMI-10）、ワーク・エンゲイジメント、ワーカホリズムとは別です。それらと合算しないでください。職務関与（Kanungo）、Wrzesniewski の work orientation、Vallerand の情熱（調和的／強迫的）、Duffy の living a calling、Dik の Brief Calling Scale・CVQ は未登録で、旗艦にしません。柏木（2014）の7項目使用は、12項目版の日本語検証・使用例にしません。開発論文は使用研究に入れていません。項目本文は掲載しません。原典の呼称は calling scale で、レコード略称 CS-12 は項目数を示します。値は LSE Research Online の著者受理稿（eprint 50023）で確認し、版元本文（VOR）は未開封です。",
       },
       references: ["10.1111/j.1744-6570.2011.01234.x"],
+      workplacePhrases: [
+        "天職だと感じられない",
+        "情熱を傾ける仕事がない",
+        "呼び声のような使命感がない",
+        "コーリングを感じられる働き方にしたい",
+        "この道だと心から思いたい",
+      ],
     },
-    {
+{
       id: "workplace-bullying",
       nameJa: "職場いじめ",
       nameEn: "Workplace bullying",
@@ -1870,8 +2747,15 @@ const ATLAS_DATA = {
         caution: "S-NAQ（Notelaers ら 2019 の9項目）、旧 NAQ（Einarsen & Raknes 1997）、LIPT、Takaki ら（2009）の12項目版は旗艦にしません。Tsuno ら（2010）の日本語版は別レコードにしません。職場インシビリティ（WIS-7）は低強度で意図が曖昧な無礼、虐待的監督（AS-15）は上司による持続的な敵意、職場排斥（WOS-10）は無視・排除です。それらと合算しないでください。仕事関連の困難（WRCQ）は職場いじめとは別概念で、得点は合算しません。開発論文の標本αは版元本文（VOR）未開封のため記していません。二次資料の .90 は原典表で未確認のため採用しません。回答形式は Tsuno ら（2010）の Measurements 節に依り、原典 VOR では未確認です。開発論文と日本語検証論文は使用研究に入れていません。項目本文は掲載しません。利用には Bergen Bullying Research Group への連絡が必要です。",
       },
       references: ["10.1080/02678370902815673"],
+      workplacePhrases: [
+        "いじめが長期で続いている",
+        "繰り返し攻撃されている",
+        "守りきれない状況にいる",
+        "職場いじめを止めたい",
+        "持続的な否定的行為がつらい",
+      ],
     },
-    {
+{
       id: "workplace-social-capital",
       nameJa: "職場のソーシャル・キャピタル",
       nameEn: "Workplace Social Capital",
@@ -1887,8 +2771,15 @@ const ATLAS_DATA = {
         caution: "NBJSQ（新職業性ストレス簡易調査票）の3項目 WSC（Kouvonen の bonding 3項目を4件法に改変。Inoue et al. 2016）は別レコードにせず、本尺度の使用研究にもしません。Eguchi ら（2017）の bonding WSC、Norikoshi（2020）の看護師用関係的 WSC、Fujikawa ら（2023）の研修医版も別尺度・別版として登録しません。Odagiri ら（2010）は学会抄録で未確認のため、検証済み日本語版にしません。Mine ら（2026）の保育士での4件法・園長置換は使用例であり、検証研究ではないため usage-example のままにします。2007年の訂正（DOI 10.1186/1471-2458-7-90）は特性不安の符号化のみで、WSC の項目・α・件数は変わりません。開発論文は使用研究に入れていません。項目本文は掲載しません。関係レコードは追加しません。実施言語は本文に明記がないため推測しません。",
       },
       references: ["10.1186/1471-2458-6-251"],
+      workplacePhrases: [
+        "職場のつながりが薄い",
+        "助け合える関係資本がない",
+        "信頼と協力のネットワークが弱い",
+        "ソーシャルキャピタルを高めたい",
+        "横のつながりが機能していない",
+      ],
     },
-    {
+{
       id: "workplace-gaslighting",
       nameJa: "職場のガスライティング",
       nameEn: "Workplace Gaslighting",
@@ -1904,8 +2795,15 @@ const ATLAS_DATA = {
         caution: "原典に総合 α の記載はなく、次元別 α のみです。各項目の次元帰属は原典 Table 2 の表記から特定できないため、項目番号での次元割当は掲載しません。採点方法（合計か平均か）は本文に明記がありません。韓国語版（Kim et al., 2026, Asian Nurs Res）とペルシア語版（Gheshlagh et al., 2025, BMC Nurs）は翻訳版の検証研究であり、今回は登録しません。Katsiroumpa／Galanis らの Gaslighting at Work Scale（2025 プレプリント）は別尺度であり、本尺度の使用研究にしません。開発論文は使用研究に入れていません。日本語版は未確認です。項目本文は掲載しません。関係レコードは追加しません。実施言語は本文に明記がないため推測しません。",
       },
       references: ["10.3389/fpsyg.2023.1099485"],
+      workplacePhrases: [
+        "感覚がおかしいと言われる",
+        "現実認識を否定される",
+        "不安を矮小化される",
+        "ガスライティングを止めたい",
+        "自分の見方が壊されそうだ",
+      ],
     },
-    {
+{
       id: "attitudes-toward-ai",
       nameJa: "AIに対する一般的態度",
       nameEn: "General Attitudes toward Artificial Intelligence",
@@ -1923,8 +2821,15 @@ const ATLAS_DATA = {
         caution: "TRI 2.0（特性的な技術受容準備性）や TAM/UTAUT の対象システム信念とは合算しない。日本語版 GAAIS-J は19項目（Neg3 削除）で原版20項目とは同一でない。Sindermann らの ATAI は別尺度として登録済みで、GAAIS とは合算しない。短縮版 GAAIS-10 は未登録。Kieslich らの TAI は別概念 perceived-ai-threat（AIの脅威知覚）に登録済みで、GAAIS・ATAI とは合算しない。項目本文は掲載しない。Schepman & Rodway（2023）の確認的検証は存在のみを記し、数値は載せない。開発論文と日本語の検証論文は使用研究に入れない。関係レコードは追加しない。GAAIS の実施言語は本文に明記がないため推測しない。Grassini の AIAS-4 は単一因子4項目で、ATAI・GAAIS とは合算しない。Wang & Wang の AI 不安尺度（原典略称 AIAS）は別概念 ai-anxiety の AIAS-21（wang-wang-aias-21）として登録済みで、別物。Park・Woo・Kim の AAAW は別概念 attitudes-toward-ai-at-work（職場でのAI適用への態度）で、GAAIS・ATAI・AIAS-4 とは合算しない。Morales-García らの DAI は別概念 ai-dependence（AI依存）で、合算しない。Carolus らの MAILS は別概念 ai-literacy（AIリテラシー）で、態度の尺度とは合算しない。",
       },
       references: ["10.1016/j.chbr.2020.100014", "10.1007/s13218-020-00689-0", "10.3389/fpsyg.2023.1191628"],
+      workplacePhrases: [
+        "AI全般に良い印象がない",
+        "人工知能を好意的に見られない",
+        "AIへの態度が分かれている",
+        "AIへの一般的な好感を高めたい",
+        "AIは怖いという空気が強い",
+      ],
     },
-    {
+{
       id: "perceived-ai-threat",
       nameJa: "AIの脅威知覚",
       nameEn: "Perceived Threats of Artificial Intelligence",
@@ -1940,8 +2845,15 @@ const ATLAS_DATA = {
         caution: "領域ごとに穴埋め（object/action）して使うツールボックス型で、領域が違えば得点を比較・合算しない。必要な機能次元だけ使ってよいと著者は推奨する。二次因子として合算しないよう著者が明記している。GAAIS・ATAI とは合算しない。Park・Woo・Kim の AAAW（別概念 attitudes-toward-ai-at-work）および Morales-García らの DAI（別概念 ai-dependence）とも合算しない。日本語版は未確認。項目本文は掲載しない。開発論文は使用研究に入れない。関係レコードは追加しない。",
       },
       references: ["10.1007/s12369-020-00734-w"],
+      workplacePhrases: [
+        "AIの機能が脅威に感じる",
+        "判断を奪われそうで不安",
+        "AIの推奨が自分を脅かす",
+        "脅威知覚を下げたい",
+        "AIの役割が怖く見える",
+      ],
     },
-    {
+{
       id: "ai-anxiety",
       nameJa: "AI不安",
       nameEn: "Artificial Intelligence Anxiety",
@@ -1957,8 +2869,15 @@ const ATLAS_DATA = {
         caution: "AIに対する一般的態度（GAAIS・ATAI・Grassini の AIAS-4）や、特定領域での AI 機能への脅威知覚（TAI）とは別概念で、得点は合算しない。Park・Woo・Kim の AAAW（別概念 attitudes-toward-ai-at-work）および Morales-García らの DAI（別概念 ai-dependence）とも合算しない。原典の略称は AIAS で、Grassini の AIAS-4 と区別するため表示略称は AIAS-21 とする。EFA のみで CFA は未実施（著者が今後の課題と明記）。標本は台湾のオンライン調査 N=301 で、非無作為抽出。論文はオープンアクセス、CC BY-NC-ND 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。ドイツ語版・インドネシア語版・トルコ語版の検証研究はあるが、今回は数値を載せず、使用研究にも入れない。開発論文は使用研究に入れない。関係レコードは追加しない。実施言語は指定範囲にないため推測しない。",
       },
       references: ["10.1080/10494820.2019.1674887"],
+      workplacePhrases: [
+        "AIへの不安が強い",
+        "仕事を奪われる不安がある",
+        "AI学習が怖くて手が出ない",
+        "AI不安を和らげたい",
+        "社会がAIに振り回されそうで怖い",
+      ],
     },
-    {
+{
       id: "attitudes-toward-ai-at-work",
       nameJa: "職場でのAI適用への態度",
       nameEn: "Attitudes toward Artificial Intelligence Application at Work",
@@ -1974,8 +2893,15 @@ const ATLAS_DATA = {
         caution: "職場での AI 適用に対する態度であり、AI一般への評価的態度（GAAIS・ATAI・AIAS-4）とは別概念。原典は GAAIS を一般的態度の既存尺度として併記し、同一視していない。得点は合算しない。AI利用不安の次元は AIAS-21（AI不安）とも、職務不安の次元は一般的な職務不安尺度とも合算しない。TAI・DAI とも合算しない。数値は PsyArXiv のプレプリント（DOI 10.31234/osf.io/sxdp9）の本文と表。出版版（DOI 10.1111/joop.12502）の本文は未確認で、出版版で項目や値が変わっている可能性がある。各次元の項目数はプレプリント Table 1 の最終項目リストを数えた値。合計か平均かの採点規則は本文に明記がない。相関6因子モデルが二次因子より適合が良い。尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。開発論文は使用研究に入れない。韓国語の27項目版は別版で未登録。関係レコードは追加しない。",
       },
       references: ["10.1111/joop.12502"],
+      workplacePhrases: [
+        "職場のAI導入に抵抗がある",
+        "仕事でAIを使うことに不安",
+        "AI適用への態度が分かれる",
+        "職場AIへの納得感を高めたい",
+        "人らしさが足りないと嫌がられる",
+      ],
     },
-    {
+{
       id: "ai-dependence",
       nameJa: "AI依存",
       nameEn: "Dependence on Artificial Intelligence",
@@ -1991,8 +2917,15 @@ const ATLAS_DATA = {
         caution: "開発標本はペルーの医学生で、組織や消費者の場面での妥当性は未検証。AI不安（AIAS-21）や、AI一般への態度（GAAIS・ATAI・AIAS-4）、職場でのAI適用への態度（AAAW）とは別概念で、得点は合算しない。項目生成時の5成分は因子ではない。抄録の略称 DIA と、方法・結論の DAI は同じ尺度。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。合計か平均かの採点規則は本文に明記がない。開発論文は使用研究に入れない。関係レコードは追加しない。",
       },
       references: ["10.3389/feduc.2024.1323898"],
+      workplacePhrases: [
+        "AIに頼りすぎている",
+        "自分で決められなくなっている",
+        "確認までAI任せになっている",
+        "依存しすぎない使い方にしたい",
+        "AIなしでは進められない",
+      ],
     },
-    {
+{
       id: "ai-literacy",
       nameJa: "AIリテラシー",
       nameEn: "Artificial Intelligence Literacy",
@@ -2008,8 +2941,15 @@ const ATLAS_DATA = {
         caution: "34項目を一つの AIリテラシー合計にしない。二次因子 AI literacy は18項目。Create AI は別構成概念。AI Self-efficacy と AI Self-competency は心理的メタ能力。合計か平均かの採点規則は本文に明記がない。AI Ethics の α は出版版が「= 75」と印刷しており、0.75 には補わない。説得リテラシーの α = 0.66 は低い。CFA はモデルを改めたあとで、著者は独立標本での確認を今後の課題としている。GAAIS・ATAI・AIAS-4・AIAS-21・AAAW・TAI・DAI とは合算しない。論文は CC BY-NC-ND 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。短縮版（Koch ら 2024）は別版で、本文未確認のため未登録。SNAIL は未登録。開発論文は使用研究に入れない。関係レコードは追加しない。実施言語は、ドイツ語話者の標本であること以外、本文が明記していない。",
       },
       references: ["10.1016/j.chbah.2023.100014"],
+      workplacePhrases: [
+        "AIの使い方が分からない",
+        "見抜く力が足りない",
+        "倫理的な扱いができない",
+        "AIリテラシーを高めたい",
+        "理解と活用の力が弱い",
+      ],
     },
-    {
+{
       id: "illegitimate-tasks",
       nameJa: "不当なタスク",
       nameEn: "Illegitimate Tasks",
@@ -2025,8 +2965,15 @@ const ATLAS_DATA = {
         caution: "8項目版を登録する。初期の9項目版は別版で、今回は登録しない。下位尺度だけの利用はフル8項目ではない。旗艦の回答形式は Study 1 の5件法で、Study 2 の7件法で置き換えない。下位尺度の α は本文にない。採点（合計か平均か）の明示はない。Table 1 の平均 2.16 は 1–5 の範囲にあり、8項目合計の理論範囲 8–40 とは一致しない。平均採点とは断定しない。組織的公正（Colquitt など）や Rizzo らの役割葛藤尺度、逆生産的行動そのものとは別概念で、得点は合算しない。論文は CC ではない。尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。開発論文の2研究は使用研究に入れない。関係レコードは追加しない。",
       },
       references: ["10.1111/j.1464-0597.2009.00416.x"],
+      workplacePhrases: [
+        "自分の役割でない仕事を押し付けられる",
+        "やらなくていい仕事が多い",
+        "不合理な依頼が続く",
+        "不当なタスクを減らしたい",
+        "本業と関係ない雑務が増える",
+      ],
     },
-    {
+{
       id: "eudaimonic-workplace-well-being",
       nameJa: "職場のエウダイモニック・ウェルビーイング",
       nameEn: "Eudaimonic Workplace Well-being",
@@ -2042,8 +2989,15 @@ const ATLAS_DATA = {
         caution: "8項目版を登録する。探索的因子分析の標本が r = .91／.86／.89 と書いた値は、係数αとは書かれていないのでαにしない。検証標本の係数αは範囲で、標本ごとの単一値ではない。採点（合計か平均か）の明示はない。職務満足、ワーク・エンゲイジメント、意味のある仕事（WAMI）、職場での繁栄（Thriving）とは別概念で、得点は合算しない。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。開発論文は使用研究に入れない。関係レコードは追加しない。",
       },
       references: ["10.1371/journal.pone.0215957"],
+      workplacePhrases: [
+        "職場で十分に機能できていない",
+        "つながりと活力の両方が足りない",
+        "最善の自分で働けていない",
+        "ウェルビーイングを高めたい",
+        "発達できている実感がない",
+      ],
     },
-    {
+{
       id: "workplace-boredom",
       nameJa: "職場の退屈",
       nameEn: "Workplace Boredom",
@@ -2059,8 +3013,15 @@ const ATLAS_DATA = {
         caution: "登録するのは6項目版。初期の8項目版は、2項目を除いたあとの版ではない。Sample 2 と Sample 3 は5件法（1＝never～5＝always）で、旗艦の7件法を置き換えない。Table 2 の退屈の平均 0.00 は件法が違う標本を標準化した値で、素点の平均ではない。バーンアウト、ワーク・エンゲイジメント、職務満足、静かな退職とは別概念で、得点は合算しない。論文の利用許諾の明記はない。項目本文は掲載しない。日本語版は Kawada ら（2022）の6項目で検証済み。開発者の Schaufeli がその検証論文の共著者なので、使用研究には入れない。開発論文も使用研究に入れない。関係レコードは追加しない。",
       },
       references: ["10.1080/10615806.2012.720676"],
+      workplacePhrases: [
+        "仕事が退屈で仕方ない",
+        "刺激がなく時間だけが過ぎる",
+        "つまらない作業が続く",
+        "職場の退屈を減らしたい",
+        "課題と無関係な考えばかり浮かぶ",
+      ],
     },
-    {
+{
       id: "workplace-compassion",
       nameJa: "職場のコンパッション",
       nameEn: "Workplace Compassion",
@@ -2076,8 +3037,15 @@ const ATLAS_DATA = {
         caution: "登録するのは他者に向いた12項目版。Lilius らの、受けたコンパッションの3項目や、自己へのコンパッションは別尺度で未登録。知覚された組織的支援、ワーク・エンゲイジメントとは合算しない。Study 2 は両端の言葉だけで、1と7の数字は Study 4 が書く。採点（合計か平均か）の明示はない。本文の確認的因子分析と Table 5 の適合度は一致しないので、どちらかに寄せない。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。開発論文は使用研究に入れない。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.3389/fpsyg.2023.1142309"],
+      workplacePhrases: [
+        "苦しんでいる同僚に気づけない",
+        "共感して動く文化がない",
+        "思いやりのある行動が少ない",
+        "職場のコンパッションを育てたい",
+        "苦痛を和らげる行動が起きない",
+      ],
     },
-    {
+{
       id: "employee-resilience",
       nameJa: "従業員レジリエンス",
       nameEn: "Employee Resilience",
@@ -2093,8 +3061,15 @@ const ATLAS_DATA = {
         caution: "登録するのは2015年技術報告の改定9項目。2013年の初版（項目の削除・文言の変更・アンカーの変更の前。2因子が問題になった版）は同じ尺度として扱わない。査読版 Näswall, Malinen, Kuntz, & Hodliffe（2019、DOI 10.1108/jmp-02-2018-0102）の表のαとNは未確認なので、旗艦にしない。採点（合計か平均か）の明示はない。心理的資本、ワーク・エンゲイジメント、職場での繁栄、バーンアウトとは別概念で、得点は合算しない。技術報告は、引用と匿名化データの提供を求め、詳細は著者へ連絡するよう書く。有償ライセンスや、使用前の許可審査とは書いていない。項目本文は掲載しない。日本語版は未確認。開発論文と技術報告は使用研究に入れない。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.1108/jmp-02-2018-0102"],
+      workplacePhrases: [
+        "困難から立ち直れない",
+        "逆境でも適応できない",
+        "しなやかに回復できない",
+        "従業員のレジリエンスを高めたい",
+        "つらくても踏みとどまれない",
+      ],
     },
-    {
+{
       id: "family-supportive-supervisor-behaviors",
       nameJa: "家族支援的上司行動",
       nameEn: "Family-Supportive Supervisor Behaviors",
@@ -2110,8 +3085,15 @@ const ATLAS_DATA = {
         caution: "登録するのは Hammer ら（2013）が開発した4項目の FSSB-SF。Hammer ら（2009）の FSSB-14 は未登録で、親尺度としてはリンクしない。各次元から1項目を残した超一次元であり、4つの下位尺度得点として別々に扱う版ではない。Luo ら（2022、DOI 10.3389/fpsyg.2022.992458）の role modeling を除いた3項目・6件法、Yang ら（2023、DOI 10.3389/fpsyg.2023.1079201）の7件法、Kawasumi らの日本語14項目版は、この4項目版に混ぜない。ワーク・ファミリー・コンフリクトの解消そのものや、一般的な上司支援とは別概念で、得点は合算しない。一般的な上司支援は概念として未登録なので、関連概念には入れていない。採点（合計か平均か）の明示はない。APA の出版版 PDF は未開封。利用条件の明記はない。項目本文は掲載しない。日本語版は未確認。開発論文は使用研究に入れない。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.1037/a0032612"],
+      workplacePhrases: [
+        "上司が家庭の事情を理解しない",
+        "育児や介護への配慮がない",
+        "家族支援的な上司がいない",
+        "家庭役割を支えてほしい",
+        "両立を後押しする上司が欲しい",
+      ],
     },
-    {
+{
       id: "work-family-enrichment",
       nameJa: "ワーク・ファミリー・エンリッチメント",
       nameEn: "Work–Family Enrichment",
@@ -2127,8 +3109,15 @@ const ATLAS_DATA = {
         caution: "登録するのは原（2018）の日本語18項目。英語の Carlson, Kacmar, Wayne, & Grzywacz（2006）は、出版社の本文と表を開いていないため未登録。原論文が引用する原著の N＝243、全体 α＝.92、CFI＝.95、RMSEA＝.06 は、英語版の値としては使っていない。Kacmar ら（2014）の短縮6項目、Wayne ら（2004）の4項目 facilitation は、この18項目版に混ぜない。改訂日本語版と短縮日本語版も登録していない。ポジティブ・スピルオーバー、ワーク・ファミリー・ファシリテーション、ワーク・ファミリー・コンフリクト、家族支援的上司行動とは別概念で、得点は合算しない。ポジティブ・スピルオーバーとファシリテーションは概念として未登録なので、関連概念には入れていない。採点（合計か平均か）の明示は、研究1の方法節にはない。Carlson からのメールは日本語版を作る許可であり、第三者の無条件利用ではない。項目本文は掲載しない。検証論文は使用研究に入れない。英語原版が未登録なので、親子リンクはしていない。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.5465/amr.2006.19379625"],
+      workplacePhrases: [
+        "仕事の経験が家庭に活きない",
+        "家庭の学びが仕事に還元されない",
+        "両立の相乗効果がない",
+        "ワークファミリーの豊かさを高めたい",
+        "片方の役割が他方を良くしない",
+      ],
     },
-    {
+{
       id: "fear-of-missing-out",
       nameJa: "取り残されることへの恐れ",
       nameEn: "Fear of Missing Out",
@@ -2144,8 +3133,15 @@ const ATLAS_DATA = {
         caution: "登録するのは Przybylski らの10項目。32項目の候補と、確認的因子分析に残した25項目は、この10項目版に混ぜない。開発論文の Study 1・Study 2・Study 3 は使用研究に入れない。旗艦の係数αは、10項目を決めた Study 1 の .87。Study 2 の .90 と Study 3 の .89 で旗艦は置き換えない。25項目モデルの適合度は、10項目の適合度にしない。採点は10項目の平均。衝動購買、物質主義、知覚楽しさとは別概念で、得点は合算しない。これらは開発論文が測っていないので、関連概念には入れていない。論文は Elsevier Ltd. All rights reserved。尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.1016/j.chb.2013.02.014"],
+      workplacePhrases: [
+        "取り残されるのが怖い",
+        "みんなの投稿が気になって落ち着かない",
+        "見逃し不安でスマホが手放せない",
+        "FOMOを和らげたい",
+        "つながっていないと不安になる",
+      ],
     },
-    {
+{
       id: "virtual-influencer-effectiveness",
       nameJa: "バーチャル・インフルエンサーの推薦効果",
       nameEn: "Virtual Influencer Effectiveness",
@@ -2161,8 +3157,15 @@ const ATLAS_DATA = {
         caution: "登録するのは Cho（2025）の26項目。初期51項目と、各一次因子から負荷の高い項目を1つずつ選んだ4項目（α=0.85）は、この26項目版に混ぜない。4項目の α=0.85 は、26項目版の係数にしない。全体26項目の単一の係数αは、本文と Table 5 にない。旗艦は Table 5 の次元別の α。開発論文は使用研究に入れない。Ohanian のセレブリティの情報源信頼性と、ブランドそのものの擬人化知覚とは別概念で、得点は合算しない。採点（合計か平均か）の明示はない。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.3390/jtaer20020090"],
+      workplacePhrases: [
+        "バーチャル人材の推薦が刺さらない",
+        "仮想インフルエンサーが信用されない",
+        "推し効果が弱い",
+        "バーチャル推薦の効果を高めたい",
+        "人間の発信者より弱く見える",
+      ],
     },
-    {
+{
       id: "videoconference-fatigue",
       nameJa: "ビデオ会議の疲労",
       nameEn: "Videoconference Fatigue",
@@ -2178,8 +3181,15 @@ const ATLAS_DATA = {
         caution: "登録するのは Fauville らの最終15項目。初期49項目、項目間相関で除いた項目、負荷 0.7 未満で除いた項目、言い換え前の行列形式は、この15項目版に混ぜない。Study 3（N=395）の次元別 α（.87、.88、.81、.86、.82）は、最終の問いの文言にする前の値なので、旗艦にしない。15項目全体の α=.95 は Study 4（N=130）の値で、Study 5 の係数には転用しない。回答形式は二つある。13項目の程度と、動機づけの頻度2項目を、一つの件法に寄せない。ZEF Score は15項目の平均。バーンアウトとは別概念で、得点は合算しない。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.1016/j.chbr.2021.100119"],
+      workplacePhrases: [
+        "オンライン会議のあとひどく疲れる",
+        "画面会議が消耗する",
+        "ビデオ会議疲れがひどい",
+        "会議の疲労を減らしたい",
+        "連続ミーティングで頭が重い",
+      ],
     },
-    {
+{
       id: "belonging-at-work",
       nameJa: "職場での所属感",
       nameEn: "Belonging at Work",
@@ -2195,8 +3205,15 @@ const ATLAS_DATA = {
         caution: "登録するのは最終の7項目。初期45項目、内容確認で残した10項目、心理的安全性・ウェルビーイング・発言を指すとして除いた3項目は、この7項目に混ぜない。回答の両端は、Table 1 の 1（low）～10（high）と、方法節の 1＝Low Inclusion「Never Feeling Included」～10＝High Inclusion「always feeling included」が一致しない。一方に寄せない。Study 2 の確認的因子分析は、項目1・2・4の間と、項目6・7の間の残差相関を自由にしている。純粋な1因子の自由度ではない。職場の孤独感、Edmondson の心理的安全性、インクルーシブ・リーダーシップの行動とは別で、得点は合算しない。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.1371/journal.pone.0346786"],
+      workplacePhrases: [
+        "職場に居場所がない",
+        "受け入れられていない感じがする",
+        "チームに属している実感がない",
+        "所属感を高めたい",
+        "ここにいていいと思えない",
+      ],
     },
-    {
+{
       id: "employee-experience",
       nameJa: "従業員経験",
       nameEn: "Employee Experience",
@@ -2212,8 +3229,15 @@ const ATLAS_DATA = {
         caution: "登録するのは最終の20項目。初期41項目、CITC で除いたあとの36項目、負荷と交差負荷で除いた項目は、この20項目に混ぜない。旗艦の係数αは、独立標本の確認的因子分析（N=427）の 0.87。探索的因子分析の表は、最終20項目の表に全体 α 0.76 を載せる。本文は、CITC で5項目を除いたあとの36項目の信頼性を 0.76 と書く。同じ数値を、36項目と20項目のどちらにも寄せない。Study 5 の α は 0.85。T1 の500名、T2 の409名、最終353名のどれで算出したかは本文にない。論文は CC BY-NC-ND 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.1057/s41599-025-04926-5"],
+      workplacePhrases: [
+        "働く経験全体が悪い",
+        "入社から育成までの体験が分断",
+        "従業員体験が整っていない",
+        "働き方の体験を良くしたい",
+        "報酬や成長の経験が不満",
+      ],
     },
-    {
+{
       id: "workplace-relational-needs",
       nameJa: "職場の関係欲求の満足",
       nameEn: "Workplace Relational Needs Satisfaction",
@@ -2229,8 +3253,15 @@ const ATLAS_DATA = {
         caution: "登録するのは、同僚関係の語に改めた20項目。一般の RNSS（Žvelc ら、2020）は未登録で、親子リンクはしていない。原著者 Žvelc はこの論文の共著者なので、この論文は使用研究にしない。各次元の項目数は本文にない。抄録は下位の α を 0.77 より大きく 0.89 より小さいと書き、Table 5 は Shared Experience が 0.77、Authenticity が 0.89。端を含むかどうかは、どちらにも寄せない。バイファクターモデルの AIC は、抄録が 13289.27、Table 2 が 13289.72。BIC はどちらも 13506.29。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.3389/fpsyg.2024.1419765"],
+      workplacePhrases: [
+        "職場の関係欲求が満たされない",
+        "本音で関われない",
+        "支え合いや影響を与え合う関係がない",
+        "関係のニーズを満たしたい",
+        "経験を共有できる相手がいない",
+      ],
     },
-    {
+{
       id: "virtual-anchor-intelligence",
       nameJa: "電子商取引のバーチャル・アンカーの知能",
       nameEn: "E-commerce Virtual Anchor Intelligence",
@@ -2246,8 +3277,15 @@ const ATLAS_DATA = {
         caution: "登録するのは最終の18項目。初期20項目から、認識の1項目とフィードバックの1項目を除いた。論文は略称を印刷していない。4.6節の尺度名は E-commerce Virtual Host Intelligence Scale。題名と本文の多くは virtual anchor。表示略称 EVHIS は、4.6節の尺度名の頭字語で、論文に印刷された略称ではない。Host と anchor は、一方に寄せない。旗艦の係数αは、尺度評価段階の Table 9（N=536）。同じ論文の予測妥当性の標本（有効659名）の次元別 α は 0.924、0.895、0.881、0.9。同じ値にはしない。18項目全体の単一 α は、どちらの表にもない。抄録は、誘導が参加に負で、残りの次元は正と書く。本文は H1a と H1b が支持されないと書き、認識も負だとする。寄せない。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.3390/jtaer20040326"],
+      workplacePhrases: [
+        "バーチャル配信者が賢く感じない",
+        "誘導や応答がぎこちない",
+        "ライブの仮想アンカーが弱い",
+        "知的なやり取りにしたい",
+        "認識やフィードバックが浅い",
+      ],
     },
-    {
+{
       id: "workplace-precrastination",
       nameJa: "職場のプレクラスティネーション",
       nameEn: "Workplace Precrastination",
@@ -2263,8 +3301,15 @@ const ATLAS_DATA = {
         caution: "登録するのは最終の18項目。初期47項目、仕分け後の21項目、内容確認で3項目を除いたあとの18項目以前は混ぜない。抄録の定義は、公式の課題を期待される期限より早く終える傾向。本文の定義は、始め、速く進め、終える傾向。一方に寄せない。論文は略称を印刷していない。表示略称 WPS は、節題 Workplace precrastination scale の頭字語で、論文に印刷された略称ではない。旗艦の信頼性は Study 2 の Table 2。本文は2波の係数αの平均を 0.96、3次元の合成信頼性を 0.95、0.96、0.95 と書く。表の対角と同じ数値だが、名前は寄せない。表の N は Wave 1 が291、Wave 2 が286。対角をどちらの波とも断定しない。先延ばしの尺度は未登録。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.3389/fpsyg.2025.1679477"],
+      workplacePhrases: [
+        "急ぎすぎて雑になる",
+        "期限前に慌てて始めてしまう",
+        "早めに終わらせすぎる癖がある",
+        "プレクラスティネーションを抑えたい",
+        "即時着手が負担になっている",
+      ],
     },
-    {
+{
       id: "civil-servant-mission-valence",
       nameJa: "公務員のミッション・ヴァレンス",
       nameEn: "Civil Servants' Mission Valence",
@@ -2280,8 +3325,15 @@ const ATLAS_DATA = {
         caution: "登録するのは最終の12項目。初期24項目、専門家検討後の17項目、CITC で除いた項目は混ぜない。Wright（2007）の3項目や、Pandey らの4項目は、この12項目ではない。本文は下位の信頼性を 0.959 より大きいと書き、Table 4 は 0.959、0.977、0.968。端の 0.959 は、どちらにも寄せない。確認的因子分析の合成信頼性 0.958、0.950、0.934 は、係数αにしない。仮説検証は全項目の平均。訂正（DOI 10.3389/fpsyg.2026.1787630）は Table 8 と Table 9 の背景色で、項目数と係数αは変えていない。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.3389/fpsyg.2025.1734019"],
+      workplacePhrases: [
+        "公務の使命に価値を感じない",
+        "ミッションが日常行動に落ちない",
+        "公務員としての使命感が薄い",
+        "ミッションの価値を高めたい",
+        "組織の使命に感情が乗らない",
+      ],
     },
-    {
+{
       id: "social-media-mindfulness",
       nameJa: "ソーシャルメディア上のマインドフルネス",
       nameEn: "Social Media Mindfulness",
@@ -2297,8 +3349,15 @@ const ATLAS_DATA = {
         caution: "登録するのは最終の19項目。初期32項目は混ぜない。19項目全体の単一の係数αはない。第2因子の名前は、探索的因子分析の本文が awareness-acceptance、抄録・表・結論が attention-acceptance。一方に寄せない。論文は略称を SMMs とも SMMS とも印刷する。表示略称 SMMS は、そのうちの一つで、もう一方を訂正したものではない。非判断の AVE は 0.475。本文は 0.36 を上回るので許容と書く。0.50 には寄せない。非判断と注意・受容の相関 0.692 は、非判断の AVE の平方根 0.689 を上回る。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.3389/fpsyg.2026.1660076"],
+      workplacePhrases: [
+        "SNSで反応しすぎて疲れる",
+        "投稿に気づかないまま流される",
+        "ソーシャルメディアを意識的に使えない",
+        "SNS上のマインドフルネスを高めたい",
+        "感じたまま即反応してしまう",
+      ],
     },
-    {
+{
       id: "workplace-isolation-loneliness-state",
       nameJa: "職場の孤立と孤独の状態",
       nameEn: "Workplace Isolation and Loneliness State",
@@ -2314,8 +3373,15 @@ const ATLAS_DATA = {
         caution: "登録するのは最終の16項目。2項目だけの因子は除いている。16項目全体の単一の係数αはない。議論の節は第4因子を presence of assistance と書く。抄録と表は sense of assistance。一方に寄せない。表の英語は著者による便宜訳で、検証済みの英語版ではない。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語で独自開発した原版である。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.3389/forgp.2025.1699454"],
+      workplacePhrases: [
+        "今この場で孤立している",
+        "役に立っていない感覚が強い",
+        "情緒的につながれていない",
+        "今の孤独状態を和らげたい",
+        "手助けされていないと感じる",
+      ],
     },
-    {
+{
       id: "employee-digital-disconnection",
       nameJa: "従業員のデジタル・ディスコネクション",
       nameEn: "Employee Digital Disconnection",
@@ -2331,8 +3397,15 @@ const ATLAS_DATA = {
         caution: "登録するのは最終の30項目。初期の40項目は混ぜない。Verlinden らの欧州版は3次元で、この中国版は私的ICTの仕事外を足した4次元である。同じ30項目でも同じ尺度にしない。8因子モデルの df=712 は、30項目の共分散の数を上回る。4因子の df=399 には寄せない。信頼性は全標本795名で、項目を選んだ400名と確認した395名を分けた係数αはない。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.3389/fpubh.2026.1762986"],
+      workplacePhrases: [
+        "常時接続から離れられない",
+        "デジタルを意図的に切れない",
+        "オフラインの時間を作れない",
+        "ディスコネクションを促したい",
+        "通知に縛られて休めない",
+      ],
     },
-    {
+{
       id: "leader-holistic-contagion-awareness",
       nameJa: "リーダーの全体的感情伝染への気づき",
       nameEn: "Leader Awareness of Holistic Contagion",
@@ -2348,8 +3421,15 @@ const ATLAS_DATA = {
         caution: "登録するのは項目12を除いた最終の13項目。生成時の14項目は混ぜない。探索的因子分析は第3因子を prevention と書く。表は Behavioral Change。生成時は orientation to include LAHC。一方に寄せない。本文は一度 LACHS と印刷する。表示略称 LAHCS は、題名と抄録の綴り。表注は二つの下位標本の相関を、どちらも対角の下と書く。人数は 753 と 701、本文の 746 と 692 で一致しない。一方に寄せない。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.3390/ejihpe16050061"],
+      workplacePhrases: [
+        "感情の広がりに気づけない上司だ",
+        "チームの空気の伝播を見ていない",
+        "感情伝染を扱えない",
+        "全体の感情に気づくリーダーが欲しい",
+        "部下以外への感情の波及を無視する",
+      ],
     },
-    {
+{
       id: "greenhushing-attitude",
       nameJa: "グリーンハッシングへの態度",
       nameEn: "Attitude toward Greenhushing",
@@ -2365,8 +3445,15 @@ const ATLAS_DATA = {
         caution: "登録するのは最終の16項目。初期の41項目、著者のスクリーニング後の35項目、専門家検討後の19項目は混ぜない。抄録の初期プールは35項目。本文は41項目から35項目へ絞ったと書く。一方に寄せない。本調査の5件法は strongly disagree から strongly agree。1と5の数字は、その文にない。パイロットの19項目は 1＝Strongly disagree～5＝Strongly agree。一方に寄せない。16項目全体の単一の係数αはない。探索的因子分析の負荷の範囲 0.66–0.86 と、確認的因子分析の 0.521 と 0.593 は寄せない。グリーンウォッシュへの懐疑の係数α 0.79 と、合成信頼性 0.80 は寄せない。探索と確認は、同じ本調査401名。論文は略称を印刷していない。表示略称 GAS は、greenhushing attitude scale の頭字語。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.3390/systems14050463"],
+      workplacePhrases: [
+        "環境の取り組みを隠すのが気になる",
+        "黙っている企業姿勢が不信を生む",
+        "グリーンハッシングへの反応が分かれる",
+        "黙る伝え方への態度を知りたい",
+        "言わない誠実さが疑われる",
+      ],
     },
-    {
+{
       id: "workplace-egoism",
       nameJa: "職場のエゴイズム",
       nameEn: "Workplace Egoism",
@@ -2382,8 +3469,15 @@ const ATLAS_DATA = {
         caution: "登録するのは最終の8項目。予備の25項目と、専門家が残した20項目は混ぜない。本文は探索的因子分析を20項目で行ったと書き、Bartlett の自由度は28。自由度28は8項目と一致する。一方に寄せない。確認的因子分析の自由度11は、8項目・1因子の自由度20と一致しない。項目数は表の8行。自由度には寄せない。表3の注は n=754。記述統計の表は n=800。一方に寄せない。女性の平均 15.73 と男性の平均 18.02 は、項目平均の上限5を上回る。合計とは断定しない。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.3389/fpsyg.2026.1852447"],
+      workplacePhrases: [
+        "自分の利益ばかり優先する人がいる",
+        "他者の権利を後回しにする",
+        "職場のエゴが目立つ",
+        "利己的な態度を抑えたい",
+        "自分都合の判断が増えている",
+      ],
     },
-    {
+{
       id: "organizational-dehumanization",
       nameJa: "組織的非人間化",
       nameEn: "Organizational Dehumanization",
@@ -2399,8 +3493,15 @@ const ATLAS_DATA = {
         caution: "大学教員標本でのみ検証されています。Caesens らの単一次元の組織的非人間化尺度は未登録です。同じ尺度・同じ得点として扱わないでください。登録するのは最終の34項目。当初の38項目と、探索的因子分析で除いた4項目は混ぜない。S1 Appendix の最終番号1–34と、Table 1 の原番号 I1–I38 は、対応を断定しない書き方にしています。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.1371/journal.pone.0351254"],
+      workplacePhrases: [
+        "道具のように扱われている",
+        "人間として見てもらえない",
+        "組織に物扱いされている",
+        "非人間化の感覚を減らしたい",
+        "番号や資源として扱われる",
+      ],
     },
-    {
+{
       id: "learning-from-mistakes-climate",
       nameJa: "失敗から学ぶ風土",
       nameEn: "Learning from Mistakes Climate",
@@ -2416,8 +3517,15 @@ const ATLAS_DATA = {
         caution: "心理的安全性（TPS / TPS-7）、組織学習能力、ワーク・エンゲイジメントとは別概念です。それらと合算しないでください。登録するのは最終の17項目。専門家パネル後の23項目と、CFA で除いた6項目（原典番号 6, 10, 16, 19, 20, 21）は混ぜない。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.3389/fpsyg.2022.911311"],
+      workplacePhrases: [
+        "ミスを隠す空気がある",
+        "失敗を話し合いにくい",
+        "ミスから学ぶ風土がない",
+        "失敗共有を奨励したい",
+        "改善につなげる失敗文化が欲しい",
+      ],
     },
-    {
+{
       id: "work-related-criticalities",
       nameJa: "仕事関連の困難（職場のクリティカリティ）",
       nameEn: "Work-Related Criticalities",
@@ -2433,8 +3541,15 @@ const ATLAS_DATA = {
         caution: "職場いじめ（NAQ-R）や職場インシビリティとは別概念です。それらと合算しないでください。臨床・高リスク標本で検証されており、一般就労者への一般化・カットオフ・スクリーニング用途は未検証と著者が明記しています。各次元の項目数は本文に明記がないため書いていません。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.3389/fpubh.2026.1791989"],
+      workplacePhrases: [
+        "職場の困難が積み重なっている",
+        "対人葛藤や制約が続く",
+        "専門性を軽んじられる",
+        "クリティカルな状況を減らしたい",
+        "組織の機能不全に晒されている",
+      ],
     },
-    {
+{
       id: "online-shopping-addiction",
       nameJa: "オンライン・ショッピング依存",
       nameEn: "Online Shopping Addiction",
@@ -2450,8 +3565,15 @@ const ATLAS_DATA = {
         caution: "強迫購買（ridgway-rcbs-6）や衝動購買傾向とは別概念です。それらと合算しないでください。カットオフは原典に示されていません。開発標本は中国の大学生のみです。原典は「online shopping addiction scale」／「OSA scale」と呼び、正式な略称はない。OSA-18 はアトラス側の便宜略称です。論文は CC BY だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.3389/fpsyg.2017.00735"],
+      workplacePhrases: [
+        "ネット通販がやめられない",
+        "オンライン買い物を制御できない",
+        "買いすぎて生活が苦しい",
+        "ショッピング依存を抑えたい",
+        "深夜でも買ってしまう",
+      ],
     },
-    {
+{
       id: "consumer-perceived-artificial-empathy",
       nameJa: "消費者が知覚するAIの共感（人工的共感）",
       nameEn: "Consumer-Perceived Artificial Empathy",
@@ -2467,8 +3589,15 @@ const ATLAS_DATA = {
         caution: "AI一般への評価的態度（GAAIS・ATAI）や顧客経験とは別概念です。それらと合算しないでください。原典に正式な略称はなく、AE-24 はアトラス側の便宜略称です。採点方法（合計・平均）は本文に明記がありません。カットオフはありません。最終項目削減は同じ検証標本上で行われ、著者自身が再現が必要と限界に記載しています。AIモダリティ間の測定不変性は未検証と著者が限界に記載しています。論文は CC BY-NC 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない。日本語版は未確認。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.1111/ijcs.70280"],
+      workplacePhrases: [
+        "AI接客が自分を分かってくれない",
+        "チャットボットに共感されない",
+        "機械的で理解されていない感じ",
+        "AIの共感を感じたい",
+        "丁寧だが心がない対応に見える",
+      ],
     },
-    {
+{
       id: "caring-leadership",
       nameJa: "ケアリング・リーダーシップ（看護管理者）",
       nameEn: "Caring Leadership (nursing administrators)",
@@ -2484,8 +3613,15 @@ const ATLAS_DATA = {
         caution: "サーバント・リーダーシップ、職場のコンパッション、倫理的リーダーシップ、変革型リーダーシップとは別概念です。それらと合算しないでください。因子間相関が高く、著者自身が弁別妥当性は十分には支持されないと限界に記載しています。α が .96–.99 と非常に高く、著者も項目の冗長性の可能性に言及しています。中国の看護管理文脈に根ざした尺度で、他業種・他文化での不変性は未検証です。原典に正式な略称はなく、CLS-27 はアトラス側の便宜略称です。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。項目本文は掲載しない（補足資料 S3 にあると本文が述べるが、アトラスでは未確認）。日本語版は未確認。関係レコードは追加しない。既存概念への逆リンクは足していない。",
       },
       references: ["10.1371/journal.pone.0342972"],
+      workplacePhrases: [
+        "看護管理者のケアが届かない",
+        "部下の看護師を大切にされない",
+        "慈しみのある上司がいない",
+        "ケアリングなリーダーが欲しい",
+        "独自性を尊重してもらえない",
+      ],
     },
-    {
+{
       id: "leadership-taking-charge",
       nameJa: "リーダーの率先行動（テイキング・チャージ）",
       nameEn: "Leadership Taking Charge Behavior",
@@ -2501,8 +3637,15 @@ const ATLAS_DATA = {
         caution: "従業員のテイキング・チャージ（Morrison & Phelps 系）や変革型リーダーシップ、プロアクティブ・パーソナリティ、革新的業務行動、従業員の発言行動とは別概念です。それらと合算しないでください。登録するのは最終の15項目です。初期26項目・仕分け後18項目・9項目短縮版は混ぜないでください。論文は略称を印刷していません。LTCB-15 はアトラス側の便宜略称です。15項目の EFA／CFA の節は両端の語を書いていません。Study 3（9項目短縮版）の測定節は 1＝Strongly Disagree～5＝Strongly Agree です。一方に寄せないでください。Table 4 の三因子モデル df=84 と、15項目・3相関因子の通例の自由度87（Table 6 Model 1）は一致しません。値は直さないでください。論文は CC BY 4.0 ですが、尺度の利用許諾の明記はありません。項目本文は掲載しません。日本語版は未確認です。関係レコードは追加しません。既存概念への逆リンクは足していません。",
       },
       references: ["10.3389/fpsyg.2025.1578771"],
+      workplacePhrases: [
+        "リーダーが率先して動かない",
+        "変革の責任を取らない",
+        "リスクを避けて止まっている",
+        "テイキングチャージする上司が欲しい",
+        "自ら変革を始められない",
+      ],
     },
-    {
+{
       id: "ai-adoption-in-customer-experience",
       nameJa: "顧客経験におけるAI採用（オンライン購買）",
       nameEn: "AI Adoption in the Online Shopping Customer Experience",
@@ -2518,8 +3661,15 @@ const ATLAS_DATA = {
         caution: "AI一般への態度（GAAIS・ATAI・AIAS-4）、顧客経験そのもの、AIリテラシー、消費者が知覚するAIの共感（AE-24）とは別概念です。それらと合算しないでください。登録するのは最終の16項目です。初期20項目から内容重複等で4項目を除いた版です。論文は略称を印刷していません。SAIACE-16 はアトラス側の便宜略称です。CFA の節は RMSEA を 0.40 と書き、考察は 0.040 と書きます。χ² も 181.798 と、考察の 1,855（χ²/df の値を χ² と書いた記述）は寄せないでください。論文は CC BY 4.0 ですが、尺度の利用許諾の明記はありません。項目本文は掲載しません。日本語版は未確認です。関係レコードは追加しません。既存概念への逆リンクは足していません。",
       },
       references: ["10.3389/frai.2025.1712614"],
+      workplacePhrases: [
+        "買い物のAIが受け入れられない",
+        "購買体験でのAIが信頼されない",
+        "AI買い物支援の価値が分からない",
+        "顧客体験のAI採用を進めたい",
+        "オンライン購入でAIを使いたくない",
+      ],
     },
-    {
+{
       id: "organizational-health-behavior",
       nameJa: "組織健康行動",
       nameEn: "Organizational Health Behavior",
@@ -2535,8 +3685,15 @@ const ATLAS_DATA = {
         caution: "職務満足、ワーク・エンゲイジメント、組織コミットメントとは別概念です。それらと合算しないでください。登録するのは定量 Subscale A の最終17項目です。定性 Subscale B（組織文化・persona・voice の10項目）は同じ尺度レコードに混ぜません。Jaafari ら（2023、DOI 10.3390/su151813650）の先行版から eNPS の追加や communication satisfaction への言い換えなど改訂があり、同一版とはみなしません。抄録の CFA 適合と本文の複数の適合度表記、χ²/df=22.19 などは一方に寄せないでください。論文は CC BY 4.0 ですが、尺度の利用許諾の明記はありません。項目本文は掲載しません。日本語版は未確認です。関係レコードは追加しません。既存概念への逆リンクは足していません。",
       },
       references: ["10.3389/fpsyg.2025.1689559"],
+      workplacePhrases: [
+        "組織の健康を支える行動が弱い",
+        "感謝や承認が少ない",
+        "内部コミュニケーションが不満足",
+        "組織健康行動を高めたい",
+        "ビジョンへの気づきが薄い",
+      ],
     },
-    {
+{
       id: "conflict-intelligent-leadership",
       nameJa: "コンフリクト・インテリジェント・リーダーシップ",
       nameEn: "Conflict-Intelligent Leadership",
@@ -2552,8 +3709,15 @@ const ATLAS_DATA = {
         caution: "変革型リーダーシップ、虐待的監督、心理的安全性、リーダー・メンバー交換関係、ワーク・エンゲイジメントとは別概念です。それらと合算しないでください。理論の6次元 AESOPR モデルと、従業員評定で残った3因子は一致しません。一方に寄せないでください。第3因子の呼び方は Conflict-Positive Framing と Conflict-Positive Orientation が本文に並存します。寄せないでください。バイファクターは一般因子の解釈を支持し、下位尺度単独の解釈には注意が必要です。論文は CC BY 4.0 ですが、尺度の利用許諾の明記はありません。項目本文は掲載しません。日本語版は未確認です。関係レコードは追加しません。既存概念への逆リンクは足していません。",
       },
       references: ["10.3389/forgp.2026.1777594"],
+      workplacePhrases: [
+        "対立をうまく扱えない上司だ",
+        "衝突で冷静さを失う",
+        "対立を機会にできない",
+        "コンフリクトに強いリーダーが欲しい",
+        "対立を避けるだけで解決しない",
+      ],
     },
-    {
+{
       id: "leadership-learning-agility",
       nameJa: "リーダーシップ学習アジリティ",
       nameEn: "Leadership Learning Agility",
@@ -2569,8 +3733,15 @@ const ATLAS_DATA = {
         caution: "能動的パーソナリティ、フィードバック探索、学習目標志向などとは別概念です。それらと合算しないでください。商用の learning agility 尺度（Lombardo & Eichinger 系の5次元）とは別系統です。原典の当初5次元のうち Learning Through Social Interaction と Knowing Oneself は独立因子にならなかった。動機づけ側面中心で能力（aptitude）は測りません。論文は CC BY 4.0 ですが、尺度の利用許諾の明記はありません。項目本文は掲載しません。日本語版は未確認です。関係レコードは追加しません。既存概念への逆リンクは足していません。",
       },
       references: ["10.3389/fpsyg.2022.991299"],
+      workplacePhrases: [
+        "経験から学べないリーダーが多い",
+        "新しい役割への学びが遅い",
+        "学習アジリティが低い",
+        "学びをすぐ適用する上司が欲しい",
+        "困難な役割で学習が進まない",
+      ],
     },
-    {
+{
       id: "digital-leadership-clinical-nurses",
       nameJa: "デジタル・リーダーシップ（臨床看護師）",
       nameEn: "Digital Leadership (clinical nurses)",
@@ -2586,8 +3757,15 @@ const ATLAS_DATA = {
         caution: "一般企業向けのデジタル・リーダーシップ尺度、看護管理者向けのケアリング・リーダーシップ（CLS-27）、AIリテラシー、変革型リーダーシップとは別概念です。それらと合算しないでください。弁別妥当性は著者自身が十分には満たさないと記載しています。1年未満の看護師・管理職・教育職は開発標本から除外されています。原典の略称は DLS-CN です。論文は CC BY 4.0 ですが、尺度の利用許諾の明記はありません。項目本文は掲載しません。日本語版は未確認です。関係レコードは追加しません。既存概念への逆リンクは足していません。",
       },
       references: ["10.2196/82101"],
+      workplacePhrases: [
+        "臨床でのデジタル活用が進まない",
+        "患者ケアにITを活かせない",
+        "看護師のデジタルリーダーシップが弱い",
+        "安全と協働に技術を使いたい",
+        "現場のデジタル推進力が足りない",
+      ],
     },
-    {
+{
       id: "ai-occupational-replacement-risk-perception",
       nameJa: "AIによる職業代替リスク知覚",
       nameEn: "Perception of AI-induced Occupational Replacement Risk",
@@ -2603,8 +3781,15 @@ const ATLAS_DATA = {
         caution: "TAI（応用領域ごとのAIの脅威知覚）、AIAS-21 の Job replacement 下位尺度（情緒的なAI不安の一側面）、雇用不安（AIに限らない現職喪失の不安）とは別概念です。それらと合算しないでください。Study 2 の2因子 CFA で報告された RMSEA=.05 は、同じ節の χ²=140.21・df=8・N=443 から計算すると約 .19 となり報告値と合いません。STARA 自覚などに対する増分妥当性は未検証（著者も限界として記載）。検証標本は中国の従業員が中心です。表示略称 ORRP は尺度の正式名ではありません。論文は CC BY 4.0 ですが、尺度の利用許諾の明記はありません。項目本文は掲載しません。日本語版は未確認です。関係レコードは追加しません。既存概念への逆リンクは足していません。",
       },
       references: ["10.3389/fpsyg.2026.1922666"],
+      workplacePhrases: [
+        "自分の仕事がAIに替わると感じる",
+        "職業代替のリスクが怖い",
+        "中核業務が消える不安がある",
+        "代替リスク知覚を和らげたい",
+        "置き換えられた後が想像できない",
+      ],
     },
-    {
+{
       id: "workplace-involution-attitude",
       nameJa: "職場の内巻（インボリューション）に対する態度",
       nameEn: "Attitudes toward Workplace Involution",
@@ -2620,8 +3805,15 @@ const ATLAS_DATA = {
         caution: "内巻の「知覚」（IPMQ、Zhang ほか 2024、未登録）とは別物です。ワーカホリズム・静かな退職・バーンアウト・離職意向とは合算しないでください。検証標本は中国の就業者のみです。感情次元は全項目逆転で、他2次元とほぼ無相関であり、著者自身が合計点は統一した態度構成概念ではないと記述しています。基準関連妥当性は未検証（著者の限界）。論文は CC BY-NC-ND 4.0 ですが、尺度の利用許諾の明記はありません。項目本文は掲載しません。日本語版は未確認です。関係レコードは追加しません。既存概念への逆リンクは足していません。",
       },
       references: ["10.1057/s41599-026-08150-7"],
+      workplacePhrases: [
+        "頑張っても報われない内巻感がある",
+        "競争ばかりで成果が出ない",
+        "努力に見合う結果がない",
+        "内巻の空気を変えたい",
+        "消耗競争から抜けたい",
+      ],
     },
-    {
+{
       id: "choice-overload",
       nameJa: "選択過多（選択のオーバーロード）",
       nameEn: "Choice Overload",
@@ -2637,8 +3829,15 @@ const ATLAS_DATA = {
         caution: "決定場面を想起させるか課題を与えてから回答させる状態尺度です。一般的な最大化傾向などの意思決定スタイルとは別です。独7件法と米5件法でメトリック不変は支持、スカラー不変は不支持のため、言語・件法をまたいだ平均比較はしないでください。知覚リスクや関与と合算しないでください。日本語版は未確認です。論文は CC BY 4.0 ですが、尺度の利用許諾の明記はありません。項目本文は掲載しません。関係レコードは追加しません。既存概念への逆リンクは足していません。",
       },
       references: ["10.1002/cb.70194"],
+      workplacePhrases: [
+        "選択肢が多すぎて決められない",
+        "比較しすぎて疲れる",
+        "情報過多で混乱する",
+        "選びやすさを高めたい",
+        "多すぎて買わなくなる",
+      ],
     },
-    {
+{
       "id": "memorable-tourism-experience",
       "nameJa": "記憶に残る観光体験",
       "nameEn": "Memorable Tourism Experience",
@@ -2667,9 +3866,16 @@ const ATLAS_DATA = {
       },
       "references": [
         "10.1177/0047287510385467"
-      ]
+      ],
+      workplacePhrases: [
+        "旅行の思い出が残らない",
+        "記憶に残る体験が少ない",
+        "帰ってから語れる瞬間がない",
+        "記憶に残る観光体験にしたい",
+        "印象深い旅になっていない",
+      ],
     },
-    {
+{
       "id": "destination-emotion",
       "nameJa": "観光地での感情体験",
       "nameEn": "Destination Emotion",
@@ -2697,9 +3903,16 @@ const ATLAS_DATA = {
       },
       "references": [
         "10.1177/0047287509349267"
-      ]
+      ],
+      workplacePhrases: [
+        "観光地への感情が湧かない",
+        "訪れて嬉しかった感覚が弱い",
+        "場所へのポジティブ感情が薄い",
+        "感情が動く目的地にしたい",
+        "行くと心が温まる体験が欲しい",
+      ],
     },
-    {
+{
       "id": "tourism-experience-economy",
       "nameJa": "観光における経験経済の4領域",
       "nameEn": "Experience Economy in Tourism",
@@ -2727,9 +3940,16 @@ const ATLAS_DATA = {
       },
       "references": [
         "10.1177/0047287507304039"
-      ]
+      ],
+      workplacePhrases: [
+        "学びも娯楽も物足りない旅だ",
+        "非日常感が弱い宿泊体験",
+        "審美的な体験が足りない",
+        "経験経済の四領域を高めたい",
+        "教育的な気づきがない観光だ",
+      ],
     },
-    {
+{
       "id": "place-attachment",
       "nameJa": "場所愛着",
       "nameEn": "Place Attachment",
@@ -2757,9 +3977,16 @@ const ATLAS_DATA = {
       },
       "references": [
         "10.1093/forestscience/49.6.830"
-      ]
+      ],
+      workplacePhrases: [
+        "この場所への愛着が薄い",
+        "また来たいと思えない",
+        "場所との結びつきが弱い",
+        "愛着のある目的地にしたい",
+        "自分の場所だと感じてもらいたい",
+      ],
     },
-    {
+{
       "id": "resident-emotional-solidarity",
       "nameJa": "住民の観光客に対する感情的連帯",
       "nameEn": "Residents’ Emotional Solidarity with Tourists",
@@ -2788,9 +4015,16 @@ const ATLAS_DATA = {
       },
       "references": [
         "10.1177/0047287509346858"
-      ]
+      ],
+      workplacePhrases: [
+        "住民が観光客に冷たい",
+        "歓迎されている感じがない",
+        "旅行者への共感が弱い",
+        "住民の連帯感を高めたい",
+        "観光客への親しみが生まれない",
+      ],
     },
-    {
+{
       "id": "sustainable-tourism-attitude",
       "nameJa": "持続可能な観光に対する住民態度",
       "nameEn": "Sustainable Tourism Attitude",
@@ -2818,9 +4052,16 @@ const ATLAS_DATA = {
       },
       "references": [
         "10.1177/0047287505274651"
-      ]
+      ],
+      workplacePhrases: [
+        "観光の持続可能性への理解が薄い",
+        "住民が観光の負担を懸念している",
+        "環境と経済のバランスが不安",
+        "持続可能な観光への態度を育てたい",
+        "計画への住民参加が足りない",
+      ],
     },
-    {
+{
       "id": "resident-tourism-empowerment",
       "nameJa": "観光による住民エンパワーメント",
       "nameEn": "Resident Empowerment through Tourism",
@@ -2854,9 +4095,16 @@ const ATLAS_DATA = {
       },
       "references": [
         "10.1016/j.tourman.2014.04.003"
-      ]
+      ],
+      workplacePhrases: [
+        "観光で住民が力を持てない",
+        "地域の誇りにつながらない",
+        "観光の意思決定に関われない",
+        "住民エンパワーメントを高めたい",
+        "観光が自分たちの力になっていない",
+      ],
     },
-    {
+{
       "id": "tourism-novelty-seeking",
       "nameJa": "旅行における新奇性追求",
       "nameEn": "Novelty Seeking in Tourism",
@@ -2883,8 +4131,15 @@ const ATLAS_DATA = {
       },
       "references": [
         "10.1016/0160-7383(92)90064-V"
-      ]
-    },
+      ],
+      workplacePhrases: [
+        "いつもと同じ旅で飽きる",
+        "新しい刺激を求めて旅したい",
+        "非日常の驚きが足りない",
+        "新奇性のある旅行商品にしたい",
+        "退屈しのぎの旅になってしまう",
+      ],
+    }
   ],
 
   scales: [

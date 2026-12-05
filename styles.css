@@ -242,6 +242,164 @@ main {
   box-shadow: var(--shadow-sm);
 }
 
+.question-entry {
+  margin: 0 0 20px;
+  padding: 0 0 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.question-entry-head {
+  margin-bottom: 12px;
+}
+
+.question-entry-head strong,
+.question-entry-head span {
+  display: block;
+}
+
+.question-entry-head strong {
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.question-entry-head span {
+  margin-top: 4px;
+  color: var(--soft);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.question-example-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.question-example-label {
+  color: var(--soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.question-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.question-example {
+  border: 1px solid var(--border-strong);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.question-example:hover,
+.question-example:focus-visible {
+  background: var(--accent);
+  color: #fff;
+  outline: none;
+}
+
+.question-note {
+  margin: 10px 0 0;
+  color: var(--soft);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.question-results {
+  margin-top: 14px;
+}
+
+.question-result-count {
+  margin: 0 0 10px;
+  color: var(--soft);
+  font-size: 0.85rem;
+}
+
+.question-result-list {
+  display: grid;
+  gap: 12px;
+}
+
+.question-result-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  background: #fbfcfc;
+}
+
+.question-result-head h3 {
+  margin: 8px 0 2px;
+  font-size: 1.05rem;
+}
+
+.question-hit-label {
+  margin: 10px 0 4px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.question-hit-phrases {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.question-hit-phrases mark {
+  background: #e7f3e9;
+  color: var(--ok);
+  padding: 0 3px;
+  border-radius: 4px;
+}
+
+.question-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+}
+
+.question-related > span {
+  color: var(--soft);
+  font-weight: 700;
+}
+
+.question-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.question-result-actions .primary-action,
+.question-result-actions .secondary-action {
+  padding: 8px 12px;
+  font-size: 0.82rem;
+}
+
+.question-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  justify-content: center;
+}
+
 .search-box span,
 label {
   display: block;

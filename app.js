@@ -542,6 +542,118 @@ function applyResearchPreset(name) {
   $("#result-count").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
+function relatedConceptLinks(concept, limit = 2) {
+  return (concept.relatedConcepts || [])
+    .map((id) => concepts.get(id))
+    .filter(Boolean)
+    .slice(0, limit);
+}
+
+function addConceptToPlanner(conceptId) {
+  if (!concepts.has(conceptId)) return;
+  if (!state.plannerConcepts.has(conceptId) && state.plannerConcepts.size >= MAX_COMPARE) {
+    alert(`選べる概念は最大${MAX_COMPARE}件です。`);
+    return;
+  }
+  state.plannerConcepts.add(conceptId);
+  renderPlannerConceptOptions();
+  renderPlannerSelected();
+  showView("planner");
+  $("#view-planner").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function openConceptGuide(conceptId) {
+  openConcept(conceptId);
+  requestAnimationFrame(() => {
+    const guide = $("#detail-body .concept-decision-guide");
+    if (guide) guide.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
+function renderQuestionExamples() {
+  const examples = (globalThis.QuestionMatch && QuestionMatch.EXAMPLE_QUERIES) || [
+    "若手がすぐ辞める",
+    "会議で誰も意見を言わない",
+    "リピートが増えない",
+  ];
+  $("#question-examples").innerHTML = examples.map((text) =>
+    `<button type="button" class="question-example" data-question-example="${esc(text)}">${esc(text)}</button>`
+  ).join("");
+  $$("[data-question-example]").forEach((button) => {
+    button.onclick = () => {
+      $("#question-query").value = button.dataset.questionExample;
+      renderQuestionMatches();
+      $("#question-query").focus();
+    };
+  });
+}
+
+function renderQuestionMatches() {
+  const panel = $("#question-results");
+  if (!panel || !globalThis.QuestionMatch) return;
+  const query = $("#question-query").value.trim();
+  if (!query) {
+    panel.innerHTML = "";
+    return;
+  }
+  const matches = QuestionMatch.matchConceptsByQuestion(ATLAS_DATA.concepts, query, { limit: 8 });
+  if (!matches.length) {
+    panel.innerHTML = `<div class="question-empty empty-state compact" role="status">
+      <strong>近い概念が見つかりませんでした。</strong>
+      <span>別の言い方で試し、キーワード検索や概念一覧も併用してください。</span>
+      <div class="question-empty-actions">
+        <button type="button" class="text-button" data-question-retry="若手がすぐ辞める">例：若手がすぐ辞める</button>
+        <button type="button" class="text-button" data-question-retry="会議で誰も意見を言わない">例：会議で誰も意見を言わない</button>
+        <button type="button" class="text-button" data-question-retry="リピートが増えない">例：リピートが増えない</button>
+        <button type="button" class="text-button" data-focus-keyword>キーワード検索へ</button>
+        <button type="button" class="text-button" data-guide-view="concepts">概念一覧を見る</button>
+      </div>
+    </div>`;
+    $$("[data-question-retry]").forEach((button) => {
+      button.onclick = () => {
+        $("#question-query").value = button.dataset.questionRetry;
+        renderQuestionMatches();
+      };
+    });
+    const keyword = panel.querySelector("[data-focus-keyword]");
+    if (keyword) keyword.onclick = () => { $("#query").focus(); $("#query").scrollIntoView({ behavior: "smooth", block: "center" }); };
+    panel.querySelectorAll("[data-guide-view]").forEach((button) => {
+      button.onclick = () => {
+        showView(button.dataset.guideView);
+        $(`#view-${button.dataset.guideView}`).scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+    });
+    return;
+  }
+  panel.innerHTML = `<p class="question-result-count"><strong>${matches.length}件</strong>の候補概念</p>
+    <div class="question-result-list">${matches.map(({ concept, matchedPhrases }) => {
+      const related = relatedConceptLinks(concept, 2);
+      const inPlanner = state.plannerConcepts.has(concept.id);
+      return `<article class="question-result-card">
+        <div class="question-result-head">
+          <span class="badge">${esc(concept.domain)}</span>
+          <h3>${esc(concept.nameJa)}</h3>
+          <p class="sub">${esc(concept.nameEn)}</p>
+        </div>
+        <p class="question-hit-label">当たった言い方</p>
+        <ul class="question-hit-phrases">${matchedPhrases.map((phrase) => `<li><mark>${esc(phrase)}</mark></li>`).join("") || "<li>名称・定義との部分一致</li>"}</ul>
+        ${related.length ? `<p class="question-related"><span>関連</span>${related.map((item) => `<button type="button" class="text-button" data-question-related="${esc(item.id)}">${esc(item.nameJa)}</button>`).join("")}</p>` : ""}
+        <div class="question-result-actions">
+          <button type="button" class="secondary-action" data-question-concept="${esc(concept.id)}">概念を見る</button>
+          ${concept.decisionGuide ? `<button type="button" class="secondary-action" data-question-guide="${esc(concept.id)}">選択ガイド</button>` : ""}
+          <button type="button" class="primary-action" data-question-planner="${esc(concept.id)}">${inPlanner ? "研究設計に追加済み" : "研究設計に追加"}</button>
+        </div>
+      </article>`;
+    }).join("")}</div>`;
+  $$("[data-question-concept]").forEach((button) => (button.onclick = () => openConcept(button.dataset.questionConcept)));
+  $$("[data-question-guide]").forEach((button) => (button.onclick = () => openConceptGuide(button.dataset.questionGuide)));
+  $$("[data-question-planner]").forEach((button) => (button.onclick = () => {
+    addConceptToPlanner(button.dataset.questionPlanner);
+    renderQuestionMatches();
+  }));
+  $$("[data-question-related]").forEach((button) => (button.onclick = () => openConcept(button.dataset.questionRelated)));
+}
+
 function init() {
   const usageStudyCount = ATLAS_DATA.scales.reduce((total, scale) => total + (scale.usageStudies || []).length, 0);
   $("#atlas-version").textContent = `v${ATLAS_DATA.meta.version} 実データ版`;
@@ -578,6 +690,17 @@ function init() {
   $("#planner-concept-query").oninput = renderPlannerConceptOptions;
   $("#planner-form").onsubmit = (event) => { event.preventDefault(); renderPlannerResults(); };
   $("#planner-clear").onclick = clearPlanner;
+  renderQuestionExamples();
+  const questionInput = $("#question-query");
+  if (questionInput) {
+    questionInput.addEventListener("input", renderQuestionMatches);
+    questionInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        renderQuestionMatches();
+      }
+    });
+  }
   $$(".tab").forEach((b) => (b.onclick = () => showView(b.dataset.view)));
   $(".dialog-close").onclick = () => $("#detail-dialog").close();
   $("#detail-dialog").onclick = (e) => { if (e.target === $("#detail-dialog")) $("#detail-dialog").close(); };

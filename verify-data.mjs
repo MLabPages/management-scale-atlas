@@ -181,6 +181,8 @@ function validateAtlas(atlas, duplicateErrors = []) {
   }
 
   const conceptIds = new Set();
+  const phraseOwners = new Map();
+  const warnings = [];
   for (const [index, concept] of atlas.concepts.entries()) {
     const fieldPath = `concepts[${index}]`;
     if (!isNonEmptyText(concept?.id)) {
@@ -189,6 +191,31 @@ function validateAtlas(atlas, duplicateErrors = []) {
       errors.push(`${fieldPath}.id: ID「${concept.id}」が重複しています。`);
     }
     if (isNonEmptyText(concept?.id)) conceptIds.add(concept.id);
+
+    const phrases = concept?.workplacePhrases;
+    if (!Array.isArray(phrases) || phrases.length === 0) {
+      errors.push(`${fieldPath}.workplacePhrases: 空でない配列が必要です。`);
+    } else {
+      if (phrases.length < 3) errors.push(`${fieldPath}.workplacePhrases: 3件以上の言い回しが必要です。`);
+      const seen = new Set();
+      for (const [phraseIndex, phrase] of phrases.entries()) {
+        const phrasePath = `${fieldPath}.workplacePhrases[${phraseIndex}]`;
+        if (!isNonEmptyText(phrase)) {
+          errors.push(`${phrasePath}: 空でない文字列が必要です。`);
+          continue;
+        }
+        if (phrase.length > 40) errors.push(`${phrasePath}: 40文字以内にしてください（現在${phrase.length}文字）。`);
+        if (seen.has(phrase)) errors.push(`${phrasePath}: 同一概念内で言い回しが重複しています。`);
+        seen.add(phrase);
+        if (!phraseOwners.has(phrase)) phraseOwners.set(phrase, []);
+        phraseOwners.get(phrase).push(concept?.id || fieldPath);
+      }
+    }
+  }
+  for (const [phrase, owners] of phraseOwners.entries()) {
+    if (owners.length > 3) {
+      warnings.push(`workplacePhrases「${phrase}」が${owners.length}概念で重複しています（上限の目安は3概念）: ${owners.join(", ")}`);
+    }
   }
 
   const scaleIds = new Set();
@@ -296,10 +323,14 @@ function validateAtlas(atlas, duplicateErrors = []) {
 
   addUrlAndDoiErrors(atlas, "ATLAS_DATA", errors);
   const statusCounts = Object.fromEntries([...JAPANESE_STATUSES].map((status) => [JAPANESE_STATUS_LABELS[status], atlas.scales.filter((scale) => scale.japaneseVersionStatus === status).length]));
+  const workplacePhraseCount = atlas.concepts.reduce((sum, concept) => sum + (Array.isArray(concept.workplacePhrases) ? concept.workplacePhrases.length : 0), 0);
   return {
     errors,
+    warnings,
     summary: {
       conceptCount: atlas.concepts.length,
+      workplacePhraseCount,
+      conceptsWithWorkplacePhrases: atlas.concepts.filter((concept) => Array.isArray(concept.workplacePhrases) && concept.workplacePhrases.length > 0).length,
       scaleCount: atlas.scales.length,
       usageStudyCount: atlas.scales.reduce((count, scale) => count + (scale.usageStudies?.length ?? 0), 0),
       registeredShortScaleCount: atlas.scales.filter((scale) => [3, 4].includes(scale.itemCount)).length,
@@ -390,7 +421,14 @@ function runSelfTest() {
     throw new Error("自己テスト失敗: ネストした重複キーを正しく検出できません。");
   }
   const invalidAtlas = {
-    concepts: [{ id: "duplicate", decisionGuide: { question: "", caution: "", choices: [{ label: "", scaleId: "missing-guide-scale", recommendation: "", reason: "" }] } }, { id: "duplicate" }],
+    concepts: [
+      {
+        id: "duplicate",
+        workplacePhrases: ["短すぎ", "短すぎ", "一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十一二三四五六七八九十超"],
+        decisionGuide: { question: "", caution: "", choices: [{ label: "", scaleId: "missing-guide-scale", recommendation: "", reason: "" }] },
+      },
+      { id: "duplicate", workplacePhrases: [] },
+    ],
     scales: [{
       id: "duplicate-scale", conceptId: "missing-concept", parentScaleId: "missing-scale", itemCount: 0, japaneseVersionStatus: "invalid-status",
       usageStudies: [
@@ -400,8 +438,21 @@ function runSelfTest() {
     }],
   };
   const errors = validateAtlas(invalidAtlas).errors;
-  for (const expected of ["重複", "存在しません", "正の整数", "許容されない", "DOI", "有効なURL", "decisionGuide", "質問文"]) {
+  for (const expected of ["重複", "存在しません", "正の整数", "許容されない", "DOI", "有効なURL", "decisionGuide", "質問文", "workplacePhrases", "40文字"]) {
     if (!errors.some((error) => error.includes(expected))) throw new Error(`自己テスト失敗: 「${expected}」に関するエラーを検出できません。`);
+  }
+  const phraseWarningAtlas = {
+    concepts: [
+      { id: "c1", workplacePhrases: ["共有言い回し", "概念1の別言い回しA", "概念1の別言い回しB"] },
+      { id: "c2", workplacePhrases: ["共有言い回し", "概念2の別言い回しA", "概念2の別言い回しB"] },
+      { id: "c3", workplacePhrases: ["共有言い回し", "概念3の別言い回しA", "概念3の別言い回しB"] },
+      { id: "c4", workplacePhrases: ["共有言い回し", "概念4の別言い回しA", "概念4の別言い回しB"] },
+    ],
+    scales: [],
+  };
+  const phraseWarnings = validateAtlas(phraseWarningAtlas).warnings || [];
+  if (!phraseWarnings.some((warning) => warning.includes("共有言い回し") && warning.includes("4概念"))) {
+    throw new Error("自己テスト失敗: workplacePhrases の過剰共有警告を検出できません。");
   }
   const invalidRelationAtlas = { concepts: [{ id: "a" }, { id: "b" }], scales: [
     { id: "sa", conceptId: "a", itemCount: 1, japaneseVersionStatus: "unconfirmed" },
@@ -454,7 +505,7 @@ function runSelfTest() {
   if (!unpublished.some((error) => error.includes("非掲載の項目本文"))) {
     throw new Error("項目本文の自己テスト失敗: 非掲載の項目本文が公開ファイルに残っていました。");
   }
-  console.log("自己テスト: ルート・ネストした重複キー、ID・参照・形式エラー、ResearchGate の URL、項目本文のID・件数・ライセンスを検出できました。");
+  console.log("自己テスト: ルート・ネストした重複キー、ID・参照・形式エラー、ResearchGate の URL、項目本文のID・件数・ライセンス、workplacePhrases を検出できました。");
 }
 
 function printSummary(summary) {
@@ -465,6 +516,9 @@ function printSummary(summary) {
   console.log(`個別使用研究で3・4項目版を確認済み: ${summary.usageShortScaleCount}`);
   console.log(`目的別の尺度選択ガイド: ${summary.decisionGuideCount}概念`);
   console.log(`根拠つき関係: ${summary.relationCount}件`);
+  if (summary.conceptsWithWorkplacePhrases != null) {
+    console.log(`問い→概念の言い回し: ${summary.conceptsWithWorkplacePhrases}/${summary.conceptCount}概念・${summary.workplacePhraseCount}件`);
+  }
   console.log("日本語情報:");
   for (const [label, count] of Object.entries(summary.statusCounts)) console.log(`  ${label}: ${count}`);
 }
@@ -485,7 +539,7 @@ if (argument !== undefined && argument !== "--self-test") {
     if (!loadedItems.missing && (loadedItems.items == null || typeof loadedItems.items !== "object" || Array.isArray(loadedItems.items))) {
       itemErrors.push("items.js: window.ATLAS_ITEMS が読み込めません。");
     }
-    const { errors, summary } = validateAtlas(atlas, duplicateErrors);
+    const { errors, warnings = [], summary } = validateAtlas(atlas, duplicateErrors);
     errors.push(...itemErrors);
     if (loadedItems.missing) console.log("items.js はありません。項目本文の検査はスキップしました。");
     if (errors.length > 0) {
@@ -499,6 +553,10 @@ if (argument !== undefined && argument !== "--self-test") {
         const published = Object.values(loadedItems.items).filter((record) => record?.published === true);
         const itemCount = published.reduce((count, record) => count + (record.items?.length || 0), 0);
         console.log(`掲載する項目本文: ${published.length}尺度・${itemCount}項目`);
+      }
+      if (warnings.length) {
+        console.log(`警告 ${warnings.length}件:`);
+        for (const warning of warnings) console.log(`- ${warning}`);
       }
     }
   } catch (error) {
