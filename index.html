@@ -34,6 +34,21 @@
   <main id="main" class="container">
     <section id="view-search" class="view active">
       <div class="search-panel">
+        <section class="question-entry" aria-labelledby="question-entry-title">
+          <div class="question-entry-head">
+            <strong id="question-entry-title">問い→概念</strong>
+            <span>現場の困りごとを日常の言葉で書くと、候補となる概念を提案します</span>
+          </div>
+          <label class="search-box" for="question-query"><span>職場や顧客まわりの困りごと</span>
+            <input id="question-query" type="search" placeholder="例：若手がすぐ辞める、会議で誰も意見を言わない、リピートが増えない" autocomplete="off" enterkeyhint="search">
+          </label>
+          <div class="question-example-row" aria-label="入力例">
+            <span class="question-example-label">例：</span>
+            <div id="question-examples" class="question-examples"></div>
+          </div>
+          <p class="question-note">言い回しはアトラス側の編集語彙です。文献からの引用ではなく、現場の症状・不満・目標を概念へ橋渡しするための手がかりです。AIやサーバは使いません。</p>
+          <div id="question-results" class="question-results" aria-live="polite" aria-atomic="false"></div>
+        </section>
         <label class="search-box"><span>キーワード</span><input id="query" type="search" placeholder="例：ブランド経験、VR、9項目、短縮版"></label>
         <div class="research-paths" aria-label="研究目的から探す">
           <div><strong>研究目的から探す</strong><span>条件は後から調整できます</span></div>
@@ -151,6 +166,6 @@
 
   <dialog id="detail-dialog"><button class="dialog-close" type="button" aria-label="閉じる">×</button><div id="detail-body"></div></dialog>
   <footer><div class="container">Management and Marketing Scale Atlas — <span id="footer-version"></span></div></footer>
-  <script src="data.js"></script><script src="items.js"></script><script src="relation-model.js"></script><script src="app.js"></script><script src="relations.js"></script>
+  <script src="data.js"></script><script src="items.js"></script><script src="question-match.js"></script><script src="relation-model.js"></script><script src="app.js"></script><script src="relations.js"></script>
 </body>
 </html>
