@@ -7,7 +7,7 @@ Management Scale Atlas は、`index.html`、`styles.css`、`app.js`、`data.js` 
 ## データの流れ
 
 1. `data.js` の `ATLAS_DATA` から概念、尺度、根拠文献、使用研究を読み込む。`items.js` は `data.js` の後に読み、`window.ATLAS_ITEMS` に掲載してよい項目本文だけを置く。ファイルが無くても詳細画面は従来の表示になる。
-2. `app.js` が概念・尺度・対象者・研究領域・日本語根拠・項目数などで検索と絞り込みを行う。検索画面上部の「問い→概念」は `question-match.js` が各概念の `workplacePhrases` と照合し、候補概念を返す。
+2. `app.js` が概念・尺度・対象者・研究領域・日本語根拠・項目数などで検索と絞り込みを行う。検索画面上部の「問い→概念」は `question-match.js` が各概念の `workplacePhrases` と照合し、候補概念を返す。候補選択後の手順パネルは、既存の `typicalAntecedents` / `typicalOutcomes`・`relations`・`relatedConcepts` から原因／関連候補を出し、研究設計ロールへプリセットする。
 3. 詳細画面で原典、DOI、研究使用例、日本語情報、利用条件を表示する。
 4. 比較画面で最大 8 尺度の負担・項目数・根拠を並べる。
 5. 研究設計は役割、採用メモ、根拠文献、項目数などを `localStorage` に保存し、CSV/JSON で出力する。
