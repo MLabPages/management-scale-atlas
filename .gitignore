@@ -1,2 +1,4 @@
 .wrangler/
 collection/
+
+node_modules/

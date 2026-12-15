@@ -61,6 +61,8 @@ const state = {
   notes: savedDesign.notes,
   studyChoices: savedDesign.studyChoices,
   plannerConcepts: new Set(),
+  conceptRoles: {},
+  selectedQuestionConceptId: null,
 };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const scholarUrl = (s) => `https://scholar.google.com/scholar?q=${encodeURIComponent(`"${s.name}" ${s.authors.join(" ")} ${s.year}`)}`;
@@ -542,6 +544,339 @@ function applyResearchPreset(name) {
   $("#result-count").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
+function relatedConceptLinks(concept, limit = 2) {
+  return (concept.relatedConcepts || [])
+    .map((id) => concepts.get(id))
+    .filter(Boolean)
+    .slice(0, limit);
+}
+
+function preferredScaleForConcept(conceptId) {
+  return plannerRecommendation(conceptId, document.querySelector('[name="planner-priority"]:checked')?.value || "balanced");
+}
+
+function ensurePlannerConcept(conceptId) {
+  if (!concepts.has(conceptId)) return false;
+  if (!state.plannerConcepts.has(conceptId) && state.plannerConcepts.size >= MAX_COMPARE) {
+    alert(`選べる概念は最大${MAX_COMPARE}件です。`);
+    return false;
+  }
+  state.plannerConcepts.add(conceptId);
+  return true;
+}
+
+function addConceptToPlannerWithRole(conceptId, role) {
+  if (!ensurePlannerConcept(conceptId)) return false;
+  if (role && role !== "unset") state.conceptRoles[conceptId] = role;
+  const scale = preferredScaleForConcept(conceptId);
+  if (scale) {
+    if (!state.compare.has(scale.id) && state.compare.size >= MAX_COMPARE) {
+      alert(`研究設計へ追加できる尺度は最大${MAX_COMPARE}件です。`);
+    } else {
+      state.compare.add(scale.id);
+      if (role && role !== "unset") state.roles[scale.id] = role;
+      else state.roles[scale.id] ||= state.conceptRoles[conceptId] || "unset";
+      state.studyChoices[scale.id] ||= "original";
+      saveDesignState();
+      renderScales();
+      renderCompare();
+    }
+  }
+  renderPlannerConceptOptions();
+  renderPlannerSelected();
+  return true;
+}
+
+function addConceptToPlanner(conceptId) {
+  if (!addConceptToPlannerWithRole(conceptId, state.conceptRoles[conceptId] || "unset")) return;
+  showView("planner");
+  $("#view-planner").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function openConceptGuide(conceptId) {
+  openConcept(conceptId);
+  requestAnimationFrame(() => {
+    const guide = $("#detail-body .concept-decision-guide");
+    if (guide) guide.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
+function questionSuggestionsFor(concept) {
+  const byId = new Map();
+  const add = (id, direction, sourceLabel, preferredRole) => {
+    if (!id || id === concept.id || !concepts.has(id)) return;
+    const rank = { cause: 3, outcome: 3, related: 1 };
+    const prev = byId.get(id);
+    if (prev && rank[prev.direction] >= rank[direction]) return;
+    byId.set(id, {
+      concept: concepts.get(id),
+      direction,
+      sourceLabel,
+      preferredRole: preferredRole || null,
+    });
+  };
+  for (const id of concept.typicalAntecedents || []) add(id, "cause", "概念レコードの典型的先行要因", "predictor");
+  for (const id of concept.typicalOutcomes || []) add(id, "outcome", "概念レコードの典型的結果", "outcome");
+  for (const other of ATLAS_DATA.concepts) {
+    if ((other.typicalOutcomes || []).includes(concept.id)) add(other.id, "cause", "他概念の典型的結果から", "predictor");
+    if ((other.typicalAntecedents || []).includes(concept.id)) add(other.id, "outcome", "他概念の典型的先行要因から", "outcome");
+  }
+  for (const relation of ATLAS_DATA.relations || []) {
+    if (!(relation.conceptIds || []).includes(concept.id)) continue;
+    const otherId = relation.conceptIds.find((id) => id !== concept.id);
+    add(otherId, "related", "関係データより", null);
+  }
+  for (const id of concept.relatedConcepts || []) add(id, "related", "関連概念", null);
+  return [...byId.values()];
+}
+
+function suggestionDirectionLabel(direction) {
+  if (direction === "cause") return "原因側";
+  if (direction === "outcome") return "結果側";
+  return "関連する概念";
+}
+
+function selectQuestionConcept(conceptId) {
+  state.selectedQuestionConceptId = conceptId;
+  renderQuestionMatches();
+  requestAnimationFrame(() => {
+    const panel = $("#question-steps");
+    if (panel) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+}
+
+function renderQuestionExamples() {
+  const examples = (globalThis.QuestionMatch && QuestionMatch.EXAMPLE_QUERIES) || [
+    "若手がすぐ辞める",
+    "リピートが増えない",
+    "口コミで広がらない",
+  ];
+  $("#question-examples").innerHTML = examples.map((text) =>
+    `<button type="button" class="question-example" data-question-example="${esc(text)}">${esc(text)}</button>`
+  ).join("");
+  $$("[data-question-example]").forEach((button) => {
+    button.onclick = () => {
+      state.selectedQuestionConceptId = null;
+      $("#question-query").value = button.dataset.questionExample;
+      renderQuestionMatches();
+      $("#question-query").focus();
+    };
+  });
+}
+
+function bindQuestionEmptyActions(panel) {
+  $$("[data-question-retry]").forEach((button) => {
+    button.onclick = () => {
+      state.selectedQuestionConceptId = null;
+      $("#question-query").value = button.dataset.questionRetry;
+      renderQuestionMatches();
+    };
+  });
+  const keyword = panel.querySelector("[data-focus-keyword]");
+  if (keyword) keyword.onclick = () => { $("#query").focus(); $("#query").scrollIntoView({ behavior: "smooth", block: "center" }); };
+  panel.querySelectorAll("[data-guide-view]").forEach((button) => {
+    button.onclick = () => {
+      showView(button.dataset.guideView);
+      $(`#view-${button.dataset.guideView}`).scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+  });
+}
+
+function renderQuestionSteps(concept) {
+  const suggestions = questionSuggestionsFor(concept);
+  const causes = suggestions.filter((row) => row.direction === "cause").slice(0, 4);
+  const relatedOnly = suggestions.filter((row) => row.direction === "related").slice(0, 4);
+  const causePool = causes.length ? causes : relatedOnly;
+  const hasDirectional = suggestions.some((row) => row.direction === "cause" || row.direction === "outcome");
+  const outcomeRole = state.conceptRoles[concept.id] === "outcome" || [...state.compare].some((scaleId) => {
+    const scale = ATLAS_DATA.scales.find((s) => s.id === scaleId);
+    return scale?.conceptId === concept.id && state.roles[scaleId] === "outcome";
+  });
+
+  const causeCards = causePool.length
+    ? causePool.map((row) => {
+      const role = row.preferredRole || "predictor";
+      const roleLabel = roleLabels[role] || roleLabels.predictor;
+      return `<li class="question-cause-item">
+        <div>
+          <strong>${esc(row.concept.nameJa)}</strong>
+          <span class="question-cause-meta">${esc(suggestionDirectionLabel(row.direction))}・${esc(row.sourceLabel)}</span>
+        </div>
+        <div class="question-cause-actions">
+          <button type="button" class="secondary-action" data-step-add-cause="${esc(row.concept.id)}" data-step-role="${esc(role)}">${esc(roleLabel)}として追加</button>
+        </div>
+      </li>`;
+    }).join("")
+    : `<li class="question-cause-empty">この概念の関係データはまだ拡充中です。下の検索から関連しそうな概念を自分で選び、説明変数などとして追加してください。</li>`;
+
+  return `<section id="question-steps" class="question-steps" aria-label="この問いを研究にする手順">
+    <div class="question-steps-head">
+      <strong>この問いを研究にする手順</strong>
+      <span>選んだ概念：${esc(concept.nameJa)}</span>
+    </div>
+    <ol class="question-step-list">
+      <li>
+        <div class="question-step-title"><span>①</span><strong>問いにいちばん近い概念を「結果（目的変数）」にする</strong></div>
+        <p>${esc(concept.nameJa)} を目的変数の候補にします。</p>
+        <button type="button" class="primary-action" data-step-outcome="${esc(concept.id)}">${outcomeRole ? "目的変数として追加済み" : "目的変数として研究設計へ追加"}</button>
+      </li>
+      <li>
+        <div class="question-step-title"><span>②</span><strong>原因になりそうな概念を1〜2個足す</strong></div>
+        <p>登録済みのデータからの候補です。因果を断定するものではありません。</p>
+        ${!hasDirectional && causePool.length ? `<p class="question-step-note">方向が記録されていないため「関連する概念」として示しています。</p>` : ""}
+        <ul class="question-cause-list">${causeCards}</ul>
+        <label class="search-box question-manual-cause"><span>自分で原因概念を探す</span>
+          <input id="question-cause-query" type="search" placeholder="例：ブランド信頼、心理的安全性" autocomplete="off">
+        </label>
+        <div id="question-cause-options" class="question-cause-options" aria-live="polite"></div>
+      </li>
+      <li>
+        <div class="question-step-title"><span>③</span><strong>研究設計で尺度を選び、項目数と回答時間を確かめる</strong></div>
+        <p>設計アシスタントで候補尺度を比較し、合計項目数の目安を確認します。</p>
+        <button type="button" class="secondary-action" data-step-open-planner>設計アシスタントを開く</button>
+      </li>
+      <li>
+        <div class="question-step-title"><span>④</span><strong>設計を書き出して指導者に仮説を見てもらい、調査を実施する</strong></div>
+        <p>研究設計画面の選択内容をCSV/JSONで出力できます。</p>
+        <div class="question-step-export">
+          <button type="button" class="secondary-action" data-step-export="csv">設計をCSV出力</button>
+          <button type="button" class="secondary-action" data-step-export="json">設計をJSON出力</button>
+          <button type="button" class="text-button" data-step-open-compare>研究設計画面を開く</button>
+        </div>
+      </li>
+    </ol>
+  </section>`;
+}
+
+function renderManualCauseOptions(focusConceptId) {
+  const box = $("#question-cause-options");
+  const input = $("#question-cause-query");
+  if (!box || !input) return;
+  const query = input.value.trim().toLowerCase();
+  if (!query) {
+    box.innerHTML = "";
+    return;
+  }
+  const rows = ATLAS_DATA.concepts.filter((c) => {
+    if (c.id === focusConceptId) return false;
+    const haystack = [c.nameJa, c.nameEn, c.definitionJa, c.domain].join(" ").toLowerCase();
+    return haystack.includes(query);
+  }).slice(0, 8);
+  box.innerHTML = rows.map((c) =>
+    `<button type="button" data-manual-cause="${esc(c.id)}"><strong>${esc(c.nameJa)}</strong><span>${esc(c.domain)}・説明変数として追加</span></button>`
+  ).join("") || `<p class="sub">一致する概念がありません。</p>`;
+  $$("[data-manual-cause]").forEach((button) => {
+    button.onclick = () => {
+      addConceptToPlannerWithRole(button.dataset.manualCause, "predictor");
+      renderQuestionMatches();
+    };
+  });
+}
+
+function bindQuestionStepActions(concept) {
+  const outcome = document.querySelector("[data-step-outcome]");
+  if (outcome) {
+    outcome.onclick = () => {
+      addConceptToPlannerWithRole(concept.id, "outcome");
+      renderQuestionMatches();
+    };
+  }
+  $$("[data-step-add-cause]").forEach((button) => {
+    button.onclick = () => {
+      addConceptToPlannerWithRole(button.dataset.stepAddCause, button.dataset.stepRole || "predictor");
+      renderQuestionMatches();
+    };
+  });
+  const openPlanner = document.querySelector("[data-step-open-planner]");
+  if (openPlanner) {
+    openPlanner.onclick = () => {
+      ensurePlannerConcept(concept.id);
+      renderPlannerConceptOptions();
+      renderPlannerSelected();
+      showView("planner");
+      $("#view-planner").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+  }
+  const openCompare = document.querySelector("[data-step-open-compare]");
+  if (openCompare) openCompare.onclick = () => {
+    showView("compare");
+    $("#view-compare").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  $$("[data-step-export]").forEach((button) => {
+    button.onclick = () => {
+      const scales = [...state.compare].map((id) => ATLAS_DATA.scales.find((s) => s.id === id)).filter(Boolean);
+      if (!scales.length) {
+        alert("先に概念を研究設計へ追加してください。");
+        return;
+      }
+      showView("compare");
+      exportResearchDesign(scales, button.dataset.stepExport);
+    };
+  });
+  const causeInput = $("#question-cause-query");
+  if (causeInput) {
+    causeInput.oninput = () => renderManualCauseOptions(concept.id);
+  }
+}
+
+function renderQuestionMatches() {
+  const panel = $("#question-results");
+  if (!panel || !globalThis.QuestionMatch) return;
+  const query = $("#question-query").value.trim();
+  if (!query) {
+    state.selectedQuestionConceptId = null;
+    panel.innerHTML = "";
+    return;
+  }
+  const matches = QuestionMatch.matchConceptsByQuestion(ATLAS_DATA.concepts, query, { limit: 8 });
+  if (!matches.length) {
+    state.selectedQuestionConceptId = null;
+    panel.innerHTML = `<div class="question-empty empty-state compact" role="status">
+      <strong>近い概念が見つかりませんでした。</strong>
+      <span>別の言い方で試し、キーワード検索や概念一覧も併用してください。</span>
+      <div class="question-empty-actions">
+        <button type="button" class="text-button" data-question-retry="若手がすぐ辞める">例：若手がすぐ辞める</button>
+        <button type="button" class="text-button" data-question-retry="リピートが増えない">例：リピートが増えない</button>
+        <button type="button" class="text-button" data-question-retry="広告を見てもらえていない">例：広告を見てもらえていない</button>
+        <button type="button" class="text-button" data-focus-keyword>キーワード検索へ</button>
+        <button type="button" class="text-button" data-guide-view="concepts">概念一覧を見る</button>
+      </div>
+    </div>`;
+    bindQuestionEmptyActions(panel);
+    return;
+  }
+  if (state.selectedQuestionConceptId && !matches.some((row) => row.concept.id === state.selectedQuestionConceptId)) {
+    state.selectedQuestionConceptId = null;
+  }
+  const selected = concepts.get(state.selectedQuestionConceptId);
+  panel.innerHTML = `<p class="question-result-count"><strong>${matches.length}件</strong>の候補概念${selected ? ` ／ 選択中：${esc(selected.nameJa)}` : " ／ 候補を選ぶと下に手順が出ます"}</p>
+    <div class="question-result-list">${matches.map(({ concept, matchedPhrases }) => {
+      const related = relatedConceptLinks(concept, 2);
+      const isSelected = state.selectedQuestionConceptId === concept.id;
+      return `<article class="question-result-card${isSelected ? " selected" : ""}">
+        <div class="question-result-head">
+          <span class="badge">${esc(concept.domain)}</span>
+          <h3>${esc(concept.nameJa)}</h3>
+          <p class="sub">${esc(concept.nameEn)}</p>
+        </div>
+        <p class="question-hit-label">当たった言い方</p>
+        <ul class="question-hit-phrases">${matchedPhrases.map((phrase) => `<li><mark>${esc(phrase)}</mark></li>`).join("") || "<li>名称・定義との部分一致</li>"}</ul>
+        ${related.length ? `<p class="question-related"><span>関連</span>${related.map((item) => `<button type="button" class="text-button" data-question-related="${esc(item.id)}">${esc(item.nameJa)}</button>`).join("")}</p>` : ""}
+        <div class="question-result-actions">
+          <button type="button" class="primary-action" data-question-select="${esc(concept.id)}">${isSelected ? "この概念で手順を表示中" : "この概念で進める"}</button>
+          <button type="button" class="secondary-action" data-question-concept="${esc(concept.id)}">概念を見る</button>
+          ${concept.decisionGuide ? `<button type="button" class="secondary-action" data-question-guide="${esc(concept.id)}">選択ガイド</button>` : ""}
+        </div>
+      </article>`;
+    }).join("")}</div>
+    ${selected ? renderQuestionSteps(selected) : ""}`;
+  $$("[data-question-select]").forEach((button) => (button.onclick = () => selectQuestionConcept(button.dataset.questionSelect)));
+  $$("[data-question-concept]").forEach((button) => (button.onclick = () => openConcept(button.dataset.questionConcept)));
+  $$("[data-question-guide]").forEach((button) => (button.onclick = () => openConceptGuide(button.dataset.questionGuide)));
+  $$("[data-question-related]").forEach((button) => (button.onclick = () => openConcept(button.dataset.questionRelated)));
+  if (selected) bindQuestionStepActions(selected);
+}
+
 function init() {
   const usageStudyCount = ATLAS_DATA.scales.reduce((total, scale) => total + (scale.usageStudies || []).length, 0);
   $("#atlas-version").textContent = `v${ATLAS_DATA.meta.version} 実データ版`;
@@ -578,6 +913,17 @@ function init() {
   $("#planner-concept-query").oninput = renderPlannerConceptOptions;
   $("#planner-form").onsubmit = (event) => { event.preventDefault(); renderPlannerResults(); };
   $("#planner-clear").onclick = clearPlanner;
+  renderQuestionExamples();
+  const questionInput = $("#question-query");
+  if (questionInput) {
+    questionInput.addEventListener("input", renderQuestionMatches);
+    questionInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        renderQuestionMatches();
+      }
+    });
+  }
   $$(".tab").forEach((b) => (b.onclick = () => showView(b.dataset.view)));
   $(".dialog-close").onclick = () => $("#detail-dialog").close();
   $("#detail-dialog").onclick = (e) => { if (e.target === $("#detail-dialog")) $("#detail-dialog").close(); };
@@ -772,6 +1118,7 @@ function togglePlannerConcept(id) {
 
 function clearPlanner() {
   state.plannerConcepts.clear();
+  state.conceptRoles = {};
   $("#planner-concept-query").value = "";
   $("#planner-results").hidden = true;
   $("#planner-empty").hidden = false;
@@ -798,7 +1145,13 @@ function renderPlannerResults() {
 function addPlannerRecommendations(ids) {
   const missing = ids.filter((id) => !state.compare.has(id));
   if (state.compare.size + missing.length > MAX_COMPARE) return alert(`研究設計へ追加できる尺度は最大${MAX_COMPARE}件です。現在の選択を減らしてください。`);
-  missing.forEach((id) => { state.compare.add(id); state.roles[id] ||= "unset"; state.studyChoices[id] ||= "original"; });
+  missing.forEach((id) => {
+    state.compare.add(id);
+    const scale = ATLAS_DATA.scales.find((s) => s.id === id);
+    const preset = scale ? state.conceptRoles[scale.conceptId] : null;
+    state.roles[id] ||= preset || "unset";
+    state.studyChoices[id] ||= "original";
+  });
   saveDesignState();
   renderScales();
   renderCompare();
