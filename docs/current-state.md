@@ -1,8 +1,17 @@
 # Current state
 
-最終更新: 2026-12-05
+最終更新: 2026-12-15
 
 アプリと開発ツールのソースコードに [MIT License](../LICENSE) を適用した。尺度データと転載項目については [README のライセンス欄](../README.md#ライセンス) を参照。
+
+## v0.155.0 の追加（根拠付き関係データの拡充）
+
+- 176概念・230尺度・279使用研究・112選択ガイド・関係は16から49（+33）。`meta.version` は `0.155.0`。`meta.updated` は 2026-12-15。`meta.scope` は `176概念・230尺度`。機能用とデータ用で版を分けない。新概念・新尺度・使用研究・選択ガイド・項目本文は変えていない。`app.js` / `index.html` / `styles.css` / `items.js` / `question-match.js` は触っていない。
+- 既存概念の組織系・マーケ系を中心に、メタ分析／体系的レビューを根拠とする `kind: "association"`・`level: "concept"` の関係レコードを追加した。向きは根拠文献の想定どおり `conceptIds: [原因, 結果]`。値（ρ・r・rwc・k・N 等）は要旨／本文で確認できたものだけを `applicationEvidence.summary` に書き、確認できない場合は空欄（数値を推測しない）。DOI は Crossref で実在確認。ResearchGate は使わない。
+- 手順パネルの向き付き候補を広げるため、今回追加した各 association に合わせて、結果側概念の `typicalAntecedents` と原因側概念の `typicalOutcomes` へ相手概念 ID を追加した（既存値は残し、重複なし）。`verify-question-match.mjs` の向き付きカバレッジは **73 → 79**（何か173・なし3は不変）。
+- 根拠の置き場は各関係の `sources` が指す尺度の `applicationEvidence`（メタ分析ラベル）。JSS と TCM Commitment Scale には、もともと無かった `applicationEvidence` 配列を新設してから登録した。
+- 組織側の主な根拠: Kurtessis ら（巻号年2017／オンライン2015→表記は巻号年2017に統一）POS、Christian ら（2011）engagement、Mackey ら（同様に2017）abusive supervision、Avey ら（2011）PsyCap、Judge & Piccolo（2004）TFL、Tett & Meyer（1993）満足・コミットメント→離職意向（プールρは一次表未開封のため数値未登録）。マーケ側: Blut ら（2015）スイッチング・コスト／満足→再購買、Blut ら（2024）知覚価値、Li ら（2026）リスク–価値→購買意向（題名・要旨ともメタ分析のため維持。I²=96.135%）、Ismagilova ら（2020）eWOM、Carrillat ら（2009）サービス品質（要旨にρなしのため数値は未登録）。
+- 見送り（根拠弱・値の食い違い・概念不一致など）は PR 本文と [2026-12-15ログ](dev/logs/2026-12-15-relations-meta.md) に理由付きで記載。確認は同ログ。
 
 ## v0.154.0 の追加（問い→概念）
 
