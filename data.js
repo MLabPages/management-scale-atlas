@@ -632,7 +632,7 @@ const ATLAS_DATA = {
         "job-satisfaction-survey"
       ],
       "assembledAt": "2026-12-15",
-      "summary": "Tett & Meyer（1993）のメタ分析パスで、職務満足は離職意向／離脱認知を予測。プール補正ρは約−.58；多項目離職意向に限定するとρ=−.53（k=16）。",
+      "summary": "Tett & Meyer（1993）のメタ分析パスで、職務満足は離職意向／離脱認知を予測し、意図が実際の離職をほぼ媒介。プールρの数値は一次表を開いていないため登録しない。",
       "caveat": "178標本の統合。意向と離脱認知のプールを含む。JSSやTIS-6の特定ペアではない。後続が表のサブグループを引用。",
       "sources": [
         {
@@ -655,7 +655,7 @@ const ATLAS_DATA = {
         "three-component-organizational-commitment-scale"
       ],
       "assembledAt": "2026-12-15",
-      "summary": "同じメタ分析で、組織コミットメントは離職意向／離脱認知を予測。プールρは約−.54；多項目離職意向ではρ=−.52（k=9）。",
+      "summary": "同じメタ分析で、組織コミットメントは離職意向／離脱認知を予測。プールρの数値は一次表を開いていないため登録しない。",
       "caveat": "主に感情的コミットメント／OCQ系。TCM三成分の等価ではない。満足よりやや弱いとパス分析で報告。",
       "sources": [
         {
@@ -794,7 +794,7 @@ const ATLAS_DATA = {
       ],
       "assembledAt": "2026-12-15",
       "summary": "Liら（2026）のメタ分析で、知覚価値と購買意向r=.487（39研究が関係を検討、全体44研究 N=21,370）。",
-      "caveat": "異質性が高い（I²≈96%）。再購買意図メタ（Blut 2024）とは別アウトカム。PERVAL特定ではない。",
+      "caveat": "異質性が高い（I²=96.135%）。再購買意図メタ（Blut 2024）とは別アウトカム。PERVAL特定ではない。",
       "sources": [
         {
           "scaleId": "perval",
@@ -1124,7 +1124,7 @@ const ATLAS_DATA = {
       definitionJa: "顧客が期待するサービスと実際に知覚したサービスの差や、サービス提供の主要属性から捉える品質評価。",
       domain: "サービス・顧客関係",
       relatedConcepts: [],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["customer-satisfaction", "brand-loyalty", "purchase-intention"],
       references: [],
       workplacePhrases: [
         "サービスの質が安定しない",
@@ -1169,7 +1169,7 @@ const ATLAS_DATA = {
       definitionJa: "自分と組織を一体のものとして知覚し、組織の成功や失敗を自分自身のものとして経験する程度。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["psychological-ownership", "person-organization-fit"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-organizational-support"], typicalOutcomes: [],
       references: ["10.1002/job.4030130202"],
       workplacePhrases: [
         "会社の成功を自分ごとと感じない",
@@ -1272,7 +1272,7 @@ const ATLAS_DATA = {
       definitionJa: "特定ブランドを継続して選択・再購買しようとする傾向と、そのブランドへの態度的コミットメント。購買意向と態度的忠誠を区別して測る場合がある。",
       domain: "ブランド・消費者経験",
       relatedConcepts: ["brand-trust", "brand-affect", "brand-experience", "brand-attachment", "customer-satisfaction", "relationship-commitment"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: ["brand-trust", "brand-affect", "brand-experience", "customer-satisfaction"], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["brand-trust", "brand-affect", "brand-experience", "customer-satisfaction", "service-quality"], typicalOutcomes: [],
       references: ["10.1509/jmkg.65.2.81.18255"],
       workplacePhrases: [
         "他ブランドにすぐ流れる",
@@ -1291,7 +1291,7 @@ const ATLAS_DATA = {
       definitionJa: "製品・サービスの経験を、期待や理想との比較を含めて総合的に評価した満足状態。",
       domain: "サービス・顧客関係",
       relatedConcepts: ["service-quality"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-value", "service-quality"], typicalOutcomes: ["repurchase-intention"],
       references: ["10.1177/002224299606000403"],
       workplacePhrases: [
         "顧客満足が伸びない",
@@ -1327,7 +1327,7 @@ const ATLAS_DATA = {
       definitionJa: "従業員と組織の関係を特徴づけ、組織に留まる意思決定に関係する心理状態。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["organizational-identification", "job-satisfaction", "psychological-ownership", "organizational-citizenship-behavior", "relationship-commitment", "turnover-intention", "person-organization-fit", "job-embeddedness"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-organizational-support", "work-engagement", "psychological-capital"], typicalOutcomes: ["turnover-intention"],
       references: ["10.1111/j.2044-8325.1990.tb00506.x"],
       workplacePhrases: [
         "会社に残る気持ちが薄い",
@@ -1344,7 +1344,7 @@ const ATLAS_DATA = {
       definitionJa: "仕事全体および給与、昇進、上司、同僚、仕事の性質などの側面に対する満足評価。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["organizational-commitment", "psychological-empowerment", "psychological-ownership", "organizational-citizenship-behavior", "turnover-intention"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-organizational-support", "work-engagement", "abusive-supervision", "psychological-capital", "transformational-leadership"], typicalOutcomes: ["turnover-intention"],
       references: ["10.1007/BF00929796"],
       workplacePhrases: [
         "仕事に満足していない",
@@ -1380,7 +1380,7 @@ const ATLAS_DATA = {
       definitionJa: "製品やサービスから得られる便益と、支払う費用・犠牲との比較を含む消費者の総合的な価値評価。",
       domain: "サービス・顧客関係",
       relatedConcepts: ["customer-satisfaction", "service-quality", "luxury-value-perception"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["customer-satisfaction", "repurchase-intention", "positive-word-of-mouth", "purchase-intention"],
       decisionGuide: {
         question: "知覚価値を総合評価しますか、それとも価値の種類を診断しますか？",
         choices: [
@@ -1484,7 +1484,7 @@ const ATLAS_DATA = {
       definitionJa: "活力、熱意、没頭によって特徴づけられる、持続的で充実した仕事関連の心理状態。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["job-satisfaction", "psychological-safety", "organizational-commitment", "turnover-intention", "job-characteristics", "workaholism", "thriving-at-work"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["transformational-leadership", "leader-member-exchange"], typicalOutcomes: ["job-satisfaction", "organizational-commitment"],
       references: ["10.1177/0013164405282471"],
       workplacePhrases: [
         "いきいき働いてほしい",
@@ -1536,7 +1536,7 @@ const ATLAS_DATA = {
       definitionJa: "組織が自分の貢献を評価し、自分の幸福や健康を気遣っているという従業員の包括的な信念。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["organizational-commitment", "organizational-justice", "work-engagement", "psychological-contract-breach"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["leader-member-exchange", "transformational-leadership", "abusive-supervision"], typicalOutcomes: ["job-satisfaction", "organizational-commitment", "turnover-intention", "burnout", "organizational-identification"],
       references: ["10.1037/0021-9010.71.3.500", "10.1093/joccuh/uiae034"],
       workplacePhrases: [
         "会社が自分を大切にしてくれない",
@@ -1554,7 +1554,7 @@ const ATLAS_DATA = {
       definitionJa: "上司と部下の二者間に形成される、信頼、支援、相互義務などを含む交換関係の質。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["organizational-justice", "job-satisfaction", "transformational-leadership", "authentic-leadership", "trust-in-supervisor"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["perceived-organizational-support", "work-engagement"],
       references: ["10.1016/1048-9843(95)90036-5"],
       workplacePhrases: [
         "上司との関係が薄い",
@@ -1588,7 +1588,7 @@ const ATLAS_DATA = {
       definitionJa: "慢性的な仕事上のストレスに関連する、消耗感、仕事への冷笑的態度、職務上の効力感低下から捉える状態。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["work-engagement", "job-satisfaction", "work-family-conflict", "job-insecurity", "workaholism", "recovery-experience"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-organizational-support", "abusive-supervision"], typicalOutcomes: [],
       decisionGuide: {
         question: "バーンアウトを、どの症状構成で測りますか？",
         choices: [
@@ -1729,7 +1729,7 @@ const ATLAS_DATA = {
       definitionJa: "特定の製品・サービス・ブランドを将来購入しようとする、意識的な計画や可能性の自己評価。実際の購買行動とは区別する。",
       domain: "消費者意思決定",
       relatedConcepts: ["perceived-value", "consumer-involvement", "brand-loyalty"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-value", "consumer-involvement"], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-value", "consumer-involvement", "perceived-risk", "electronic-word-of-mouth", "service-quality"], typicalOutcomes: [],
       references: ["10.1080/10641734.2004.10505164"],
       workplacePhrases: [
         "買う気になってくれない",
@@ -1766,7 +1766,7 @@ const ATLAS_DATA = {
       definitionJa: "企業・ブランド・製品・サービスについて他者へ好意的に話し、推奨しようとする意図。実際に行われたクチコミ行動とは区別する。",
       domain: "消費者コミュニケーション",
       relatedConcepts: ["electronic-word-of-mouth", "brand-loyalty", "customer-satisfaction", "brand-love", "purchase-intention", "customer-citizenship-behavior"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: ["customer-satisfaction", "brand-love"], typicalOutcomes: ["purchase-intention"],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["customer-satisfaction", "brand-love", "perceived-value"], typicalOutcomes: ["purchase-intention"],
       references: ["10.1177/002224299606000203"],
       workplacePhrases: [
         "口コミで広がらない",
@@ -2206,7 +2206,7 @@ const ATLAS_DATA = {
       definitionJa: "公式の職務要件や報酬制度では直接求められない裁量的な役割外行動。Williams & Anderson（1991）は、特定の個人に直ちに利益をもたらし、それを通じて組織に貢献する行動（OCBI）と、組織全体に利益をもたらす行動（OCBO）を区別する。役割内行動（IRB）は含めない。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["organizational-commitment", "job-satisfaction", "psychological-ownership", "organizational-identification", "customer-citizenship-behavior", "workplace-deviance"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: ["job-satisfaction", "organizational-commitment", "psychological-ownership"], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["job-satisfaction", "organizational-commitment", "psychological-ownership", "abusive-supervision"], typicalOutcomes: [],
       references: ["10.1177/014920639101700305"],
       workplacePhrases: [
         "頼まれていない助け合いが起きない",
@@ -2282,7 +2282,7 @@ const ATLAS_DATA = {
       definitionJa: "部下が知覚する、上司による持続的な敵意的な言語的・非言語的行動。身体的接触は含まない。倫理的リーダーシップ、LMX、サーバント・リーダーシップの倫理的行動、従業員の発言行動、低強度で意図が曖昧な職場インシビリティとは別概念である。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["ethical-leadership", "leader-member-exchange", "servant-leadership", "employee-voice", "workplace-incivility", "workplace-deviance", "transformational-leadership", "workplace-ostracism"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["job-satisfaction", "burnout", "work-family-conflict", "perceived-organizational-support", "organizational-citizenship-behavior"],
       references: ["10.2307/1556375"],
       workplacePhrases: [
         "上司から侮辱的な扱いを受ける",
@@ -2333,7 +2333,7 @@ const ATLAS_DATA = {
       definitionJa: "部下の価値観や動機づけを高め、理想化影響、鼓舞的動機づけ、知的刺激、個別的配慮を通じて変革を促すリーダーシップ。Bass & Avolio の MLQ は、変革型に加え取引型・受動的回避と成果も含むフルレンジの商業尺度である。倫理的リーダーシップ、サーバント・リーダーシップ、LMX、虐待的監督とは別概念である。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["ethical-leadership", "servant-leadership", "leader-member-exchange", "authentic-leadership", "abusive-supervision"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["perceived-organizational-support", "work-engagement", "job-satisfaction"],
       decisionGuide: {
         question: "リーダーシップの、どの側面を測りますか？",
         choices: [
@@ -2381,7 +2381,7 @@ const ATLAS_DATA = {
       definitionJa: "現在の組織を離れようとする意図。組織コミットメントや職務満足、ワーク・エンゲイジメントの裏返しではなく、離職に向かう意図として独立に測る。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["organizational-commitment", "job-satisfaction", "work-engagement", "job-embeddedness"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: ["job-satisfaction", "organizational-commitment"], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["job-satisfaction", "organizational-commitment", "perceived-organizational-support", "psychological-capital"], typicalOutcomes: [],
       decisionGuide: {
         question: "離職意向を、どの旗艦で測りますか？",
         choices: [
@@ -2454,7 +2454,7 @@ const ATLAS_DATA = {
       definitionJa: "仕事の要求が家庭役割を妨げる葛藤と、家庭の要求が仕事役割を妨げる葛藤。Netemeyer らは双方向を各5項目で測る。バーンアウトの先行要因になり得るが、消耗そのものではない。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["burnout", "job-satisfaction"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["burnout"],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["abusive-supervision"], typicalOutcomes: ["burnout"],
       decisionGuide: {
         question: "仕事と家庭の葛藤を、方向別10項目と形態も分ける18項目のどちらで測りますか？",
         choices: [
@@ -3170,7 +3170,7 @@ const ATLAS_DATA = {
       definitionJa: "個人のポジティブな心理的発達状態。挑戦課題への効力感、現在・将来への楽観的帰属、目標への希望（経路と意志）、逆境からのレジリエンスの四資源（HERO）からなる高次構成概念。一般性自己効力感の単一次元尺度、職務埋め込み、ワーク・エンゲイジメントとは別。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["general-self-efficacy", "work-engagement", "authentic-leadership", "thriving-at-work"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["job-satisfaction", "organizational-commitment", "turnover-intention"],
       decisionGuide: {
         question: "心理的資本を、職場の商用24項目と、職場に限らない無償の12項目のどちらで測りますか？",
         choices: [
@@ -6495,10 +6495,10 @@ const ATLAS_DATA = {
       applicationEvidence: [
         {
           label: "メタ分析パス：組織コミットメント→離職意向", itemCounts: [], evidenceType: "meta-analysis",
-          summary: "Tett & Meyer（1993）。組織コミットメントと離職意向／離脱認知は負の関連。プールρは約−.54；多項目離職意向ではρ=−.52（k=9）。主に感情的コミットメント／OCQ系。",
+          summary: "Tett & Meyer（1993）。組織コミットメントと離職意向／離脱認知は負の関連。主に感情的コミットメント／OCQ系。プールρおよび多項目サブグループの数値は一次表未開封のため登録しない。",
           title: "Job Satisfaction, Organizational Commitment, Turnover Intention, and Turnover: Path Analyses Based on Meta-Analytic Findings", year: 1993,
           doi: "10.1111/j.1744-6570.1993.tb00874.x", url: "https://doi.org/10.1111/j.1744-6570.1993.tb00874.x",
-          sourceLocator: "メタ分析；多項目離職意向サブグループρ=−.52（k=9）の後続引用", verifiedAt: "2026-12-15",
+          sourceLocator: "メタ分析パス解析（一次表のρは未登録）", verifiedAt: "2026-12-15",
         },
       ],
       psychometricEvidence: [
@@ -6550,10 +6550,10 @@ const ATLAS_DATA = {
       applicationEvidence: [
         {
           label: "メタ分析パス：職務満足→離職意向", itemCounts: [], evidenceType: "meta-analysis",
-          summary: "Tett & Meyer（1993）。178独立標本。職務満足と離職意向／離脱認知は負の関連。プール補正ρは約−.58；多項目の離職意向に限定するとρ=−.53（k=16）と後続が表を引用。意図が実際の離職をほぼ媒介。",
+          summary: "Tett & Meyer（1993）。178独立標本。職務満足と離職意向／離脱認知は負の関連。意図が実際の離職をほぼ媒介。プール補正ρおよび多項目サブグループの数値は一次表未開封のため登録しない。",
           title: "Job Satisfaction, Organizational Commitment, Turnover Intention, and Turnover: Path Analyses Based on Meta-Analytic Findings", year: 1993,
           doi: "10.1111/j.1744-6570.1993.tb00874.x", url: "https://doi.org/10.1111/j.1744-6570.1993.tb00874.x",
-          sourceLocator: "メタ分析6関係の推定；多項目離職意向サブグループは後続の引用表でρ=−.53（k=16）", verifiedAt: "2026-12-15",
+          sourceLocator: "メタ分析パス解析（一次表のρは未登録）", verifiedAt: "2026-12-15",
         },
       ],
       psychometricEvidence: [
@@ -6680,7 +6680,7 @@ const ATLAS_DATA = {
         },
         {
           label: "メタ分析：知覚価値→購買意向", itemCounts: [], evidenceType: "meta-analysis",
-          summary: "Li, Zhang, & Tang（2026）。44研究 N=21,370。知覚価値と購買意向のメタ相関r=.487（研究の96.7%がこの関係を検討）。異質性は高い（I²≈96%）。",
+          summary: "Li, Zhang, & Tang（2026）。44研究 N=21,370。知覚価値と購買意向のメタ相関r=.487（研究の96.7%がこの関係を検討）。異質性は高い（I²=96.135%）。",
           title: "The Risk–Value Trade-Off: Impact of Risk Perception, Perceived Value on Consumers’ Purchase Intention: A Meta-Analysis", year: 2026,
           doi: "10.3390/su18136447", url: "https://doi.org/10.3390/su18136447",
           sourceLocator: "Table 2 PV–PI（r=.487、39研究）", verifiedAt: "2026-12-15",
