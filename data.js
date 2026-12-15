@@ -2,9 +2,9 @@
 // DOI、原典、項目数、下位次元は原著論文または公式資料で確認。
 const ATLAS_DATA = {
   meta: {
-    version: "0.154.0",
+    version: "0.155.0",
     status: "initial-real-data",
-    updated: "2026-12-05",
+    updated: "2026-12-15",
     scope: "176概念・230尺度",
   },
 
@@ -159,6 +159,765 @@ const ATLAS_DATA = {
       summary: "オーストラリアでMARKORとMKTORの比較研究を実施。MKTORの精選8項目モデルを交差検証。",
       caveat: "行動プロセスと組織文化という概念範囲の差がある。原版20項目と15項目の完全な等価性を支持する表示ではない。比較内で精選した版を含む。",
       sources: [{ scaleId: "mktor", collection: "applicationEvidence", sourceUrl: "https://marketing-bulletin.massey.ac.nz/V8/MB_V8_A3_Farrell.pdf" }],
+    },
+    {
+      "id": "pos-job-satisfaction-meta",
+      "conceptIds": [
+        "perceived-organizational-support",
+        "job-satisfaction"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "survey-perceived-organizational-support-36"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "Kurtessisら（2017）のメタ分析で、知覚組織支援と職務満足の補正相関ρ=.65（95% CI of r [.56,.57]、k=154、N=64,303）。",
+      "caveat": "558研究のOST枠。尺度版・職種を統合した概念水準。主に横断関連で因果ではない。SPOS-36限定の効果ではない。同じ論文から複数関係を登録。",
+      "sources": [
+        {
+          "scaleId": "survey-perceived-organizational-support-36",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1177/0149206315575554",
+          "sourceLabel": "メタ分析：職務満足"
+        }
+      ]
+    },
+    {
+      "id": "pos-organizational-commitment-meta",
+      "conceptIds": [
+        "perceived-organizational-support",
+        "organizational-commitment"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "survey-perceived-organizational-support-36"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じメタ分析で、POSと感情的組織コミットメントρ=.69（k=237、N=79,335）。",
+      "caveat": "感情的コミットメント中心。TCMの継続・規範的成分や日本人標本への一般化ではない。横断関連。",
+      "sources": [
+        {
+          "scaleId": "survey-perceived-organizational-support-36",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1177/0149206315575554",
+          "sourceLabel": "メタ分析：感情的コミットメント"
+        }
+      ]
+    },
+    {
+      "id": "pos-turnover-intention-meta",
+      "conceptIds": [
+        "perceived-organizational-support",
+        "turnover-intention"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "survey-perceived-organizational-support-36"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じメタ分析で、POSと離職意向ρ=−.50（k=132、N=47,968）。",
+      "caveat": "実際の離職（ρ=−.21）とは別。意向尺度の版は混在。TIS-6特定ではない。",
+      "sources": [
+        {
+          "scaleId": "survey-perceived-organizational-support-36",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1177/0149206315575554",
+          "sourceLabel": "メタ分析：離職意向"
+        }
+      ]
+    },
+    {
+      "id": "pos-burnout-meta",
+      "conceptIds": [
+        "perceived-organizational-support",
+        "burnout"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "survey-perceived-organizational-support-36"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じメタ分析で、POSとバーンアウトρ=−.46（k=7、N=1,442）。情緒的消耗はρ=−.47（k=22）。",
+      "caveat": "バーンアウトkは7と少ない。MBI／BATの特定ペアではない。",
+      "sources": [
+        {
+          "scaleId": "survey-perceived-organizational-support-36",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1177/0149206315575554",
+          "sourceLabel": "メタ分析：バーンアウト"
+        }
+      ]
+    },
+    {
+      "id": "pos-organizational-identification-meta",
+      "conceptIds": [
+        "perceived-organizational-support",
+        "organizational-identification"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "survey-perceived-organizational-support-36"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じメタ分析で、POSと組織同一視ρ=.55（k=24、N=6,625）。",
+      "caveat": "Mael尺度限定ではない。横断関連。",
+      "sources": [
+        {
+          "scaleId": "survey-perceived-organizational-support-36",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1177/0149206315575554",
+          "sourceLabel": "メタ分析：組織同一視"
+        }
+      ]
+    },
+    {
+      "id": "lmx-pos-meta",
+      "conceptIds": [
+        "leader-member-exchange",
+        "perceived-organizational-support"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "survey-perceived-organizational-support-36"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じメタ分析で、LMXをPOSの先行要因として統合しρ=.53（k=59、N=16,481）。",
+      "caveat": "OSTが想定する向き。逆方向や媒介の断定ではない。LMX-7／MDM特定ではない。",
+      "sources": [
+        {
+          "scaleId": "survey-perceived-organizational-support-36",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1177/0149206315575554",
+          "sourceLabel": "メタ分析：LMX→POS"
+        }
+      ]
+    },
+    {
+      "id": "tfl-pos-meta",
+      "conceptIds": [
+        "transformational-leadership",
+        "perceived-organizational-support"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "survey-perceived-organizational-support-36"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じメタ分析で、変革型リーダーシップとPOS ρ=.56（k=8、N=1,353）。",
+      "caveat": "k=8と小さい。MLQ-5X特定ではない。",
+      "sources": [
+        {
+          "scaleId": "survey-perceived-organizational-support-36",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1177/0149206315575554",
+          "sourceLabel": "メタ分析：変革型リーダーシップ→POS"
+        }
+      ]
+    },
+    {
+      "id": "engagement-job-satisfaction-meta",
+      "conceptIds": [
+        "work-engagement",
+        "job-satisfaction"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "uwes-9"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "Christianら（2011）の量的レビューで、ワーク・エンゲイジメントと職務満足の補正平均相関Mρ=.53（k=20、N=9,725）。",
+      "caveat": "弁別妥当性の同時関連。因果やUWES-9とJSSの特定ペアではない。CIは1を含まない。",
+      "sources": [
+        {
+          "scaleId": "uwes-9",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1111/j.1744-6570.2010.01203.x",
+          "sourceLabel": "量的レビュー：職務満足"
+        }
+      ]
+    },
+    {
+      "id": "engagement-organizational-commitment-meta",
+      "conceptIds": [
+        "work-engagement",
+        "organizational-commitment"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "uwes-9"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じレビューで、エンゲイジメントと組織コミットメントMρ=.59（k=14、N=7,569）。",
+      "caveat": "同時関連。TCM全成分との等価ではない。",
+      "sources": [
+        {
+          "scaleId": "uwes-9",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1111/j.1744-6570.2010.01203.x",
+          "sourceLabel": "量的レビュー：組織コミットメント"
+        }
+      ]
+    },
+    {
+      "id": "tfl-engagement-meta",
+      "conceptIds": [
+        "transformational-leadership",
+        "work-engagement"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "uwes-9"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じレビューで、変革型リーダーシップとエンゲイジメントMρ=.27。",
+      "caveat": "リーダーシップを先行要因として整理した相関。縦断因果ではない。",
+      "sources": [
+        {
+          "scaleId": "uwes-9",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1111/j.1744-6570.2010.01203.x",
+          "sourceLabel": "量的レビュー：変革型リーダーシップ→エンゲイジメント"
+        }
+      ]
+    },
+    {
+      "id": "lmx-engagement-meta",
+      "conceptIds": [
+        "leader-member-exchange",
+        "work-engagement"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "uwes-9"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じレビューで、LMXとエンゲイジメントMρ=.31。",
+      "caveat": "概念水準の相関。LMX測定版は混在。",
+      "sources": [
+        {
+          "scaleId": "uwes-9",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1111/j.1744-6570.2010.01203.x",
+          "sourceLabel": "量的レビュー：LMX→エンゲイジメント"
+        }
+      ]
+    },
+    {
+      "id": "abusive-supervision-job-satisfaction-meta",
+      "conceptIds": [
+        "abusive-supervision",
+        "job-satisfaction"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "tepper-abusive-supervision-15"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "Mackeyら（2017）のメタ分析で、虐待的監督と職務満足ρ=−.34（k=17、N=6,560）。",
+      "caveat": "Tepper系を中心とする知覚の統合。破壊的リーダーシップ全般や日本人効果ではない。",
+      "sources": [
+        {
+          "scaleId": "tepper-abusive-supervision-15",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1177/0149206315573997",
+          "sourceLabel": "メタ分析：職務満足"
+        }
+      ]
+    },
+    {
+      "id": "abusive-supervision-burnout-meta",
+      "conceptIds": [
+        "abusive-supervision",
+        "burnout"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "tepper-abusive-supervision-15"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じメタ分析で、虐待的監督と情緒的消耗ρ=.36（k=15、N=4,343）。",
+      "caveat": "情緒的消耗指標。BAT全体や脱人格化との等価ではない。",
+      "sources": [
+        {
+          "scaleId": "tepper-abusive-supervision-15",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1177/0149206315573997",
+          "sourceLabel": "メタ分析：情緒的消耗"
+        }
+      ]
+    },
+    {
+      "id": "abusive-supervision-wfc-meta",
+      "conceptIds": [
+        "abusive-supervision",
+        "work-family-conflict"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "tepper-abusive-supervision-15"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じメタ分析で、虐待的監督と仕事→家庭葛藤ρ=.35（k=6、N=1,527）。",
+      "caveat": "仕事→家庭方向。家庭→仕事やCarlson-18限定ではない。k=6。",
+      "sources": [
+        {
+          "scaleId": "tepper-abusive-supervision-15",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1177/0149206315573997",
+          "sourceLabel": "メタ分析：仕事→家庭葛藤"
+        }
+      ]
+    },
+    {
+      "id": "abusive-supervision-pos-meta",
+      "conceptIds": [
+        "abusive-supervision",
+        "perceived-organizational-support"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "tepper-abusive-supervision-15"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じメタ分析で、虐待的監督とPOS ρ=−.40（k=7、N=1,603）。",
+      "caveat": "同時関連・概念水準。媒介構造の断定ではない。",
+      "sources": [
+        {
+          "scaleId": "tepper-abusive-supervision-15",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1177/0149206315573997",
+          "sourceLabel": "メタ分析：知覚組織支援"
+        }
+      ]
+    },
+    {
+      "id": "abusive-supervision-ocb-meta",
+      "conceptIds": [
+        "abusive-supervision",
+        "organizational-citizenship-behavior"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "tepper-abusive-supervision-15"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じメタ分析で、虐待的監督とOCB ρ=−.24（k=13、N=2,842）。",
+      "caveat": "OCBI／OCBOの区別は統合されている。Williams–Anderson特定ではない。",
+      "sources": [
+        {
+          "scaleId": "tepper-abusive-supervision-15",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1177/0149206315573997",
+          "sourceLabel": "メタ分析：組織市民行動"
+        }
+      ]
+    },
+    {
+      "id": "psycap-job-satisfaction-meta",
+      "conceptIds": [
+        "psychological-capital",
+        "job-satisfaction"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "luthans-pcq-24"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "Aveyら（2011）のメタ分析で、心理的資本と職務満足の補正r=.54（k=10、N=3,123）。",
+      "caveat": "希望・効力・レジリエンス・楽観の合成のみ。下位1–3成分だけの研究は除外。PCQ-24特定ではない。未発表標本を含む。",
+      "sources": [
+        {
+          "scaleId": "luthans-pcq-24",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1002/hrdq.20070",
+          "sourceLabel": "メタ分析：職務満足"
+        }
+      ]
+    },
+    {
+      "id": "psycap-organizational-commitment-meta",
+      "conceptIds": [
+        "psychological-capital",
+        "organizational-commitment"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "luthans-pcq-24"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じメタ分析で、PsyCapとコミットメント補正r=.48（k=9、N=2,072）。",
+      "caveat": "コミットメント測定版は混在。TCM全成分の等価ではない。",
+      "sources": [
+        {
+          "scaleId": "luthans-pcq-24",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1002/hrdq.20070",
+          "sourceLabel": "メタ分析：組織コミットメント"
+        }
+      ]
+    },
+    {
+      "id": "psycap-turnover-intention-meta",
+      "conceptIds": [
+        "psychological-capital",
+        "turnover-intention"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "luthans-pcq-24"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じメタ分析で、PsyCapと離職意向の補正r=−.32（k=5、N=2,650）。",
+      "caveat": "k=5と少ない。実際の離職ではない。",
+      "sources": [
+        {
+          "scaleId": "luthans-pcq-24",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1002/hrdq.20070",
+          "sourceLabel": "メタ分析：離職意向"
+        }
+      ]
+    },
+    {
+      "id": "tfl-job-satisfaction-meta",
+      "conceptIds": [
+        "transformational-leadership",
+        "job-satisfaction"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "bass-avolio-mlq-5x-short"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "Judge & Piccolo（2004）のメタ分析で、変革型リーダーシップとフォロワーの職務満足ρ̂=.58（k=18、N=5,279）。",
+      "caveat": "フォロワーの職務満足基準。リーダーへの満足（ρ̂=.71）とは別。MLQ系統を含む尺度混在。",
+      "sources": [
+        {
+          "scaleId": "bass-avolio-mlq-5x-short",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1037/0021-9010.89.5.755",
+          "sourceLabel": "メタ分析：フォロワーの職務満足"
+        }
+      ]
+    },
+    {
+      "id": "job-satisfaction-turnover-intention-meta",
+      "conceptIds": [
+        "job-satisfaction",
+        "turnover-intention"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "job-satisfaction-survey"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "Tett & Meyer（1993）のメタ分析パスで、職務満足は離職意向／離脱認知を予測。プール補正ρは約−.58；多項目離職意向に限定するとρ=−.53（k=16）。",
+      "caveat": "178標本の統合。意向と離脱認知のプールを含む。JSSやTIS-6の特定ペアではない。後続が表のサブグループを引用。",
+      "sources": [
+        {
+          "scaleId": "job-satisfaction-survey",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1111/j.1744-6570.1993.tb00874.x",
+          "sourceLabel": "メタ分析パス：職務満足→離職意向"
+        }
+      ]
+    },
+    {
+      "id": "organizational-commitment-turnover-intention-meta",
+      "conceptIds": [
+        "organizational-commitment",
+        "turnover-intention"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "three-component-organizational-commitment-scale"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じメタ分析で、組織コミットメントは離職意向／離脱認知を予測。プールρは約−.54；多項目離職意向ではρ=−.52（k=9）。",
+      "caveat": "主に感情的コミットメント／OCQ系。TCM三成分の等価ではない。満足よりやや弱いとパス分析で報告。",
+      "sources": [
+        {
+          "scaleId": "three-component-organizational-commitment-scale",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1111/j.1744-6570.1993.tb00874.x",
+          "sourceLabel": "メタ分析パス：組織コミットメント→離職意向"
+        }
+      ]
+    },
+    {
+      "id": "switching-costs-repurchase-intention-meta",
+      "conceptIds": [
+        "switching-costs",
+        "repurchase-intention"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "perceived-switching-costs-jones-3"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "Blutら（2015）のメタ分析で、全スイッチング・コストと再購買意図の補正相関=.301（O=89、N=59,587）。",
+      "caveat": "手続・金銭・関係の統合。関係的コストが最も強い（.406）。Jones-3特定ではない。再購買行動（.135）とは別。",
+      "sources": [
+        {
+          "scaleId": "perceived-switching-costs-jones-3",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1016/j.ijresmar.2015.01.001",
+          "sourceLabel": "メタ分析：スイッチング・コスト→再購買意図"
+        }
+      ]
+    },
+    {
+      "id": "customer-satisfaction-repurchase-intention-meta",
+      "conceptIds": [
+        "customer-satisfaction",
+        "repurchase-intention"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "acsi-customer-satisfaction"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じメタ分析で、顧客満足と再購買意図の補正相関=.643（O=100、N=68,266）。",
+      "caveat": "ACSIやHellier RI-4の特定ペアではない。スイッチング・コストとの交互作用あり。",
+      "sources": [
+        {
+          "scaleId": "acsi-customer-satisfaction",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1016/j.ijresmar.2015.01.001",
+          "sourceLabel": "メタ分析：顧客満足→再購買意図"
+        }
+      ]
+    },
+    {
+      "id": "perceived-value-customer-satisfaction-meta",
+      "conceptIds": [
+        "perceived-value",
+        "customer-satisfaction"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "perval"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "Blutら（2024）のメタ分析で、全体知覚価値と顧客満足の補正相関rwc=.61（効果数195、CI [.57,.65]）。",
+      "caveat": "利益・犠牲・全体価値モデル。PERVALや高橋版の特定ではない。パス係数（.32等）とは別のペアワイズ推定。",
+      "sources": [
+        {
+          "scaleId": "perval",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1177/10946705231222295",
+          "sourceLabel": "メタ分析：全体知覚価値→顧客満足"
+        }
+      ]
+    },
+    {
+      "id": "perceived-value-repurchase-intention-meta",
+      "conceptIds": [
+        "perceived-value",
+        "repurchase-intention"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "perval"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じメタ分析で、全体知覚価値と再購買意図rwc=.53（効果数282、CI [.50,.57]）。",
+      "caveat": "概念水準。Blutら（2015）の満足→再購買とは別論文。",
+      "sources": [
+        {
+          "scaleId": "perval",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1177/10946705231222295",
+          "sourceLabel": "メタ分析：全体知覚価値→再購買意図"
+        }
+      ]
+    },
+    {
+      "id": "perceived-value-positive-wom-meta",
+      "conceptIds": [
+        "perceived-value",
+        "positive-word-of-mouth"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "perval"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じメタ分析で、全体知覚価値とクチコミrwc=.49（効果数33、CI [.37,.62]）。",
+      "caveat": "WOM一般。Zeithaml PWOM-3やeWOMとの特定ペアではない。効果数は満足・再購買より少ない。",
+      "sources": [
+        {
+          "scaleId": "perval",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1177/10946705231222295",
+          "sourceLabel": "メタ分析：全体知覚価値→クチコミ"
+        }
+      ]
+    },
+    {
+      "id": "perceived-value-purchase-intention-meta",
+      "conceptIds": [
+        "perceived-value",
+        "purchase-intention"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "perval"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "Liら（2026）のメタ分析で、知覚価値と購買意向r=.487（39研究が関係を検討、全体44研究 N=21,370）。",
+      "caveat": "異質性が高い（I²≈96%）。再購買意図メタ（Blut 2024）とは別アウトカム。PERVAL特定ではない。",
+      "sources": [
+        {
+          "scaleId": "perval",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.3390/su18136447",
+          "sourceLabel": "メタ分析：知覚価値→購買意向"
+        }
+      ]
+    },
+    {
+      "id": "perceived-risk-purchase-intention-meta",
+      "conceptIds": [
+        "perceived-risk",
+        "purchase-intention"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "multidimensional-perceived-risk-stone-gronhaug-18"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じメタ分析で、知覚リスクと購買意向r=−.163（34研究）。",
+      "caveat": "Stone–Grønhaug多次元18項目限定ではない。知覚価値との相互効果あり。効果は知覚価値→購買より小さい。",
+      "sources": [
+        {
+          "scaleId": "multidimensional-perceived-risk-stone-gronhaug-18",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.3390/su18136447",
+          "sourceLabel": "メタ分析：知覚リスク→購買意向"
+        }
+      ]
+    },
+    {
+      "id": "ewom-purchase-intention-meta",
+      "conceptIds": [
+        "electronic-word-of-mouth",
+        "purchase-intention"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "ewom-scale-goyette-9"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "Ismagilovaら（2020）のメタ分析で、既存eWOMと購買意向の累積相関r=.521（検討4回、95% CI [.296,.691]）。",
+      "caveat": "eWOMの一操作（既存の口コミ）に限定した行。有用性（r=.623）や感情価（r=.241）は別予測子。Goyette e-WOM-9特定ではない。未補正の累積r。",
+      "sources": [
+        {
+          "scaleId": "ewom-scale-goyette-9",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1007/s10796-019-09924-y",
+          "sourceLabel": "メタ分析：既存eWOM→購買意向"
+        }
+      ]
+    },
+    {
+      "id": "service-quality-customer-satisfaction-meta",
+      "conceptIds": [
+        "service-quality",
+        "customer-satisfaction"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "servqual"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "Carrillatら（2009）のメタ分析（86論文・115標本・161効果量、顧客42,877）で、サービス品質は顧客満足に大きな効果。",
+      "caveat": "要旨は補正相関の数値を示さないためρは空欄。SERVQUAL／SERVPERF混在。態度的ロイヤルティ・購買意向への直接・間接効果も報告。",
+      "sources": [
+        {
+          "scaleId": "servqual",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.2753/mtp1069-6679170201",
+          "sourceLabel": "メタ分析：サービス品質→顧客満足・ロイヤルティ・購買意向"
+        }
+      ]
+    },
+    {
+      "id": "service-quality-brand-loyalty-meta",
+      "conceptIds": [
+        "service-quality",
+        "brand-loyalty"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "servqual"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じメタ分析で、サービス品質は態度的ロイヤルティに大きな効果（満足を介した間接効果あり）。",
+      "caveat": "態度的ロイヤルティをブランド・ロイヤルティ概念の関連資料として整理。Chaudhuri–Holbrook購買・態度ロイヤルティ特定ではない。ρ未登録。",
+      "sources": [
+        {
+          "scaleId": "servqual",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.2753/mtp1069-6679170201",
+          "sourceLabel": "メタ分析：サービス品質→顧客満足・ロイヤルティ・購買意向"
+        }
+      ]
+    },
+    {
+      "id": "service-quality-purchase-intention-meta",
+      "conceptIds": [
+        "service-quality",
+        "purchase-intention"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "servqual"
+      ],
+      "assembledAt": "2026-12-15",
+      "summary": "同じメタ分析で、サービス品質は購買意向に大きな効果（満足を介した間接効果あり）。",
+      "caveat": "Spears–Singh PI-5特定ではない。要旨にρなし。",
+      "sources": [
+        {
+          "scaleId": "servqual",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.2753/mtp1069-6679170201",
+          "sourceLabel": "メタ分析：サービス品質→顧客満足・ロイヤルティ・購買意向"
+        }
+      ]
     },
   ],
 
@@ -5144,6 +5903,13 @@ const ATLAS_DATA = {
         { label: "原著の尺度開発", sample: "4つの独立標本", methods: "信頼性、因子構造、妥当性の検討", result: "5次元22項目の尺度を報告", url: "https://scholar.google.com/scholar?q=SERVQUAL%3A+A+Multiple-Item+Scale+for+Measuring+Consumer+Perceptions+of+Service+Quality" },
       ],
       applicationEvidence: [
+        {
+          label: "メタ分析：サービス品質→顧客満足・ロイヤルティ・購買意向", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Carrillat, Jaramillo, & Mulki（2009）。サービス品質は顧客満足・態度的ロイヤルティ・購買意向に大きな効果。満足を介した間接効果あり。要旨は補正相関の数値を示さないためρは登録しない。",
+          title: "Examining the Impact of Service Quality: A Meta-Analysis of Empirical Evidence", year: 2009,
+          doi: "10.2753/mtp1069-6679170201", url: "https://doi.org/10.2753/mtp1069-6679170201",
+          sourceLocator: "Abstract（86論文・115標本・161効果量、N=42,877）", verifiedAt: "2026-12-15",
+        },
         { label: "知覚のみを測るSERVPERFとの比較", itemCounts: [22], evidenceType: "measurement-model-comparison", summary: "4サービス業で、期待と知覚の差を用いるSERVQUALと、同じ22属性の知覚だけを用いるSERVPERFを比較した。", title: "Measuring Service Quality: A Reexamination and Extension", year: 1992, doi: "10.1177/002224299205600304", url: "https://doi.org/10.1177/002224299205600304" },
         { label: "病院向け15項目版", itemCounts: [22, 15], evidenceType: "contextual-adaptation", summary: "病院サービス向けに原版22項目を15項目へ調整し、期待と知覚を5件法で測定。原版5次元を維持した文脈適応版。", title: "Adapting the SERVQUAL Scale to Hospital Services: An Empirical Investigation", year: 1992, url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1069855/" },
         { label: "日本語ホテル文脈の最終26項目版", itemCounts: [22, 27, 26], evidenceType: "contextual-adaptation", summary: "ホテル向け日本語SERVQUAL 22項目に有形性5項目を追加し、知覚のみ27項目を測定。共通性の低い1項目を除外して最終26項目・6因子を分析した。", title: "サービス・クオリティ次元に関する実証研究―SERVQUALの再検討", year: 2001, doi: "10.5844/jsmd.4.29", url: "https://doi.org/10.5844/jsmd.4.29" },
@@ -5610,6 +6376,13 @@ const ATLAS_DATA = {
         { label: "国家レベル指数モデル", sample: "米国の主要7経済部門", methods: "全国調査、計量経済モデル、部門横断・時系列ベンチマーキング", result: "企業・産業・部門・国家レベルの顧客満足指数を提示", url: "https://doi.org/10.1177/002224299606000403" },
       ],
       applicationEvidence: [
+        {
+          label: "メタ分析：顧客満足→再購買意図", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Blutら（2015）同じメタ分析。顧客満足と再購買意図の補正相関=.643（95% CI [.639,.648]、O=100、N=68,266）。ACSI特定ペアではない。",
+          title: "How procedural, financial and relational switching costs affect customer satisfaction, repurchase intentions, and repurchase behavior: A meta-analysis", year: 2015,
+          doi: "10.1016/j.ijresmar.2015.01.001", url: "https://doi.org/10.1016/j.ijresmar.2015.01.001",
+          sourceLocator: "Table 1 Customer Satisfaction → Repurchase Intentions", verifiedAt: "2026-12-15",
+        },
         { label: "市民満足向け3項目尺度の比較検証", itemCounts: [1, 3], evidenceType: "comparative-validation", summary: "都市サービスへの総合満足について単一項目と複数項目を比較し、ACSIに類似した簡潔な3項目尺度が信頼性・妥当性・実用性のバランスに優れると報告。ACSIそのものではなく公共サービス向け応用版です。", title: "The Measurement of Overall Citizen Satisfaction", year: 2004, doi: "10.1080/15309576.2004.11051805", url: "https://doi.org/10.1080/15309576.2004.11051805" },
         { label: "日本版JCSIの関連3項目指標", itemCounts: [3], evidenceType: "related-version", summary: "JCSIでは顧客満足を3問で構成します。ACSIを基礎とする日本向け関連モデルであり、ACSIの単純翻訳版とは区別します。", title: "日本版顧客満足度指数（JCSI）のモデル開発とその理論的な基礎", year: 2010, doi: "10.7222/marketing.2010.027", url: "https://doi.org/10.7222/marketing.2010.027" },
       ],
@@ -5719,6 +6492,15 @@ const ATLAS_DATA = {
         { kind: "related-version", label: "18項目改訂版の日本語版IRT研究", authors: "Watanabe & Takahashi", year: 2019, title: "Development of Allen and Meyer Commitment Scale Japanese Version: Based on Item Response Theory", url: "https://cir.nii.ac.jp/crid/1050282677542255872" },
       ],
       validationStudies: [], usagePermission: "permission-required", usageEvidence: [],
+      applicationEvidence: [
+        {
+          label: "メタ分析パス：組織コミットメント→離職意向", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Tett & Meyer（1993）。組織コミットメントと離職意向／離脱認知は負の関連。プールρは約−.54；多項目離職意向ではρ=−.52（k=9）。主に感情的コミットメント／OCQ系。",
+          title: "Job Satisfaction, Organizational Commitment, Turnover Intention, and Turnover: Path Analyses Based on Meta-Analytic Findings", year: 1993,
+          doi: "10.1111/j.1744-6570.1993.tb00874.x", url: "https://doi.org/10.1111/j.1744-6570.1993.tb00874.x",
+          sourceLocator: "メタ分析；多項目離職意向サブグループρ=−.52（k=9）の後続引用", verifiedAt: "2026-12-15",
+        },
+      ],
       psychometricEvidence: [
         { label: "原著の3成分モデル検証", sample: "組織成員を対象とする尺度開発研究", methods: "3成分の弁別性、相関要因、信頼性の検討", result: "情緒的・継続的・規範的コミットメントを区別", url: "https://doi.org/10.1111/j.2044-8325.1990.tb00506.x" },
       ],
@@ -5765,6 +6547,15 @@ const ATLAS_DATA = {
       japaneseStatusNote: "Spectorの36項目JSSそのものの検証済み日本語版は未登録です。名称が同じ医師職務満足尺度など別尺度と混同しないでください。",
       japaneseEvidence: [],
       validationStudies: [], usagePermission: "research-use", usageEvidence: [],
+      applicationEvidence: [
+        {
+          label: "メタ分析パス：職務満足→離職意向", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Tett & Meyer（1993）。178独立標本。職務満足と離職意向／離脱認知は負の関連。プール補正ρは約−.58；多項目の離職意向に限定するとρ=−.53（k=16）と後続が表を引用。意図が実際の離職をほぼ媒介。",
+          title: "Job Satisfaction, Organizational Commitment, Turnover Intention, and Turnover: Path Analyses Based on Meta-Analytic Findings", year: 1993,
+          doi: "10.1111/j.1744-6570.1993.tb00874.x", url: "https://doi.org/10.1111/j.1744-6570.1993.tb00874.x",
+          sourceLocator: "メタ分析6関係の推定；多項目離職意向サブグループは後続の引用表でρ=−.53（k=16）", verifiedAt: "2026-12-15",
+        },
+      ],
       psychometricEvidence: [
         { label: "原著の尺度開発", sample: "ヒューマンサービス・公共・非営利組織の職員", methods: "項目分析、信頼性・妥当性、因子分析、JDIとの多特性多方法分析、規準値", result: "9下位尺度36項目を報告", url: "https://doi.org/10.1007/BF00929796" },
       ],
@@ -5866,6 +6657,34 @@ const ATLAS_DATA = {
         { label: "原著の尺度開発", sample: "耐久消費財をブランド水準で評価する購入前・購入後の消費者標本", methods: "探索的・確認的分析、購入前後での信頼性・妥当性検討", result: "4次元19項目の信頼性・妥当性を支持", url: "https://doi.org/10.1016/S0022-4359(01)00041-0" },
       ],
       applicationEvidence: [
+        {
+          label: "メタ分析：全体知覚価値→顧客満足", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Blut, Chaney, Lunardo, Mencarelli, & Grewal（2024）。687論文。全体価値と満足の標本加重・信頼性補正相関rwc=.61（k効果=195、CI [.57,.65]）。PERVAL特定版の効果ではない。",
+          title: "Customer Perceived Value: A Comprehensive Meta-analysis", year: 2024,
+          doi: "10.1177/10946705231222295", url: "https://doi.org/10.1177/10946705231222295",
+          sourceLocator: "Abstract / pairwise overall value → satisfaction（rwc=.61）", verifiedAt: "2026-12-15",
+        },
+        {
+          label: "メタ分析：全体知覚価値→再購買意図", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "同じメタ分析。全体価値と再購買意図rwc=.53（k効果=282、CI [.50,.57]）。",
+          title: "Customer Perceived Value: A Comprehensive Meta-analysis", year: 2024,
+          doi: "10.1177/10946705231222295", url: "https://doi.org/10.1177/10946705231222295",
+          sourceLocator: "pairwise overall value → repurchase intentions（rwc=.53）", verifiedAt: "2026-12-15",
+        },
+        {
+          label: "メタ分析：全体知覚価値→クチコミ", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "同じメタ分析。全体価値とクチコミrwc=.49（k効果=33、CI [.37,.62]）。肯定的WOM尺度との特定ペアではない。",
+          title: "Customer Perceived Value: A Comprehensive Meta-analysis", year: 2024,
+          doi: "10.1177/10946705231222295", url: "https://doi.org/10.1177/10946705231222295",
+          sourceLocator: "pairwise overall value → WOM（rwc=.49）", verifiedAt: "2026-12-15",
+        },
+        {
+          label: "メタ分析：知覚価値→購買意向", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Li, Zhang, & Tang（2026）。44研究 N=21,370。知覚価値と購買意向のメタ相関r=.487（研究の96.7%がこの関係を検討）。異質性は高い（I²≈96%）。",
+          title: "The Risk–Value Trade-Off: Impact of Risk Perception, Perceived Value on Consumers’ Purchase Intention: A Meta-Analysis", year: 2026,
+          doi: "10.3390/su18136447", url: "https://doi.org/10.3390/su18136447",
+          sourceLocator: "Table 2 PV–PI（r=.487、39研究）", verifiedAt: "2026-12-15",
+        },
         { label: "日本語の3次元選択・文脈調整例", evidenceType: "construct-selection-and-contextual-adaptation", summary: "日本の市民マラソン参加者研究は、Sweeney & Soutar（2001）等を参考に機能的・感情的・社会的価値を5件法で測定した。複数の出典から項目を選び、低負荷項目を除外しているため、PERVAL 19項目の日本語版や汎用短縮版とは扱わない。", title: "ブランド・コミットメントに及ぼす消費価値の交互作用効果", year: 2021, doi: "10.7222/marketing.2021.026", url: "https://doi.org/10.7222/marketing.2021.026" },
       ],
       usageStudies: [
@@ -6233,6 +7052,34 @@ const ATLAS_DATA = {
         { label: "日本語版の検証", sample: "日本の3独立標本・計2,334名", methods: "多母集団確認的因子分析、内的整合性、2か月再検査、構成概念妥当性", result: "1因子構造の不変性、α=.92、再検査信頼性=.66を報告", url: "https://doi.org/10.1111/j.1464-0597.2008.00333.x" },
       ],
       applicationEvidence: [
+        {
+          label: "量的レビュー：職務満足", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Christian, Garza, & Slaughter（2011）。ワーク・エンゲイジメントと職務満足の補正平均相関Mρ=.53（Mr=.46、95% CI [.44,.61]、k=20、N=9,725）。弁別妥当性の検討であり因果パスではない。",
+          title: "Work Engagement: A Quantitative Review and Test of Its Relations With Task and Contextual Performance", year: 2011,
+          doi: "10.1111/j.1744-6570.2010.01203.x", url: "https://doi.org/10.1111/j.1744-6570.2010.01203.x",
+          sourceLocator: "Table 3 Job Satisfaction（UNC著者受理稿）", verifiedAt: "2026-12-15",
+        },
+        {
+          label: "量的レビュー：組織コミットメント", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "同じレビュー。エンゲイジメントと組織コミットメントMρ=.59（Mr=.47、95% CI [.53,.64]、k=14、N=7,569）。同時関連。",
+          title: "Work Engagement: A Quantitative Review and Test of Its Relations With Task and Contextual Performance", year: 2011,
+          doi: "10.1111/j.1744-6570.2010.01203.x", url: "https://doi.org/10.1111/j.1744-6570.2010.01203.x",
+          sourceLocator: "Table 3 Organizational Commitment", verifiedAt: "2026-12-15",
+        },
+        {
+          label: "量的レビュー：変革型リーダーシップ→エンゲイジメント", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "同じレビュー。変革型リーダーシップとエンゲイジメントMρ=.27。リーダーシップを先行要因側として整理。",
+          title: "Work Engagement: A Quantitative Review and Test of Its Relations With Task and Contextual Performance", year: 2011,
+          doi: "10.1111/j.1744-6570.2010.01203.x", url: "https://doi.org/10.1111/j.1744-6570.2010.01203.x",
+          sourceLocator: "Table 4 Leadership（transformational）", verifiedAt: "2026-12-15",
+        },
+        {
+          label: "量的レビュー：LMX→エンゲイジメント", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "同じレビュー。LMXとエンゲイジメントMρ=.31。",
+          title: "Work Engagement: A Quantitative Review and Test of Its Relations With Task and Contextual Performance", year: 2011,
+          doi: "10.1111/j.1744-6570.2010.01203.x", url: "https://doi.org/10.1111/j.1744-6570.2010.01203.x",
+          sourceLocator: "Table 4 Leadership（LMX）", verifiedAt: "2026-12-15",
+        },
         { label: "レビューで確認された主要版", itemCounts: [17, 15, 9, 6, 3], evidenceType: "systematic-review", summary: "複数言語・地域で17、15、9、6、3項目版が検証・使用され、レビューでは9項目版が中心的な版と評価されています。", title: "Work engagement measures: A systematic literature review", year: 2024, url: "https://revistas.javeriana.edu.co/files-articulos/UPSY/23%282024%29/6972764006/" },
         { label: "特定領域レビュー内の使用版", itemCounts: [9, 17, 3], evidenceType: "systematic-review-count", summary: "長期ケア施設の看護職研究15件では、UWES-9が10件、UWES-17が3件、UWES-3が1件で使用。", title: "Antecedents and outcomes of work engagement among nursing staff in long-term care facilities", year: 2024, doi: "10.1111/jan.15804", url: "https://doi.org/10.1111/jan.15804" },
       ],
@@ -6389,6 +7236,62 @@ const ATLAS_DATA = {
         { label: "原著の尺度開発", sample: "9組織の従業員361名、および私立高校教員71名", methods: "主成分分析、内的整合性、欠勤・交換イデオロギーとの関係", result: "単一次元36項目、α=.97を報告", url: "https://doi.org/10.1037/0021-9010.71.3.500" },
       ],
       applicationEvidence: [
+        {
+          label: "メタ分析：職務満足", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Kurtessisら（2017、JOM）。558研究のOST評価。POSと職務満足の補正相関ρ=.65（r=.57、95% CI [.56,.57]、k=154、N=64,303）。尺度版混在の概念水準。横断関連が多く因果ではない。",
+          title: "Perceived Organizational Support: A Meta-Analytic Evaluation of Organizational Support Theory", year: 2017,
+          doi: "10.1177/0149206315575554", url: "https://doi.org/10.1177/0149206315575554",
+          fullTextUrl: "https://www.bauer.uh.edu/workingfamilies/research/Perceived-Organizational-Support-Meta-analysis.pdf",
+          sourceLocator: "Table 8; Hypothesis 23（著者公開PDF）", verifiedAt: "2026-12-15",
+        },
+        {
+          label: "メタ分析：感情的コミットメント", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "同じメタ分析。POSと感情的組織コミットメントρ=.69（r=.60、95% CI [.60,.61]、k=237、N=79,335）。全体コミットメントや継続・規範的成分との等価ではない。",
+          title: "Perceived Organizational Support: A Meta-Analytic Evaluation of Organizational Support Theory", year: 2017,
+          doi: "10.1177/0149206315575554", url: "https://doi.org/10.1177/0149206315575554",
+          fullTextUrl: "https://www.bauer.uh.edu/workingfamilies/research/Perceived-Organizational-Support-Meta-analysis.pdf",
+          sourceLocator: "Affective organizational commitment節；ρ=.69（著者公開PDF）", verifiedAt: "2026-12-15",
+        },
+        {
+          label: "メタ分析：離職意向", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "同じメタ分析。POSと離職意向ρ=−.50（r=−.43、95% CI [−.44,−.42]、k=132、N=47,968）。実際の離職ρ=−.21とは別。",
+          title: "Perceived Organizational Support: A Meta-Analytic Evaluation of Organizational Support Theory", year: 2017,
+          doi: "10.1177/0149206315575554", url: "https://doi.org/10.1177/0149206315575554",
+          fullTextUrl: "https://www.bauer.uh.edu/workingfamilies/research/Perceived-Organizational-Support-Meta-analysis.pdf",
+          sourceLocator: "Hypothesis 28；turnover intentions ρ=–.50", verifiedAt: "2026-12-15",
+        },
+        {
+          label: "メタ分析：バーンアウト", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "同じメタ分析。POSとバーンアウトρ=−.46（k=7、N=1,442）、情緒的消耗ρ=−.47（k=22、N=6,584）。消耗指標の統合。",
+          title: "Perceived Organizational Support: A Meta-Analytic Evaluation of Organizational Support Theory", year: 2017,
+          doi: "10.1177/0149206315575554", url: "https://doi.org/10.1177/0149206315575554",
+          fullTextUrl: "https://www.bauer.uh.edu/workingfamilies/research/Perceived-Organizational-Support-Meta-analysis.pdf",
+          sourceLocator: "Table 8 Burnout / Emotional exhaustion", verifiedAt: "2026-12-15",
+        },
+        {
+          label: "メタ分析：組織同一視", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "同じメタ分析。POSと組織同一視ρ=.55（r=.47、95% CI [.46,.49]、k=24、N=6,625）。",
+          title: "Perceived Organizational Support: A Meta-Analytic Evaluation of Organizational Support Theory", year: 2017,
+          doi: "10.1177/0149206315575554", url: "https://doi.org/10.1177/0149206315575554",
+          fullTextUrl: "https://www.bauer.uh.edu/workingfamilies/research/Perceived-Organizational-Support-Meta-analysis.pdf",
+          sourceLocator: "Organizational identification ρ=.55", verifiedAt: "2026-12-15",
+        },
+        {
+          label: "メタ分析：LMX→POS", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "同じメタ分析。LMXをPOSの先行要因として統合。ρ=.53（r=.47、k=59、N=16,481）。OSTの枠での向き。",
+          title: "Perceived Organizational Support: A Meta-Analytic Evaluation of Organizational Support Theory", year: 2017,
+          doi: "10.1177/0149206315575554", url: "https://doi.org/10.1177/0149206315575554",
+          fullTextUrl: "https://www.bauer.uh.edu/workingfamilies/research/Perceived-Organizational-Support-Meta-analysis.pdf",
+          sourceLocator: "Leader–member exchange ρ=.53", verifiedAt: "2026-12-15",
+        },
+        {
+          label: "メタ分析：変革型リーダーシップ→POS", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "同じメタ分析。変革型リーダーシップとPOS ρ=.56（r=.51、k=8、N=1,353）。kは小さい。",
+          title: "Perceived Organizational Support: A Meta-Analytic Evaluation of Organizational Support Theory", year: 2017,
+          doi: "10.1177/0149206315575554", url: "https://doi.org/10.1177/0149206315575554",
+          fullTextUrl: "https://www.bauer.uh.edu/workingfamilies/research/Perceived-Organizational-Support-Meta-analysis.pdf",
+          sourceLocator: "Transformational leadership ρ=.56", verifiedAt: "2026-12-15",
+        },
         { label: "複数短縮版の比較研究", itemCounts: [36, 16, 8, 3], evidenceType: "comparative-validation", summary: "実際に使用されてきた36・16・8・3項目版を比較し、8または16項目版は原版と同等に有効で、より効率的と報告。", title: "The survey of perceived organisational support: Which measure should we use?", year: 2009, doi: "10.4102/sajip.v35i1.754", url: "https://doi.org/10.4102/sajip.v35i1.754" },
       ],
       itemPublicationStatus: "not-published", items: [], verifiedAt: "2026-07-13",
@@ -7359,6 +8262,13 @@ const ATLAS_DATA = {
         { label: "2標本による9項目・4次元尺度の開発", sample: "教室調査111名と電子メール調査107名、計218名", methods: "項目精選、探索的・確認的因子分析、信頼性・収束妥当性の検討", result: "強度・肯定的評価・否定的評価・内容の4次元を支持。再調査で各次元のα=.78、.83、.94、.84、CFAでNFI=.92、CFI=.94。", url: "https://doi.org/10.1002/cjas.129" },
       ],
       applicationEvidence: [
+        {
+          label: "メタ分析：既存eWOM→購買意向", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Ismagilova, Slade, Rana, & Dwivedi（2020）。69研究。既存eWOMと購買意向の累積相関r=.521（検討4回、p<.001、95% CI [.296,.691]）。有用性r=.623、感情価r=.241など別予測子あり。e-WOM-9特定ではない。",
+          title: "The Effect of Electronic Word of Mouth Communications on Intention to Buy: A Meta-Analysis", year: 2020,
+          doi: "10.1007/s10796-019-09924-y", url: "https://doi.org/10.1007/s10796-019-09924-y",
+          sourceLocator: "Table 3 Existing eWOM → Intention to buy", verifiedAt: "2026-12-15",
+        },
         { label: "eWOMの方向と内容を9項目で診断", itemCounts: [9, 3, 2], evidenceType: "scale-development", summary: "単に推奨する意図だけでなく、発言量、肯定・否定の方向、話題内容を区別できる。各下位次元は2～3項目だが、任意の次元を総合eWOMの代替にはしない。", title: "e-WOM Scale: Word-of-Mouth Measurement Scale for E-Services Context", year: 2010, doi: "10.1002/cjas.129", url: "https://doi.org/10.1002/cjas.129" },
       ],
       usageStudies: [
@@ -7495,6 +8405,13 @@ const ATLAS_DATA = {
         { label: "6次元による全体リスクの説明", sample: "パーソナルコンピュータの購買を想定した消費者調査", methods: "金銭・性能・時間・身体・社会・心理リスクと全体リスクの構造関係を検証", result: "6次元は全体リスクの88.8%前後を説明し、他の次元が心理的リスクを介して全体リスクへつながる簡潔な構造を支持。", url: "https://doi.org/10.1108/03090569310026637" },
       ],
       applicationEvidence: [
+        {
+          label: "メタ分析：知覚リスク→購買意向", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Liら（2026）同じメタ分析。知覚リスクと購買意向r=−.163。知覚価値との相互関係も検討。多次元リスク尺度限定ではない。",
+          title: "The Risk–Value Trade-Off: Impact of Risk Perception, Perceived Value on Consumers’ Purchase Intention: A Meta-Analysis", year: 2026,
+          doi: "10.3390/su18136447", url: "https://doi.org/10.3390/su18136447",
+          sourceLocator: "Table 2 PR–PI（r=−.163、34研究）", verifiedAt: "2026-12-15",
+        },
         { label: "原因を6種類に分ける18項目版", itemCounts: [18, 3], evidenceType: "scale-development", summary: "何のリスクが購買を妨げるかを特定できる。全体的な危険性だけを低負担で測るOPR-3とは役割が異なる。", title: "Perceived Risk: Further Considerations for the Marketing Discipline", year: 1993, doi: "10.1108/03090569310026637", url: "https://doi.org/10.1108/03090569310026637" },
         { label: "文脈に応じた次元選択は版の変更", itemCounts: [20, 10], evidenceType: "research-application", summary: "ホテルでは金融次元を5項目にした20項目、個人年金では全体・金融・性能だけの10項目が使われた。回答負荷を減らせるが、原版18項目と同一版ではない。", title: "What Matters for Pension Planning in Turkey", year: 2022, doi: "10.1108/IJSE-03-2021-0140", url: "https://doi.org/10.1108/IJSE-03-2021-0140" },
       ],
@@ -7599,6 +8516,13 @@ const ATLAS_DATA = {
         { label: "サービス継続モデルでの切替障壁検討", sample: "銀行と美容サービスの利用者", methods: "満足、スイッチング・コスト、対人関係、代替魅力度、再購買意図の構造モデル", result: "スイッチング障壁が満足と再購買意図の関係を条件づけることを報告。", url: "https://doi.org/10.1016/S0022-4359(00)00024-5" },
       ],
       applicationEvidence: [
+        {
+          label: "メタ分析：スイッチング・コスト→再購買意図", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Blut, Frennea, Mittal, & Mothersbaugh（2015）。全スイッチング・コストと再購買意図の標本加重・信頼性補正相関=.301（95% CI [.294,.308]、O=89、N=59,587）。関係的コストが最も強い（.406）。",
+          title: "How procedural, financial and relational switching costs affect customer satisfaction, repurchase intentions, and repurchase behavior: A meta-analysis", year: 2015,
+          doi: "10.1016/j.ijresmar.2015.01.001", url: "https://doi.org/10.1016/j.ijresmar.2015.01.001",
+          sourceLocator: "Table 1 All Switching Costs → Repurchase Intentions（受理稿）", verifiedAt: "2026-12-15",
+        },
         { label: "時間・努力・金銭の3項目適用", itemCounts: [3], evidenceType: "research-application", summary: "低負担だが、学習・不確実性・関係・ブランド喪失等を細分化する包括的尺度より内容範囲は狭い。", title: "Switching Barriers and Repurchase Intentions in Services", year: 2000, doi: "10.1016/S0022-4359(00)00024-5", url: "https://doi.org/10.1016/S0022-4359(00)00024-5" },
       ],
       usageStudies: [
@@ -8668,6 +9592,41 @@ const ATLAS_DATA = {
         { label: "同一データの再分析が記す15項目・5件法", sample: "Tepperら（2007）が再分析した2000年の2時点調査。時点1の有効回答は、中西部都市の有監督就業者712名（有効回収率53%）。相関表のnは342", methods: "時点1の15項目。5件法の頻度（両端は、この行動を自分に用いた記憶がない～自分に対してとても頻繁に用いる）。6か月間隔", result: "再分析での虐待的監督のα=.91（表のn=342）。項目数と回答形式はこの再分析の方法記述に依る。原典の表そのものは開いていない。Mitchell & Ambrose（2007）の5項目短縮は含まない。", url: "https://doi.org/10.5465/amj.2007.20159918" },
       ],
       applicationEvidence: [
+        {
+          label: "メタ分析：職務満足", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Mackey, Frieder, Brees, & Martinko（2017）。虐待的監督と職務満足ρ=−.34（r=−.31、k=17、N=6,560）。Tepper系測定の統合。",
+          title: "Abusive Supervision: A Meta-Analysis and Empirical Review", year: 2017,
+          doi: "10.1177/0149206315573997", url: "https://doi.org/10.1177/0149206315573997",
+          sourceLocator: "Table 1 Job Satisfaction", verifiedAt: "2026-12-15",
+        },
+        {
+          label: "メタ分析：情緒的消耗", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "同じメタ分析。虐待的監督と情緒的消耗ρ=.36（r=.32、k=15、N=4,343）。バーンアウト概念の消耗側。",
+          title: "Abusive Supervision: A Meta-Analysis and Empirical Review", year: 2017,
+          doi: "10.1177/0149206315573997", url: "https://doi.org/10.1177/0149206315573997",
+          sourceLocator: "Table 1 Emotional Exhaustion", verifiedAt: "2026-12-15",
+        },
+        {
+          label: "メタ分析：仕事→家庭葛藤", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "同じメタ分析。虐待的監督と仕事→家庭葛藤ρ=.35（r=.32、k=6、N=1,527）。",
+          title: "Abusive Supervision: A Meta-Analysis and Empirical Review", year: 2017,
+          doi: "10.1177/0149206315573997", url: "https://doi.org/10.1177/0149206315573997",
+          sourceLocator: "Table 1 Work-to-Family Conflict", verifiedAt: "2026-12-15",
+        },
+        {
+          label: "メタ分析：知覚組織支援", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "同じメタ分析。虐待的監督とPOS ρ=−.40（r=−.34、k=7、N=1,603）。",
+          title: "Abusive Supervision: A Meta-Analysis and Empirical Review", year: 2017,
+          doi: "10.1177/0149206315573997", url: "https://doi.org/10.1177/0149206315573997",
+          sourceLocator: "Table 1 Perceived Organizational Support", verifiedAt: "2026-12-15",
+        },
+        {
+          label: "メタ分析：組織市民行動", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "同じメタ分析。虐待的監督とOCB ρ=−.24（r=−.21、k=13、N=2,842）。",
+          title: "Abusive Supervision: A Meta-Analysis and Empirical Review", year: 2017,
+          doi: "10.1177/0149206315573997", url: "https://doi.org/10.1177/0149206315573997",
+          sourceLocator: "Table 1 Organizational Citizenship Behavior", verifiedAt: "2026-12-15",
+        },
         { label: "部下が上司の敵意的言動の頻度を15項目で評定する原版", itemCounts: [15], evidenceType: "scale-development", summary: "持続的な敵意的な言語的・非言語的行動を、身体的接触を除いて15項目で測る。Mitchell & Ambrose（2007）の5項目短縮は別尺度であり、今回は登録しない。ELS-10、サーバント・リーダーシップの倫理的行動次元、LMX、Voiceとも同一視しない。", title: "Consequences of Abusive Supervision", year: 2000, doi: "10.2307/1556375", url: "https://doi.org/10.2307/1556375" },
       ],
       usageStudies: [
@@ -9404,6 +10363,13 @@ const ATLAS_DATA = {
         { label: "公式ページが示す45項目と尺度名", sample: "マニュアル標本は本確認では未開封", methods: "Mind Garden の MLQ 製品ページ。PsycTESTS DOI 10.1037/t03624-000（内容作成年1995）", result: "Multi-rater Form、Rater Only Form、Self Only Form は各45項目。Actual/Ought Form は90項目で、本レコードに含めない。掲載尺度は変革型5（理想化属性、理想化行動、鼓舞的動機づけ、知的刺激、個別的配慮）、取引型の条件報酬と例外管理・能動、受動的回避の例外管理・受動と放任、成果3（特別な努力、有効性、満足）。項目本文は転載しない。", url: "https://www.mindgarden.com/16-multifactor-leadership-questionnaire" },
       ],
       applicationEvidence: [
+        {
+          label: "メタ分析：フォロワーの職務満足", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Judge & Piccolo（2004）。変革型リーダーシップとフォロワーの職務満足ρ̂=.58（k=18、N=5,279）。基準別の統合。MLQ系統を含む尺度混在。",
+          title: "Transformational and Transactional Leadership: A Meta-Analytic Test of Their Relative Validity", year: 2004,
+          doi: "10.1037/0021-9010.89.5.755", url: "https://doi.org/10.1037/0021-9010.89.5.755",
+          sourceLocator: "Table 2 Follower job satisfaction", verifiedAt: "2026-12-15",
+        },
         { label: "商用のフルレンジ45項目をメタデータだけ登録する", itemCounts: [45], evidenceType: "scale-development", summary: "開発論文1本に固定されない商業器。GTL 等の代替短尺、Long 版、Actual/Ought 90項目は登録しない。ELS-10、SL-28／SL-7、LMX、虐待的監督とは別概念。ライセンスなしの項目転載は不可。", title: "Multifactor Leadership Questionnaire", year: 1995, doi: "10.1037/t03624-000", url: "https://www.mindgarden.com/16-multifactor-leadership-questionnaire" },
       ],
       usageStudies: [],
@@ -10355,6 +11321,27 @@ const ATLAS_DATA = {
         { label: "24項目・4構成・6件法と商用配布", sample: "開発論文の確認抜粋と Mind Garden 製品ページ。標本人数は本レコードでは再掲しない", methods: "4構成から各6項目を等ウェイトで選定。製品ページで項目数・尺度名・許諾を確認。公開論文が構成と Likert を再確認", result: "Hope、Efficacy、Resilience、Optimism の各6項目、計24。6件法（1＝strongly disagree～6＝strongly agree）。Mind Garden の Length は24、尺度名は同じ4つ。Research Permission と License to Administer は分離。Görgens-Ekermans & Herbert（2013、DOI 10.4102/sajip.v39i2.1131）は各6項目と1–6 Likert の構造確認であり、使用研究にも日本語検証にもしない。Japanese Self Form は品質未保証。項目本文は転載しない。", url: "https://doi.org/10.1111/j.1744-6570.2007.00083.x" },
       ],
       applicationEvidence: [
+        {
+          label: "メタ分析：職務満足", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Avey, Reichard, Luthans, & Mhatre（2011）。PsyCapと職務満足の補正r=.54（観測r=.45、k=10、N=3,123）。希望・効力・レジリエンス・楽観の合成のみ。",
+          title: "Meta-analysis of the impact of positive psychological capital on employee attitudes, behaviors, and performance", year: 2011,
+          doi: "10.1002/hrdq.20070", url: "https://doi.org/10.1002/hrdq.20070",
+          sourceLocator: "Table 1 Satisfaction（補正r）", verifiedAt: "2026-12-15",
+        },
+        {
+          label: "メタ分析：組織コミットメント", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "同じメタ分析。PsyCapとコミットメント補正r=.48（観測r=.40、k=9、N=2,072）。",
+          title: "Meta-analysis of the impact of positive psychological capital on employee attitudes, behaviors, and performance", year: 2011,
+          doi: "10.1002/hrdq.20070", url: "https://doi.org/10.1002/hrdq.20070",
+          sourceLocator: "Table 1 Commitment", verifiedAt: "2026-12-15",
+        },
+        {
+          label: "メタ分析：離職意向", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "同じメタ分析。PsyCapと離職意向の補正r=−.32（観測r=−.28、k=5、N=2,650）。",
+          title: "Meta-analysis of the impact of positive psychological capital on employee attitudes, behaviors, and performance", year: 2011,
+          doi: "10.1002/hrdq.20070", url: "https://doi.org/10.1002/hrdq.20070",
+          sourceLocator: "Table 1 Turnover intent", verifiedAt: "2026-12-15",
+        },
         { label: "商用の24項目・4次元を旗艦にする", itemCounts: [24], evidenceType: "scale-development", summary: "CPC-12R は別レコード dudasova-cpc-12r として登録。PCQ-12、CPC-12、PCQJ は未登録。一般性自己効力感、ワーク・エンゲイジメント、真正なリーダーシップ、職場での繁栄とは別概念。ライセンスなしの項目転載は不可。開発論文は使用研究にしない。", title: "Positive psychological capital: Measurement and relationship with performance and satisfaction", year: 2007, doi: "10.1111/j.1744-6570.2007.00083.x", url: "https://doi.org/10.1111/j.1744-6570.2007.00083.x" },
       ],
       usageStudies: [
