@@ -2,10 +2,10 @@
 // DOI、原典、項目数、下位次元は原著論文または公式資料で確認。
 const ATLAS_DATA = {
   meta: {
-    version: "0.155.0",
+    version: "0.156.0",
     status: "initial-real-data",
-    updated: "2026-12-15",
-    scope: "176概念・230尺度",
+    updated: "2026-12-16",
+    scope: "177概念・231尺度",
   },
 
   // 既存記録と本文確認済みの追加根拠を整理。個々の確認日は出典のverifiedAtに記録。
@@ -919,6 +919,52 @@ const ATLAS_DATA = {
         }
       ]
     },
+    {
+      "id": "servant-leadership-ocb-meta",
+      "conceptIds": [
+        "servant-leadership",
+        "organizational-citizenship-behavior"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "liden-sl-28"
+      ],
+      "assembledAt": "2026-12-16",
+      "summary": "Leeら（2020、オンライン2019）のメタ分析（130独立研究）。個人水準OCB：k=40、N=13,418、r=.34（95% CI [.29, .39]）、補正ρ=.39、SDρ=.18、95%信用区間[.04, .74]。チーム水準OCB：k=10、N=1,323、r=.50、ρ=.54。SLは変革型・真正・倫理的リーダーシップを超える増分予測力を示し、信頼・手続的公正・LMXが部分的に媒介。",
+      "caveat": "尺度混在の概念水準統合。Liden SL-28／Williams–Anderson OCBの特定ペアの効果ではない。主に横断の関連で因果としない。日本の標本に限らない。異質性あり（個人水準OCBの信用区間が広い）。値は著者受理原稿（リポジトリ版）のTable 1で確認。",
+      "sources": [
+        {
+          "scaleId": "liden-sl-28",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1111/joop.12265",
+          "sourceLabel": "メタ分析：サーバント・リーダーシップ→組織市民行動"
+        }
+      ]
+    },
+    {
+      "id": "customer-satisfaction-positive-wom-meta",
+      "conceptIds": [
+        "customer-satisfaction",
+        "positive-word-of-mouth"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "acsi-customer-satisfaction"
+      ],
+      "assembledAt": "2026-12-16",
+      "summary": "Mittalら（2023）のメタ分析（245論文・535相関・合計N=1,160,982。ランダム効果、信頼性補正・逆分散加重）。顧客満足とWOM r=.68。WOM意図 r=.71、実際のWOM行動 r=.50。B2C .61、B2B .74。",
+      "caveat": "WOM意図と行動を含む概念水準。ACSIやZeithaml PWOM-3の特定ペアではない。WOM単独のk・Nは表を確認できていないため空欄。主に横断相関で因果としない。異質性（Q検定有意）あり。",
+      "sources": [
+        {
+          "scaleId": "acsi-customer-satisfaction",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1007/s11002-023-09671-w",
+          "sourceLabel": "メタ分析：顧客満足→クチコミ"
+        }
+      ]
+    },
   ],
 
   concepts: [
@@ -1291,7 +1337,7 @@ const ATLAS_DATA = {
       definitionJa: "製品・サービスの経験を、期待や理想との比較を含めて総合的に評価した満足状態。",
       domain: "サービス・顧客関係",
       relatedConcepts: ["service-quality"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-value", "service-quality"], typicalOutcomes: ["repurchase-intention"],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-value", "service-quality"], typicalOutcomes: ["repurchase-intention", "positive-word-of-mouth"],
       references: ["10.1177/002224299606000403"],
       workplacePhrases: [
         "顧客満足が伸びない",
@@ -2206,7 +2252,7 @@ const ATLAS_DATA = {
       definitionJa: "公式の職務要件や報酬制度では直接求められない裁量的な役割外行動。Williams & Anderson（1991）は、特定の個人に直ちに利益をもたらし、それを通じて組織に貢献する行動（OCBI）と、組織全体に利益をもたらす行動（OCBO）を区別する。役割内行動（IRB）は含めない。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["organizational-commitment", "job-satisfaction", "psychological-ownership", "organizational-identification", "customer-citizenship-behavior", "workplace-deviance"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: ["job-satisfaction", "organizational-commitment", "psychological-ownership", "abusive-supervision"], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["job-satisfaction", "organizational-commitment", "psychological-ownership", "abusive-supervision", "servant-leadership"], typicalOutcomes: [],
       references: ["10.1177/014920639101700305"],
       workplacePhrases: [
         "頼まれていない助け合いが起きない",
@@ -4611,6 +4657,31 @@ const ATLAS_DATA = {
       ],
     },
 {
+      id: "yoga-consumer-motivation",
+      nameJa: "ヨガ消費者の参加動機",
+      nameEn: "Yoga Consumer Motivation",
+      definitionJa: "ヨガ関連のサービス・製品を購入しヨガに参加する消費者の動機。内発的動機（逃避・達成）と外発的動機（可視性・社交・準拠）を含む。",
+      domain: "顧客経験・動機づけ",
+      relatedConcepts: ["consumer-involvement", "purchase-intention", "customer-inspiration"],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      decisionGuide: {
+        question: "測りたいのは、ヨガ参加・購買の動機ですか、一般的な運動・スポーツ動機や顧客インスピレーションですか？",
+        choices: [
+          { label: "トルコのヨガ消費者向けの参加動機を5次元24項目で測る → Eroglu Eskicioglu ら（2026）", scaleId: "eroglu-yms-24", recommendation: "YMS-24", reason: "Eroglu Eskicioglu ら（2026）の Yoga Motivation Scale（YMS）。24項目・5次元（可視性・逃避・社交・準拠・達成）。5件法。顧客インスピレーションや一般的な運動動機尺度とは合算しない。項目本文は掲載しない。" },
+        ],
+        caution: "開発標本はトルコのヨガ消費者で、女性比率が高いです。言語はトルコ語です。論文は CC BY 4.0 ですが、尺度の利用許諾の明記はありません。項目本文は掲載しません。日本語版は未確認です。関係レコードは追加しません。既存概念への逆リンクは足していません。",
+      },
+      references: ["10.1371/journal.pone.0359209"],
+      workplacePhrases: [
+        "なぜヨガ教室に通うのか知りたい",
+        "ヨガに通い続ける理由が分からない",
+        "ヨガの受講動機を把握したい",
+        "ヨガ関連商品を買う動機が不明",
+        "ヨガ参加の内発・外発動機を分けたい",
+        "ヨガの集客メッセージを動機に合わせたい",
+      ],
+    },
+{
       "id": "memorable-tourism-experience",
       "nameJa": "記憶に残る観光体験",
       "nameEn": "Memorable Tourism Experience",
@@ -6382,6 +6453,13 @@ const ATLAS_DATA = {
           title: "How procedural, financial and relational switching costs affect customer satisfaction, repurchase intentions, and repurchase behavior: A meta-analysis", year: 2015,
           doi: "10.1016/j.ijresmar.2015.01.001", url: "https://doi.org/10.1016/j.ijresmar.2015.01.001",
           sourceLocator: "Table 1 Customer Satisfaction → Repurchase Intentions", verifiedAt: "2026-12-15",
+        },
+        {
+          label: "メタ分析：顧客満足→クチコミ", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Mittal, Han, Frennea, Blut, Shaik, Bosukonda, & Sridhar（2023）。245論文・535相関・合計N=1,160,982。顧客満足とWOM r=.68。WOM意図 r=.71、実際のWOM行動 r=.50。B2C .61、B2B .74。WOM単独のk・Nは表未確認のため空欄。ACSI特定ペアではない。",
+          title: "Customer satisfaction, loyalty behaviors, and firm financial performance: what 40 years of research tells us", year: 2023,
+          doi: "10.1007/s11002-023-09671-w", url: "https://doi.org/10.1007/s11002-023-09671-w",
+          sourceLocator: "Abstract / Table 3 panel A（WOM r=.68；意図 .71・行動 .50；B2C .61・B2B .74）", verifiedAt: "2026-12-16",
         },
         { label: "市民満足向け3項目尺度の比較検証", itemCounts: [1, 3], evidenceType: "comparative-validation", summary: "都市サービスへの総合満足について単一項目と複数項目を比較し、ACSIに類似した簡潔な3項目尺度が信頼性・妥当性・実用性のバランスに優れると報告。ACSIそのものではなく公共サービス向け応用版です。", title: "The Measurement of Overall Citizen Satisfaction", year: 2004, doi: "10.1080/15309576.2004.11051805", url: "https://doi.org/10.1080/15309576.2004.11051805" },
         { label: "日本版JCSIの関連3項目指標", itemCounts: [3], evidenceType: "related-version", summary: "JCSIでは顧客満足を3問で構成します。ACSIを基礎とする日本向け関連モデルであり、ACSIの単純翻訳版とは区別します。", title: "日本版顧客満足度指数（JCSI）のモデル開発とその理論的な基礎", year: 2010, doi: "10.7222/marketing.2010.027", url: "https://doi.org/10.7222/marketing.2010.027" },
@@ -9446,12 +9524,19 @@ const ATLAS_DATA = {
         { label: "日本語版SLJ-28の大会発表", sample: "国内の上司がいる労働者533名（Web調査、回答率57.6%）", methods: "逆翻訳。確認的因子分析。変革型・交換型リーダーシップを統制した階層的重回帰", result: "7因子モデルはCFI=.951、RMSEA=.045、SRMR=.052。信頼性係数ωが.80未満だったのはエンパワメントの.70のみ。組織コミットメント、部下喚起、上司の有能さ、部下の満足感に独自の関連。部下パフォーマンスの自己評価への影響は非有意。査読誌論文ではなく大会発表要旨。", url: "https://doi.org/10.4992/pacjpa.84.0_pq-018" },
       ],
       applicationEvidence: [
+        {
+          label: "メタ分析：サーバント・リーダーシップ→組織市民行動", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Lee, Lyubovnikova, Tian, & Knight（2020、オンライン2019）。130独立研究。個人水準OCB：k=40、N=13,418、r=.34（95% CI [.29,.39]）、ρ=.39、SDρ=.18、95%信用区間[.04,.74]。チーム水準OCB：k=10、N=1,323、r=.50、ρ=.54。SL-28特定ペアではない。",
+          title: "Servant leadership: A meta-analytic examination of incremental contribution, moderation, and mediation", year: 2020,
+          doi: "10.1111/joop.12265", url: "https://doi.org/10.1111/joop.12265",
+          sourceLocator: "著者受理原稿 Table 1 Individual-Level / Team-Level OCB（Liverpool repository）", verifiedAt: "2026-12-16",
+        },
         { label: "7次元を各4項目で診断する原版", itemCounts: [28], evidenceType: "scale-development", summary: "情緒的癒し、コミュニティへの価値創造、概念的スキル、エンパワメント、部下の成長支援、部下優先、倫理的行動を各4項目で測る。各4は次元内の項目数であり、4項目版ではない。グローバルな7項目短縮は別レコードのSL-7。", title: "Servant leadership: Development of a multidimensional measure and multi-level assessment", year: 2008, doi: "10.1016/j.leaqua.2008.01.006", url: "https://doi.org/10.1016/j.leaqua.2008.01.006" },
       ],
       usageStudies: [],
       itemPublicationStatus: "not-published", items: [],
-      verifiedAt: "2026-09-24",
-      notes: "Lidenらの原版。各次元1項目のグローバル短縮SL-7（2015）は子レコードであり、任意の7項目抜粋ではない。Ehrhart（2004, Personnel Psychology, DOI 10.1111/j.1744-6570.2004.tb02484.x）のサーバント・リーダーシップ、van Dierendonck & NuijtenのServant Leadership Survey、小林ら（2020）のSLS-Jとは同一視しない。劉培（2013）の神戸大学ワーキングペーパーはEhrhartとLidenの7次元枠から項目を作り、精選後24項目であり、本28項目の翻訳ではない。開発論文と日本語版の大会発表は使用研究に含めない。項目本文は転載許諾未確認のため収録しない。",
+      verifiedAt: "2026-12-16",
+      notes: "Lidenらの原版。各次元1項目のグローバル短縮SL-7（2015）は子レコードであり、任意の7項目抜粋ではない。Ehrhart（2004, Personnel Psychology, DOI 10.1111/j.1744-6570.2004.tb02484.x）のサーバント・リーダーシップ、van Dierendonck & NuijtenのServant Leadership Survey、小林ら（2020）のSLS-Jとは同一視しない。劉培（2013）の神戸大学ワーキングペーパーはEhrhartとLidenの7次元枠から項目を作り、精選後24項目であり、本28項目の翻訳ではない。開発論文と日本語版の大会発表は使用研究に含めない。applicationEvidence に Lee ら（2020）のメタ分析（DOI 10.1111/joop.12265）を追加。項目本文は転載許諾未確認のため収録しない。",
       recordStatus: "verified-metadata",
     },
     {
@@ -10200,10 +10285,12 @@ const ATLAS_DATA = {
       applicationEvidence: [
         { label: "衝動購買傾向とは別の6項目を旗艦にする", itemCounts: [6], evidenceType: "scale-development", summary: "反復と制御困難を含む一般消費者向け尺度。Rook & Fisherの衝動購買傾向ではない。Faber & O'Guinn（1992、DOI 10.1086/209315）の7項目臨床スクリーナは登録しない。診断ツールとしては扱わない。", title: "An Expanded Conceptualization and a New Measure of Compulsive Buying", year: 2008, doi: "10.1086/591108", url: "https://doi.org/10.1086/591108" },
       ],
-      usageStudies: [],
+      usageStudies: [
+        { title: "Exploring the associations between early maladaptive schemas and impulsive and compulsive buying tendencies", authors: "Rocha, Fernández, Rodríguez Castro, Ferreira, Teixeira, Campos, & Rocha", year: 2023, context: "早期不適応的スキーマと衝動購買・強迫購買傾向の関連（横断オンライン調査、階層的重回帰。HADSで不安・抑うつを統制）", sample: "ポルトガルの大学生365名（健康科学36.4%、経営55.6%、工学7.9%、平均22.41歳、女性72.1%）", itemCount: 6, responseFormat: "6項目のうち4項目は1（強く反対）〜7（強く賛成）、2項目は1（全くない）〜7（非常によくある）。高得点ほど強迫購買傾向", language: "ポルトガル語（標本と論文記述から。どの翻訳版を使ったかは本文で特定できない）", adaptation: "RidgwayらのRCBS／CBI 6項目。論文中では Richmond Scale for Compulsive Purchasing (RSCP) と表記。開発者は著者に含まれない。検証研究ではない。翻訳版の出典は本文で特定できない。", result: "この標本のα=.82。過剰警戒・抑制スキーマ領域が衝動・強迫購買傾向と正、障害された限界領域は逆向きの関連。女性であることも予測因子。", doi: "10.3389/fpsyt.2023.1157710", url: "https://doi.org/10.3389/fpsyt.2023.1157710" },
+      ],
       itemPublicationStatus: "not-published", items: [],
-      verifiedAt: "2026-09-30",
-      notes: "Ridgway, Kukar-Kinney, & Monroe（2008）。DOI 10.1086/591108。Journal of Consumer Research, 35(4), 622–639。Richmond Compulsive Buying Scale（RCBS）、別名 Compulsive Buying Index（CBI）。6項目・2次元（obsessive-compulsive buying / impulsive buying）。通例7件法は二次ソースで、同意と頻度の混在が報告されるためアンカーは確定しない。臨床カットオフは原典の表を開いていないため採用しない。Faber & O'Guinn（1992）の7項目臨床スクリーナは登録しない。衝動購買傾向とは別概念。開発論文は使用研究に含めない。使用研究は空。日本語状況は未確認。項目本文は収録しない。",
+      verifiedAt: "2026-12-16",
+      notes: "Ridgway, Kukar-Kinney, & Monroe（2008）。DOI 10.1086/591108。Journal of Consumer Research, 35(4), 622–639。Richmond Compulsive Buying Scale（RCBS）、別名 Compulsive Buying Index（CBI）。6項目・2次元（obsessive-compulsive buying / impulsive buying）。通例7件法は二次ソースで、同意と頻度の混在が報告されるためアンカーは確定しない。臨床カットオフは原典の表を開いていないため採用しない。Faber & O'Guinn（1992）の7項目臨床スクリーナは登録しない。衝動購買傾向とは別概念。開発論文は使用研究に含めない。使用研究は Rocha ら（2023、DOI 10.3389/fpsyt.2023.1157710。Frontiers in Psychiatry, 14, 1157710。CC BY。ポルトガル大学生365名。α=.82。論文表記は RSCP）を1件。旗艦の項目数・回答形式・日本語・usagePermission は変えていない。日本語状況は未確認。項目本文は収録しない。",
       recordStatus: "verified-metadata",
     },
     {
@@ -17103,6 +17190,66 @@ const ATLAS_DATA = {
       items: [],
       verifiedAt: "2026-12-05",
       notes: "Musial, J.（2026）。Measuring the Burden of Choice: Development and Validation of a Choice Overload Scale。Journal of Consumer Behaviour, 25(5), 2701–2719。DOI 10.1002/cb.70194。sourceUrl は https://doi.org/10.1002/cb.70194 のみ。Crossref で単著者 Jennifer Musial、題名、25巻5号、2701–2719、issued 2026-06-22、license CC BY 4.0 が一致。所属 University of Duisburg-Essen（ドイツ）。2026-12-05 に Wiley Online Library の全文（https://onlinelibrary.wiley.com/doi/full/10.1002/cb.70194）を開き、表2・表3・§3.5〜3.9 を照合した。Study 5 の α .914・AVE .562・CR .911・χ²(24)=31.565・CFI .994・RMSEA .034、Study 6 の α .945・AVE .679・CR .944・CFI .977・RMSEA .078、法則的妥当性の r、測定不変性の記述は本文と一致。versionType は original。parentScaleId は空。新概念 choice-overload（選択過多（選択のオーバーロード））に追加する。分野は消費者意思決定。アトラス便宜略称は COS-8（原典に正式略称なし）。8項目・単一次元。ドイツ語版7件法（両端アンカー記載なし）、米国英語版は5件法。項目平均。逆転項目の記載は確認できず。reverseItems は空。8項目1因子＋残差共分散3本なら df は17のはずで、報告 df=24 と合わない。米国標本の RMSEA は通常の χ² からは約 .066 で報告 .078（robust）と異なる。寄せない。usagePermission は unknown。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。itemPublicationStatus は source-open。原典 Table 2 に英語項目がある。転載しない。items は空。開発論文は使用研究に入れない。usageStudies は空。日本語は unconfirmed。recordStatus は verified-metadata。verifiedAt は 2026-12-05。関係レコードは追加しない。relatedConcepts は存在する perceived-risk、consumer-involvement、need-for-cognition、customer-satisfaction。相手側への逆リンクは足していない。",
+      recordStatus: "verified-metadata",
+    },
+    {
+      id: "eroglu-yms-24",
+      name: "Yoga Motivation Scale（ヨガ動機尺度）",
+      abbreviation: "YMS-24",
+      conceptId: "yoga-consumer-motivation",
+      authors: ["Yeser Eroglu Eskicioglu", "Dilsad Coknaz", "Sureyya Karsu", "Meltem Nurtanıs Velioglu"],
+      year: 2026,
+      sourceTitle: "Turkish yoga consumers’ motivation: A scale development study",
+      journal: "PLOS One, 21(10), e0359209",
+      doi: "10.1371/journal.pone.0359209",
+      sourceUrl: "https://doi.org/10.1371/journal.pone.0359209",
+      itemCount: 24,
+      dimensions: [
+        "Visibility（可視性・8項目）",
+        "Escape（逃避・6項目）",
+        "Socialization（社交・4項目）",
+        "Reference（準拠・3項目）",
+        "Achievement（達成・3項目。最終24項目版。EFA段階は4項目）",
+      ],
+      responseFormat: "5件法リッカート（5＝strongly agree〜1＝strongly disagree）",
+      reverseItems: [],
+      scoring: "24項目・5次元。二次水準では内発（逃避・達成）と外発（可視性・社交・準拠）。顧客インスピレーションや一般的な運動動機尺度と合算しない。項目本文は転載しない。",
+      targetPopulation: ["トルコのヨガ消費者", "EFA n=429（94.9%女性）", "CFA n=224（89.3%女性）"],
+      language: "トルコ語",
+      versionType: "original",
+      parentScaleId: null,
+      japaneseVersionStatus: "unconfirmed",
+      japaneseStatusNote: "日本語は未確認。査読済みの日本語版は確認していない。トルコ語での実施は、日本語根拠にしない。",
+      japaneseEvidence: [],
+      validationStudies: [],
+      usagePermission: "unknown",
+      usagePermissionNote: "論文は CC BY 4.0。尺度の利用許諾の明記はない（COS-8・ORRP と同じ扱い）。",
+      usageEvidence: [],
+      psychometricEvidence: [
+        {
+          label: "原典・EFA（25項目・5因子。説明率62.696%。全体α .847。N=429）",
+          sample: "Study 1（EFA）。トルコのヨガ消費者。有効 N=429（94.9%女性）。オンライン調査（2021-04-15〜07-15）。便宜抽出。初期667から欠損・誤記入・外れ値除外。",
+          methods: "Yoga Motivation Scale（YMS）。最終版は24項目（CFAで1項目削除）。EFA段階は25項目・5次元（可視性8・逃避6・社交4・準拠3・達成4）。5件法（5＝strongly agree〜1＝strongly disagree）。逆転項目なし。sourceUrl は DOI のみ。Crossref は著者4名・題名・PLOS One 21巻10号 e0359209・issued 2026-10-09・license CC BY 4.0。項目本文は転載しない。",
+          result: "EFA 5因子の説明率62.696%。25項目全体α=.847。下位次元α：可視性 .944、逃避 .861、社交 .848、準拠 .851、達成 .784（EFA段階）。KMO=.849。項目本文は転載しない。",
+          url: "https://doi.org/10.1371/journal.pone.0359209",
+          sourceLocator: "PLOS One, 21(10), e0359209。DOI 10.1371/journal.pone.0359209。issued 2026-10-09。CC BY 4.0。Study 1・Table 1・Table 2。項目本文は転載しない",
+          verifiedAt: "2026-12-16",
+        },
+        {
+          label: "原典・CFA（24項目。全体α .90、ω .89。N=224）",
+          sample: "Study 2（CFA）。トルコのヨガ消費者。有効 N=224（89.3%女性）。オンライン調査（2024年5–8月）。EFAとは独立標本。",
+          methods: "EFA後25項目から項目合計相関が低い1項目を削除し24項目でCFA。1次・2次の多因子モデル。初期適合が基準外のため修正指標に基づく誤差共分散を追加（可視性内・社交内）。適合度の具体値は Table 3 にあり、本文散文では数値を転記していないため登録しない。項目本文は転載しない。",
+          result: "最終24項目。全体α=.90、ω=.89。最終版の次元別項目数は可視性8・逃避6・社交4・準拠3・達成3（Discussion）。CFA段階の下位αは .63–.96（Table 6；EFA段階の次元別αとは別）。女性比率が高い標本。項目本文は転載しない。",
+          url: "https://doi.org/10.1371/journal.pone.0359209",
+          sourceLocator: "PLOS One, 21(10), e0359209。DOI 10.1371/journal.pone.0359209。Study 2・Table 3–9・Discussion。項目本文は転載しない",
+          verifiedAt: "2026-12-16",
+        },
+      ],
+      usageStudies: [],
+      itemPublicationStatus: "source-open",
+      items: [],
+      verifiedAt: "2026-12-16",
+      notes: "Eroglu Eskicioglu, Y., Coknaz, D., Karsu, S., & Nurtanıs Velioglu, M.（2026）。Turkish yoga consumers’ motivation: A scale development study。PLOS One, 21(10), e0359209。DOI 10.1371/journal.pone.0359209。sourceUrl は https://doi.org/10.1371/journal.pone.0359209 のみ。Crossref で著者4名・題名・21巻10号 e0359209・issued 2026-10-09・license CC BY 4.0 が一致。2026-12-16 に出版社 HTML で本文・Study 1/2・Discussion を照合。原典略称は YMS。表示略称 YMS-24 は項目数を付記。versionType は original。parentScaleId は空。新概念 yoga-consumer-motivation（ヨガ消費者の参加動機）に追加。分野は顧客経験・動機づけ。最終24項目・5次元（可視性8・逃避6・社交4・準拠3・達成3）。EFA段階は25項目で達成4。5件法。逆転なし。EFA全体α .847、次元別は上記。CFA全体α .90・ω .89。CFAは初期適合が基準外のため誤差共分散を追加（適合度の具体数値は本文散文では確認できず Table 3 参照のため未登録）。usagePermission は unknown。論文は CC BY 4.0 だが尺度の利用許諾の明記はない。itemPublicationStatus は source-open。Table 8/9 に項目がある。転載しない。items は空。開発論文は使用研究に入れない。usageStudies は空。日本語は unconfirmed。recordStatus は verified-metadata。verifiedAt は 2026-12-16。関係レコードは追加しない。relatedConcepts は存在する consumer-involvement、purchase-intention、customer-inspiration。相手側への逆リンクは足していない。",
       recordStatus: "verified-metadata",
     },
   ],

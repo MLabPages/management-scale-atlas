@@ -1,8 +1,21 @@
 # Current state
 
-最終更新: 2026-12-15
+最終更新: 2026-12-16
 
 アプリと開発ツールのソースコードに [MIT License](../LICENSE) を適用した。尺度データと転載項目については [README のライセンス欄](../README.md#ライセンス) を参照。
+
+## v0.156.0 の追加（YMS-24、RCBS 使用研究、関係2件）
+
+- 177概念・231尺度・280使用研究・113選択ガイド・51関係。概念は176から177。尺度は230から231。使用研究は279から280。選択ガイドは112から113（新概念に選択ガイド1件）。関係は49から51（+2）。`meta.version` は `0.156.0`。`meta.updated` は 2026-12-16。`meta.scope` は `177概念・231尺度`。開発論文は使用研究に入れない。機能用とデータ用で版を分けない。`app.js`、`items.js`、`index.html`、CSS、`relations.js`、`relation-model.js`、`question-match.js`、`verify-*.mjs` は変えていない。項目本文は載せていない（14尺度・160項目のまま）。
+- 概念 `yoga-consumer-motivation`（ヨガ消費者の参加動機）と尺度 `eroglu-yms-24`（YMS-24）を追加した。分野は「顧客経験・動機づけ」。定義はヨガ関連のサービス・製品を購入しヨガに参加する消費者の動機（内発：逃避・達成、外発：可視性・社交・準拠）。`relatedConcepts` は存在する `consumer-involvement`、`purchase-intention`、`customer-inspiration`。相手側への逆リンクは足していない。関係レコードはヨガ概念には追加していない。
+- YMS-24 は Eroglu Eskicioglu、Coknaz、Karsu、Nurtanıs Velioglu（2026）。PLOS One, 21(10), e0359209。DOI `10.1371/journal.pone.0359209`。`sourceUrl` は DOI のみ。Crossref で著者4名・題名・21巻10号・e0359209・issued 2026-10-09・license CC BY 4.0 が一致。原典略称は YMS。表示略称は YMS-24。24項目・5次元（可視性8・逃避6・社交4・準拠3・達成3。最終版。EFA段階は25項目で達成4）。5件法（5＝strongly agree〜1＝strongly disagree）。逆転なし。EFA N=429（94.9%女性）で説明率62.696%、25項目α .847、次元別α 可視性 .944／逃避 .861／社交 .848／準拠 .851／達成 .784。CFA N=224（89.3%女性）で24項目全体α .90・ω .89。言語トルコ語。CFAは初期適合が基準外のため誤差共分散を追加（適合度の具体数値は本文散文では未確認のため未登録）。`usagePermission` は `unknown`。論文は CC BY 4.0 だが尺度の利用許諾の明記はない。`itemPublicationStatus` は `source-open`。項目本文は転載しない。`items` は空。`usageStudies` は空。`japaneseVersionStatus` は `unconfirmed`。`verifiedAt` は 2026-12-16。
+- RCBS（`ridgway-rcbs-6`）の使用研究は0件から1件。旗艦の6項目・日本語 unconfirmed・`usagePermission`（unknown）は変えていない。尺度の `verifiedAt` は 2026-12-16。
+- Rocha、Fernández、Rodríguez Castro、Ferreira、Teixeira、Campos、Rocha（2023）。Frontiers in Psychiatry, 14, 1157710。DOI `10.3389/fpsyt.2023.1157710`。`url` は DOI のみ。Crossref で著者・題名・issued 2023-07-07・license CC BY 4.0 が一致。ポルトガルの大学生 N=365（健康科学36.4%、経営55.6%、工学7.9%、平均22.41歳、女性72.1%）。論文表記は Richmond Scale for Compulsive Purchasing (RSCP)。6項目（4項目は1＝強く反対〜7＝強く賛成、2項目は1＝全くない〜7＝非常によくある）。この標本のα=.82。実施言語はポルトガル語だが、どの翻訳版を使ったかは本文で特定できないと注記。早期不適応的スキーマと衝動・強迫購買傾向の関連（HADSで不安・抑うつを統制）。開発者は著者に含まれない。検証研究ではない。
+- 関係2件（`kind: "association"`・`level: "concept"`）：(1) `servant-leadership` → `organizational-citizenship-behavior`（Lee, Lyubovnikova, Tian, & Knight 2020、オンライン2019。DOI `10.1111/joop.12265`。個人水準OCB k=40、N=13,418、r=.34、ρ=.39。チーム水準OCB k=10、N=1,323、r=.50、ρ=.54。値は著者受理原稿 Table 1。scaleIds は `liden-sl-28`。特定尺度ペアではない旨を caveat に記載）。(2) `customer-satisfaction` → `positive-word-of-mouth`（Mittal ら 2023。DOI `10.1007/s11002-023-09671-w`。CC BY 4.0。245論文・535相関・N=1,160,982。WOM r=.68、意図 .71、行動 .50、B2C .61、B2B .74。WOM単独のk・Nは空欄。scaleIds は `acsi-customer-satisfaction`）。
+- `organizational-citizenship-behavior` の `typicalAntecedents` に `servant-leadership` を追加。`customer-satisfaction` の `typicalOutcomes` に `positive-word-of-mouth` を追加。`servant-leadership` の `typicalOutcomes` と `positive-word-of-mouth` の `typicalAntecedents` は既に相手概念を含んでいたため重複追加なし。
+- 日本語の未確認は155から156（追加した YMS-24 が `unconfirmed`）。検証済み28・関連版14・使用例18は不変。登録版そのものが3・4項目は32のまま。使用研究側の3・4項目は29のまま（追加は6項目。RCBS には既に6項目の旗艦がある）。
+- `verify-question-match.mjs` の向き付きカバレッジは **79→79**（何か173→174・なし3は不変。総概念176→177）。
+- HOLD なし。確認は [2026-12-16ログ](dev/logs/2026-12-16-yms24-rcbs-relations.md)。
 
 ## v0.155.0 の追加（根拠付き関係データの拡充）
 
