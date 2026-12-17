@@ -1,8 +1,21 @@
 # Current state
 
-最終更新: 2026-12-16
+最終更新: 2026-12-17
 
 アプリと開発ツールのソースコードに [MIT License](../LICENSE) を適用した。尺度データと転載項目については [README のライセンス欄](../README.md#ライセンス) を参照。
+
+## v0.157.0 の追加（LMWB-10、CCB-16 使用研究、関係2件）
+
+- 178概念・232尺度・281使用研究・114選択ガイド・53関係。概念は177から178。尺度は231から232。使用研究は280から281。選択ガイドは113から114（新概念に選択ガイド1件）。関係は51から53（+2）。`meta.version` は `0.157.0`。`meta.updated` は 2026-12-17。`meta.scope` は `178概念・232尺度`。開発論文は使用研究に入れない。機能用とデータ用で版を分けない。`app.js`、`items.js`、`index.html`、CSS、`relations.js`、`relation-model.js`、`question-match.js`、`verify-*.mjs` は変えていない。項目本文は載せていない（14尺度・160項目のまま）。
+- 概念 `leaders-manipulative-workplace-behavior`（リーダーの操作的職場行動）と尺度 `luo-wang-lmwb-10`（LMWB-10）を追加した。分野は「組織行動・人的資源」。定義は、リーダーが自己利益のために部下の現実知覚や自己概念を意図的に歪め、精神的支配を得ようとする隠蔽的な心理的操作。虐待的監督・職場のガスライティングとは合算しない。`relatedConcepts` は存在する `abusive-supervision`、`workplace-gaslighting`、`trust-in-supervisor`、`turnover-intention`、`burnout`。相手側への逆リンクは足していない。関係レコードは新概念には追加していない。
+- LMWB-10 は Luo & Wang（2026）。Frontiers in Psychology, 17, 1803662。DOI `10.3389/fpsyg.2026.1803662`。`sourceUrl` は DOI のみ。Crossref で著者 Dongying Luo、Zheyuan Wang、題名・17巻・1803662・issued 2026-07-08・license CC BY 4.0 が一致。原典略称は LMWB。表示略称は LMWB-10。10項目・単一次元。7件法（1＝strongly disagree～7＝strongly agree）。逆転なし。EFA N=695 で累積説明率83.34%。CFA N=200 で全体α=.937。Table 3 の適合度 χ²=4.383、df=2、RMSEA=0.077、CFI=0.997、TLI=0.991。報告 df=2 は10項目・1因子の通例自由度と合わない（寄せない）。Sample 3b の CR=.9814、AVE=.8408。言語は中国語で開発し英訳・逆翻訳。`usagePermission` は `unknown`。論文は CC BY 4.0 だが尺度の利用許諾の明記はない。`itemPublicationStatus` は `source-open`。項目本文は転載しない。`items` は空。`usageStudies` は空。`japaneseVersionStatus` は `unconfirmed`。`verifiedAt` は 2026-12-17。
+- CCB-16（`yi-gong-ccb-16`）の使用研究は0件から1件。旗艦の16項目・4次元・日本語 unconfirmed・`usagePermission`（unknown）は変えていない。尺度の `verifiedAt` は 2026-12-17。
+- Yin、Zhao、Ma、Chen、Li（2025）。Humanities and Social Sciences Communications, 12, 1987。DOI `10.1057/s41599-025-06223-7`。`url` は DOI のみ。Crossref で著者5名・題名・issued 2025-11-21・license CC BY 4.0 が一致。中国の Xiaomi／Meizu 仮想ブランドコミュニティ。2波マッチ有効 N=642。本文は Groth の3次元枠を採用し、Yi & Gong（2013）から Tolerance を除く10項目（Feedback 3・Advocacy 3・Helping 4）。5件法。中国語（翻訳・逆翻訳）。この標本の次元別 α は .817／.828／.863（Table 2）。全体αなし。開発者は著者に含まれない。検証研究ではない。
+- 関係2件（`kind: "association"`・`level: "concept"`）：(1) `psychological-contract-breach` → `job-satisfaction`（Zhao, Wayne, Glibkowski, & Bravo 2007。DOI `10.1111/j.1744-6570.2007.00087.x`。Table 1：k=28、N=14,252、平均r=−.45、補正ρ=−.54、SDρ=.26、95% CI [−.59, −.49]。scaleIds は `robinson-morrison-breach-5`）。(2) `perceived-ease-of-use` → `perceived-usefulness`（King & He 2006。DOI `10.1016/j.im.2006.05.003`。Table 3 EU–U：標本数77、合計N=16,123、平均r=.491、95% CI [.440, .539]。信頼性補正ρは表にないため未登録。scaleIds は `davis-perceived-ease-of-use-scale`）。
+- `job-satisfaction` の `typicalAntecedents` に `psychological-contract-breach` を追加。`psychological-contract-breach` の `typicalOutcomes` に `job-satisfaction` を追加。`perceived-usefulness` の `typicalAntecedents` に `perceived-ease-of-use` を追加。`perceived-ease-of-use` の `typicalOutcomes` に `perceived-usefulness` を追加。
+- 日本語の未確認は156から157（追加した LMWB-10 が `unconfirmed`）。検証済み28・関連版14・使用例18は不変。登録版そのものが3・4項目は32のまま。使用研究側の3・4項目は29のまま（追加は10項目。CCB には既に16項目の旗艦がある）。
+- `verify-question-match.mjs` の向き付きカバレッジは **79→82**（何か174→175・なし3は不変。総概念177→178）。
+- HOLD：日本語版ワーク・ライフ・インテグレーション尺度 Uchiyama ら 2026（DOI `10.1371/journal.pone.0356695`。今回は LMWB を優先したため未着手）。CETSCALE の Shava 2024（5項目短縮のためフル版使用に数えず見送り）。確認は [2026-12-17ログ](dev/logs/2026-12-17-lmwb-ccb-relations.md)。
 
 ## v0.156.0 の追加（YMS-24、RCBS 使用研究、関係2件）
 

@@ -2,10 +2,10 @@
 // DOI、原典、項目数、下位次元は原著論文または公式資料で確認。
 const ATLAS_DATA = {
   meta: {
-    version: "0.156.0",
+    version: "0.157.0",
     status: "initial-real-data",
-    updated: "2026-12-16",
-    scope: "177概念・231尺度",
+    updated: "2026-12-17",
+    scope: "178概念・232尺度",
   },
 
   // 既存記録と本文確認済みの追加根拠を整理。個々の確認日は出典のverifiedAtに記録。
@@ -965,6 +965,52 @@ const ATLAS_DATA = {
         }
       ]
     },
+    {
+      "id": "pcb-job-satisfaction-meta",
+      "conceptIds": [
+        "psychological-contract-breach",
+        "job-satisfaction"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "robinson-morrison-breach-5"
+      ],
+      "assembledAt": "2026-12-17",
+      "summary": "Zhao, Wayne, Glibkowski, & Bravo（2007）のメタ分析。心理的契約の不履行と職務満足：k=28、N=14,252、平均r=−.45、補正ρ=−.54、SDρ=.26、95% CI [−.59, −.49]、90%信用区間[−.75, −.32]、fail-safe k=205。",
+      "caveat": "尺度版混在の概念水準統合。Robinson–Morrison PCB-5と特定の職務満足尺度のペアの効果ではない。主に横断の関連で因果としない。日本の標本に限らない。Q統計は有意で異質性あり。値はTable 1（Job satisfaction行）で確認。",
+      "sources": [
+        {
+          "scaleId": "robinson-morrison-breach-5",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1111/j.1744-6570.2007.00087.x",
+          "sourceLabel": "メタ分析：心理的契約の不履行→職務満足"
+        }
+      ]
+    },
+    {
+      "id": "peou-pu-meta",
+      "conceptIds": [
+        "perceived-ease-of-use",
+        "perceived-usefulness"
+      ],
+      "kind": "association",
+      "level": "concept",
+      "scaleIds": [
+        "davis-perceived-ease-of-use-scale"
+      ],
+      "assembledAt": "2026-12-17",
+      "summary": "King & He（2006）のメタ分析（Hedges–Olkin・ランダム効果）。知覚容易性と知覚有用性のゼロ次相関：標本数77、合計N=16,123、平均r=.491、95% CI [.440, .539]、Z=16.482。同論文は構造パスβ(EU→U)=.491も示す（式3ではβ=r）。",
+      "caveat": "TAM構成の概念水準統合。Davis PU/PEOUの特定6項目ペアの効果ではない。Hunter–Schmidt型の信頼性補正ρは表にないため登録しない（平均rと導出βのみ）。主に横断の関連で因果としない。異質性検定Qは非有意（p=.366）と本文が記す。値はTable 3（EU–U列）で確認。",
+      "sources": [
+        {
+          "scaleId": "davis-perceived-ease-of-use-scale",
+          "collection": "applicationEvidence",
+          "sourceUrl": "https://doi.org/10.1016/j.im.2006.05.003",
+          "sourceLabel": "メタ分析：知覚容易性→知覚有用性"
+        }
+      ]
+    },
   ],
 
   concepts: [
@@ -1390,7 +1436,7 @@ const ATLAS_DATA = {
       definitionJa: "仕事全体および給与、昇進、上司、同僚、仕事の性質などの側面に対する満足評価。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["organizational-commitment", "psychological-empowerment", "psychological-ownership", "organizational-citizenship-behavior", "turnover-intention"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-organizational-support", "work-engagement", "abusive-supervision", "psychological-capital", "transformational-leadership"], typicalOutcomes: ["turnover-intention"],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-organizational-support", "work-engagement", "abusive-supervision", "psychological-capital", "transformational-leadership", "psychological-contract-breach"], typicalOutcomes: ["turnover-intention"],
       references: ["10.1007/BF00929796"],
       workplacePhrases: [
         "仕事に満足していない",
@@ -1548,7 +1594,7 @@ const ATLAS_DATA = {
       definitionJa: "特定の情報システムを使うことで、自分の仕事や課題の成果が高まると利用者が信じる程度。",
       domain: "技術受容・情報システム",
       relatedConcepts: ["perceived-ease-of-use", "social-influence", "facilitating-conditions"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-ease-of-use"], typicalOutcomes: [],
       references: ["10.2307/249008"],
       workplacePhrases: [
         "このシステムを使っても成果が上がらない",
@@ -1565,7 +1611,7 @@ const ATLAS_DATA = {
       definitionJa: "特定の情報システムを、努力をあまり必要とせず容易に使えると利用者が信じる程度。",
       domain: "技術受容・情報システム",
       relatedConcepts: ["perceived-usefulness", "social-influence", "facilitating-conditions"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["perceived-usefulness"],
       references: ["10.2307/249008"],
       workplacePhrases: [
         "操作が難しすぎる",
@@ -2526,7 +2572,7 @@ const ATLAS_DATA = {
       definitionJa: "組織が心理的契約上の約束を果たしていないという認知。Robinson & Morrison は、この不履行認知（breach）と、それに伴う感情的反応（violation）を別構成として扱う。本概念の旗艦はグローバルな breach の5項目である。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["perceived-organizational-support", "organizational-justice", "organizational-commitment"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["job-satisfaction"],
       decisionGuide: {
         question: "心理的契約の、認知的な不履行を測りますか？",
         choices: [
@@ -4679,6 +4725,31 @@ const ATLAS_DATA = {
         "ヨガ関連商品を買う動機が不明",
         "ヨガ参加の内発・外発動機を分けたい",
         "ヨガの集客メッセージを動機に合わせたい",
+      ],
+    },
+{
+      id: "leaders-manipulative-workplace-behavior",
+      nameJa: "リーダーの操作的職場行動",
+      nameEn: "Leader’s Manipulative Workplace Behavior",
+      definitionJa: "リーダーが自己利益のために、部下の現実知覚や自己概念を意図的に歪め、精神的な支配を得ようとする、間接的・隠蔽的な心理的操作行動のパターン。虐待的監督の露骨な敵意や、職場のガスライティング尺度とは別構成であり、得点は合算しない。",
+      domain: "組織行動・人的資源",
+      relatedConcepts: ["abusive-supervision", "workplace-gaslighting", "trust-in-supervisor", "turnover-intention", "burnout"],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      decisionGuide: {
+        question: "測りたいのは、リーダーの隠蔽的な心理的操作ですか、露骨な敵意やガスライティングですか？",
+        choices: [
+          { label: "部下の現実知覚・自己概念を歪める隠蔽的操作を10項目で測る → Luo & Wang（2026）", scaleId: "luo-wang-lmwb-10", recommendation: "LMWB-10", reason: "Luo & Wang（2026）の Leader’s Manipulative Workplace Behavior（LMWB）。10項目・単一次元。7件法。虐待的監督や職場のガスライティング（GWQ-12）とは合算しない。項目本文は掲載しない。" },
+        ],
+        caution: "開発標本は中国の就業者です。項目は中国語で開発し英訳・逆翻訳しています。CFAの報告自由度（df=2）は10項目・1因子の通例自由度と合わないため、適合度の解釈は注意が必要です。論文は CC BY 4.0 ですが、尺度の利用許諾の明記はありません。項目本文は掲載しません。日本語版は未確認です。関係レコードは追加しません。既存概念への逆リンクは足していません。",
+      },
+      references: ["10.3389/fpsyg.2026.1803662"],
+      workplacePhrases: [
+        "上司に現実を歪められている感じがする",
+        "操作されているようで信頼できない",
+        "上司の隠蔽的な支配を測りたい",
+        "心理的にコントロールされている",
+        "露骨なパワハラではないが操作感がある",
+        "部下を依存させる上司行動を減らしたい",
       ],
     },
 {
@@ -7277,6 +7348,13 @@ const ATLAS_DATA = {
         { label: "原著の尺度開発", sample: "4つの業務用アプリケーションを評価した利用者計152名", methods: "内容妥当性の予備検討、2研究での信頼性・構成概念妥当性検討", result: "知覚容易性6項目の信頼性・妥当性を支持", url: "https://doi.org/10.2307/249008" },
       ],
       applicationEvidence: [
+        {
+          label: "メタ分析：知覚容易性→知覚有用性", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "King & He（2006）。Information & Management, 43(6), 740–755。Table 3 EU–U：標本数77、合計N=16,123、平均r=.491、95% CI [.440,.539]。信頼性補正ρは表になし。Davis 6項目特定ペアではない。",
+          title: "A meta-analysis of the technology acceptance model", year: 2006,
+          doi: "10.1016/j.im.2006.05.003", url: "https://doi.org/10.1016/j.im.2006.05.003",
+          sourceLocator: "Information & Management, 43(6), 740–755。Table 3 EU–U 列。Crossref 確認済み", verifiedAt: "2026-12-17",
+        },
         { label: "原版と日本語の応用研究例", itemCounts: [6, 5], evidenceType: "usage-study", summary: "Davis原版は6項目。日本のモバイルアプリ研究では先行研究を援用した知覚利用容易性5項目で測定しています。項目数は研究ごとに異なるため、公式短縮版とは区別します。", title: "オムニチャネル・ショッパーによる知覚オムニチャネル統合度がモバイル・アプリケーション受容行動等に与える影響", year: 2022, doi: "10.7222/marketing.2022.015", url: "https://doi.org/10.7222/marketing.2022.015" },
       ],
       usageStudies: [
@@ -7284,8 +7362,8 @@ const ATLAS_DATA = {
         { title: "Exploring User Acceptance of Online Virtual Reality Exhibition Technologies: A Case Study of Liangzhu Museum", authors: "Liu et al.", year: 2024, context: "オンラインVR博物館", sample: "中国の一般利用者、有効回答314件", itemCount: 3, responseFormat: "5件法", language: "Chinese", adaptation: "学習容易性・習熟容易性・困難の少なさとしてVR展示文脈へ調整。", result: "α=.719、CR=.842、AVE=.640。", doi: "10.1371/journal.pone.0308267", url: "https://doi.org/10.1371/journal.pone.0308267" },
         { title: "オムニチャネル・ショッパーによる知覚オムニチャネル統合度がモバイル・アプリケーション受容行動等に与える影響", year: 2022, context: "日本のモバイルアプリ", sample: "日本のオムニチャネル・ショッパー（詳細は本文参照）", itemCount: 5, responseFormat: "本文参照", language: "Japanese", adaptation: "先行研究を援用した知覚利用容易性5項目。公式短縮版とは区別。", doi: "10.7222/marketing.2022.015", url: "https://doi.org/10.7222/marketing.2022.015" },
       ],
-      itemPublicationStatus: "not-published", items: [], verifiedAt: "2026-07-13",
-      notes: "同じ原著の知覚有用性尺度と組み合わせてTAMの主要信念を測定する。",
+      itemPublicationStatus: "not-published", items: [], verifiedAt: "2026-12-17",
+      notes: "同じ原著の知覚有用性尺度と組み合わせてTAMの主要信念を測定する。applicationEvidence に King & He（2006）のメタ分析（DOI 10.1016/j.im.2006.05.003）を追加。",
       recordStatus: "verified-metadata",
     },
     {
@@ -10152,10 +10230,27 @@ const ATLAS_DATA = {
       applicationEvidence: [
         { label: "市民行動4次元・16項目だけを旗艦にする", itemCounts: [16], evidenceType: "scale-development", summary: "概念は顧客市民行動。参加側、および8次元29項目の全体は登録しない。肯定的クチコミ意向より広い。従業員のOCBI/OCBOとは別概念。", title: "Customer Value Co-Creation Behavior: Scale Development and Validation", year: 2013, doi: "10.1016/j.jbusres.2012.02.026", url: "https://doi.org/10.1016/j.jbusres.2012.02.026" },
       ],
-      usageStudies: [],
+      usageStudies: [
+        {
+          title: "Customer citizenship behavior and customer perceived value in China: the mediating role of value co-creation experience",
+          authors: "Yin, Zhao, Ma, Chen, & Li",
+          year: 2025,
+          context: "中国の仮想ブランドコミュニティにおける顧客市民行動と共創経験・知覚価値",
+          sample: "中国の Xiaomi と Meizu のオンラインコミュニティ。2波・1週間隔。2ラウンドでマッチ735件から不整回答を除き有効 N=642（女性386・男性256。18–30歳47.66%。Xiaomi 71.34%・Meizu 28.66%）。開発者（Yi・Gong）は著者に含まれない。",
+          itemCount: 10,
+          responseFormat: "5件法（1＝Strongly disagree～5＝Strongly agree）",
+          language: "Chinese（英→中翻訳と逆翻訳）",
+          adaptation: "本文は Groth の3次元枠（Feedback・Advocacy・Helping）を採用し、Yi & Gong（2013）の市民行動側から Tolerance を除いた10項目（Feedback 3・Advocacy 3・Helping 4）を使用。旗艦の16項目・4次元（各4）からの項目数・次元の削減。旗艦の responseFormat（件数は根拠ファイルで未確定）はこの論文を根拠に変えない。検証研究ではない。項目本文は転載しない。",
+          result: "この標本の次元別 α は Feedback .817、Advocacy .828、Helping .863（Table 2）。全体 α の記載はない。",
+          doi: "10.1057/s41599-025-06223-7",
+          url: "https://doi.org/10.1057/s41599-025-06223-7",
+          sourceLocator: "Humanities and Social Sciences Communications, 12, 1987。DOI 10.1057/s41599-025-06223-7。CC BY 4.0。Measures・Table 2。項目本文は転載しない",
+          verifiedAt: "2026-12-17",
+        },
+      ],
       itemPublicationStatus: "not-published", items: [],
-      verifiedAt: "2026-09-30",
-      notes: "Yi & Gong（2013）の Customer Value Co-creation Behavior Scale のうち Citizenship Behavior。DOI 10.1016/j.jbusres.2012.02.026。Journal of Business Research, 66(9), 1279–1284。市民行動側は Feedback / Advocacy / Helping / Tolerance の各4項目、計16。全体29項目・8次元や参加側は登録しない。従業員の組織市民行動とは別概念。回答形式の件数は根拠ファイルで未確定のため記さない。開発論文は使用研究に含めない。使用研究は空。日本語状況は未確認。項目本文は収録しない。",
+      verifiedAt: "2026-12-17",
+      notes: "Yi & Gong（2013）の Customer Value Co-creation Behavior Scale のうち Citizenship Behavior。DOI 10.1016/j.jbusres.2012.02.026。Journal of Business Research, 66(9), 1279–1284。市民行動側は Feedback / Advocacy / Helping / Tolerance の各4項目、計16。全体29項目・8次元や参加側は登録しない。従業員の組織市民行動とは別概念。回答形式の件数は根拠ファイルで未確定のため記さない。開発論文は使用研究に含めない。使用研究は Yin, Zhao, Ma, Chen, & Li（2025）の1件（DOI 10.1057/s41599-025-06223-7。CC BY 4.0。仮想ブランドコミュニティ N=642。Yi & Gong の Tolerance を除く10項目・3次元。次元別 α .817／.828／.863。5件法。中国語）。旗艦の16項目・4次元はこの論文を根拠に変えない。日本語状況は未確認。項目本文は収録しない。",
       recordStatus: "verified-metadata",
     },
     {
@@ -10675,6 +10770,13 @@ const ATLAS_DATA = {
         { label: "不履行認知と感情的違反の区別", sample: "縦断研究。人数は根拠ファイルにない", methods: "breach と violation の開発・検証", result: "グローバルな breach は5項目・単一次元。violation は感情的反応で別構成。本レコードは breach のみ。回答形式の件数は未確定。", url: "https://doi.org/10.1002/1099-1379(200008)21:5<525::AID-JOB40>3.0.CO;2-T" },
       ],
       applicationEvidence: [
+        {
+          label: "メタ分析：心理的契約の不履行→職務満足", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Zhao, Wayne, Glibkowski, & Bravo（2007）。Personnel Psychology, 60(3), 647–680。Table 1：職務満足 k=28、N=14,252、平均r=−.45、補正ρ=−.54、SDρ=.26、95% CI [−.59,−.49]。PCB-5特定ペアではない。",
+          title: "THE IMPACT OF PSYCHOLOGICAL CONTRACT BREACH ON WORK-RELATED OUTCOMES: A META-ANALYSIS", year: 2007,
+          doi: "10.1111/j.1744-6570.2007.00087.x", url: "https://doi.org/10.1111/j.1744-6570.2007.00087.x",
+          sourceLocator: "Personnel Psychology, 60(3), 647–680。Table 1 Job satisfaction 行。Crossref 確認済み", verifiedAt: "2026-12-17",
+        },
         { label: "認知的な不履行5項目を旗艦にする", itemCounts: [5], evidenceType: "scale-development", summary: "violation は登録しない。Rousseau 系の契約内容尺度、POS、組織的公正とは別。開発論文は使用研究にしない。", title: "The development of psychological contract breach and violation: a longitudinal study", year: 2000, doi: "10.1002/1099-1379(200008)21:5<525::AID-JOB40>3.0.CO;2-T", url: "https://doi.org/10.1002/1099-1379(200008)21:5<525::AID-JOB40>3.0.CO;2-T" },
       ],
       usageStudies: [
@@ -10697,8 +10799,8 @@ const ATLAS_DATA = {
         },
       ],
       itemPublicationStatus: "not-published", items: [],
-      verifiedAt: "2026-09-30",
-      notes: "Robinson & Morrison（2000）。Journal of Organizational Behavior, 21(5), 525–546。DOI は 10.1002/1099-1379(200008)21:5<525::AID-JOB40>3.0.CO;2-T（Crossref は小文字表記も返す）。グローバル breach は5項目。violation は別構成で未登録。回答形式の件数は未確定。POS・組織的公正・契約内容尺度とは別。開発論文は使用研究に含めない。使用研究は Shen, Schaubroeck, Zhao, & Wu（2019）のフル5項目1件。Frontiers in Psychology, 10, 67。DOI 10.3389/fpsyg.2019.00067。CC BY。中国の製薬製造企業。従業員312名・監督者86名に配布し、最終分析は部下232名・監督者71名（平均3.26名／集団）。PCB は部下の自己報告。中国語（専門翻訳者による英→中翻訳と Brislin の逆翻訳）。6件法 Likert 型（1＝strongly disagree～6＝strongly agree）。α=0.80（本文および Table 2 対角）。この論文を根拠に旗艦の responseFormat（件数は根拠ファイルで未確定）は変えない。日本語状況は未確認。項目本文は収録しない。",
+      verifiedAt: "2026-12-17",
+      notes: "Robinson & Morrison（2000）。Journal of Organizational Behavior, 21(5), 525–546。DOI は 10.1002/1099-1379(200008)21:5<525::AID-JOB40>3.0.CO;2-T（Crossref は小文字表記も返す）。グローバル breach は5項目。violation は別構成で未登録。回答形式の件数は未確定。POS・組織的公正・契約内容尺度とは別。開発論文は使用研究に含めない。使用研究は Shen, Schaubroeck, Zhao, & Wu（2019）のフル5項目1件。Frontiers in Psychology, 10, 67。DOI 10.3389/fpsyg.2019.00067。CC BY。中国の製薬製造企業。従業員312名・監督者86名に配布し、最終分析は部下232名・監督者71名（平均3.26名／集団）。PCB は部下の自己報告。中国語（専門翻訳者による英→中翻訳と Brislin の逆翻訳）。6件法 Likert 型（1＝strongly disagree～6＝strongly agree）。α=0.80（本文および Table 2 対角）。この論文を根拠に旗艦の responseFormat（件数は根拠ファイルで未確定）は変えない。applicationEvidence に Zhao ら（2007）のメタ分析（DOI 10.1111/j.1744-6570.2007.00087.x）を追加。日本語状況は未確認。項目本文は収録しない。",
       recordStatus: "verified-metadata",
     },
     {
@@ -17250,6 +17352,72 @@ const ATLAS_DATA = {
       items: [],
       verifiedAt: "2026-12-16",
       notes: "Eroglu Eskicioglu, Y., Coknaz, D., Karsu, S., & Nurtanıs Velioglu, M.（2026）。Turkish yoga consumers’ motivation: A scale development study。PLOS One, 21(10), e0359209。DOI 10.1371/journal.pone.0359209。sourceUrl は https://doi.org/10.1371/journal.pone.0359209 のみ。Crossref で著者4名・題名・21巻10号 e0359209・issued 2026-10-09・license CC BY 4.0 が一致。2026-12-16 に出版社 HTML で本文・Study 1/2・Discussion を照合。原典略称は YMS。表示略称 YMS-24 は項目数を付記。versionType は original。parentScaleId は空。新概念 yoga-consumer-motivation（ヨガ消費者の参加動機）に追加。分野は顧客経験・動機づけ。最終24項目・5次元（可視性8・逃避6・社交4・準拠3・達成3）。EFA段階は25項目で達成4。5件法。逆転なし。EFA全体α .847、次元別は上記。CFA全体α .90・ω .89。CFAは初期適合が基準外のため誤差共分散を追加（適合度の具体数値は本文散文では確認できず Table 3 参照のため未登録）。usagePermission は unknown。論文は CC BY 4.0 だが尺度の利用許諾の明記はない。itemPublicationStatus は source-open。Table 8/9 に項目がある。転載しない。items は空。開発論文は使用研究に入れない。usageStudies は空。日本語は unconfirmed。recordStatus は verified-metadata。verifiedAt は 2026-12-16。関係レコードは追加しない。relatedConcepts は存在する consumer-involvement、purchase-intention、customer-inspiration。相手側への逆リンクは足していない。",
+      recordStatus: "verified-metadata",
+    },
+    {
+      id: "luo-wang-lmwb-10",
+      name: "Leader’s Manipulative Workplace Behavior Scale（リーダーの操作的職場行動）",
+      abbreviation: "LMWB-10",
+      conceptId: "leaders-manipulative-workplace-behavior",
+      authors: ["Dongying Luo", "Zheyuan Wang"],
+      year: 2026,
+      sourceTitle: "When leadership turns covert: conceptualizing and developing a scale for Leader’s Manipulative Workplace Behavior",
+      journal: "Frontiers in Psychology, 17, 1803662",
+      doi: "10.3389/fpsyg.2026.1803662",
+      sourceUrl: "https://doi.org/10.3389/fpsyg.2026.1803662",
+      itemCount: 10,
+      dimensions: ["Leader’s manipulative workplace behavior（単一次元・10項目）"],
+      responseFormat: "7件法リッカート（1＝strongly disagree～7＝strongly agree）",
+      reverseItems: [],
+      scoring: "10項目・単一次元。虐待的監督・職場のガスライティング（GWQ-12）・搾取的リーダーシップとは合算しない。項目本文は転載しない。",
+      targetPopulation: ["中国の就業者（Credamo 等。Sample 2a N=249、2b N=695、3a N=200、3b N=256）"],
+      language: "中国語で項目を開発し、英語へ翻訳・逆翻訳。実施言語は本文で標本ごとに明記していない箇所がある",
+      versionType: "original",
+      parentScaleId: null,
+      japaneseVersionStatus: "unconfirmed",
+      japaneseStatusNote: "日本語は未確認。査読済みの日本語版は確認していない。中国語での実施は、日本語根拠にしない。",
+      japaneseEvidence: [],
+      validationStudies: [],
+      usagePermission: "unknown",
+      usagePermissionNote: "論文は CC BY 4.0。尺度の利用許諾の明記はない（CIQ-L・ORRP と同じ扱い）。",
+      usageEvidence: [],
+      psychometricEvidence: [
+        {
+          label: "原典・EFA（10項目・1因子。累積説明率83.34%。N=695）",
+          sample: "Sample 2b。中国各地の就業者。有効 N=695（男性408・女性287）。初期700から無効除外。",
+          methods: "初期19項目から Sample 2a（N=249）の EFA で9項目削除し10項目。Sample 2b で再 EFA。主成分・直交回転。KMO=.950。7件法。逆転なし。sourceUrl は DOI のみ。Crossref は著者 Dongying Luo、Zheyuan Wang、題名・Frontiers in Psychology 17巻・1803662・issued 2026-07-08・license CC BY 4.0。項目本文は転載しない。",
+          result: "単一因子。累積説明率83.34%。負荷は Table 2（0.81–0.95）。Sample 2a の19項目段階の全体α=.97は最終10項目の旗艦にしない。項目本文は転載しない。",
+          url: "https://doi.org/10.3389/fpsyg.2026.1803662",
+          sourceLocator: "Frontiers in Psychology, 17, 1803662。DOI 10.3389/fpsyg.2026.1803662。issued 2026-07-08。CC BY 4.0。Study 2・Table 2。項目本文は転載しない",
+          verifiedAt: "2026-12-17",
+        },
+        {
+          label: "原典・CFA／信頼性（全体α .937。N=200）",
+          sample: "Sample 3a。有効 N=200（男性90・女性110。本文は女性55.3%と書くが 110/200=55%）。",
+          methods: "1因子 CFA（Mplus）。本文基準は χ²/df<3、RMSEA<0.08、CFI>0.90、TLI>0.90。",
+          result: "Table 3：χ²=4.383、df=2、χ²/df=2.192、RMSEA=0.077、CFI=0.997、TLI=0.991。報告 df=2 は10項目・1因子の通例自由度（35）と合わない。寄せない。全体 Cronbach α=.937。Sample 3b（N=256）で CR=.9814、AVE=.8408。虐待的監督 r=.551、搾取的リーダーシップ r=.576。項目本文は転載しない。",
+          url: "https://doi.org/10.3389/fpsyg.2026.1803662",
+          sourceLocator: "Frontiers in Psychology, 17, 1803662。Study 3a–3b・Table 3–5。項目本文は転載しない",
+          verifiedAt: "2026-12-17",
+        },
+      ],
+      applicationEvidence: [
+        {
+          label: "Luo & Wang の10項目（LMWB）を、リーダーの操作的職場行動の旗艦にする",
+          itemCounts: [10],
+          evidenceType: "scale-development",
+          summary: "新概念 leaders-manipulative-workplace-behavior に追加する。10項目・単一次元。7件法。旗艦の α は Sample 3a の .937（N=200）。CFA の df=2 は通例と合わないため寄せない。開発論文は使用研究にしない。項目本文は転載しない。日本語版は未確認。",
+          title: "When leadership turns covert: conceptualizing and developing a scale for Leader’s Manipulative Workplace Behavior",
+          year: 2026,
+          doi: "10.3389/fpsyg.2026.1803662",
+          url: "https://doi.org/10.3389/fpsyg.2026.1803662",
+        },
+      ],
+      usageStudies: [],
+      itemPublicationStatus: "source-open",
+      items: [],
+      verifiedAt: "2026-12-17",
+      notes: "Luo, D., & Wang, Z.（2026）。When leadership turns covert: conceptualizing and developing a scale for Leader’s Manipulative Workplace Behavior。Frontiers in Psychology, 17, 1803662。DOI 10.3389/fpsyg.2026.1803662。sourceUrl は https://doi.org/10.3389/fpsyg.2026.1803662 のみ。Crossref で著者 Dongying Luo、Zheyuan Wang、題名・17巻・1803662・issued 2026-07-08・license CC BY 4.0 が一致。2026-12-17 に出版社 HTML で本文・Table 1–5 を照合。原典略称は LMWB。表示略称 LMWB-10 は項目数を付記。versionType は original。parentScaleId は空。新概念 leaders-manipulative-workplace-behavior（リーダーの操作的職場行動）に追加。分野は組織行動・人的資源。10項目・単一次元。7件法。逆転なし。EFA（N=695）累積説明率83.34%。CFA（N=200）α=.937、報告適合度は Table 3（df=2 は通例と合わず寄せない）。CR/AVE は Sample 3b。usagePermission は unknown。論文は CC BY 4.0 だが尺度の利用許諾の明記はない。itemPublicationStatus は source-open。Table 2 に項目がある。転載しない。items は空。開発論文は使用研究に入れない。usageStudies は空。日本語は unconfirmed。recordStatus は verified-metadata。verifiedAt は 2026-12-17。関係レコードは追加しない。relatedConcepts は存在する abusive-supervision、workplace-gaslighting、trust-in-supervisor、turnover-intention、burnout。相手側への逆リンクは足していない。Sample 2b の学歴記述（bachelor’s が二度）や Table 2 の項目文言の重複表示は寄せない。",
       recordStatus: "verified-metadata",
     },
   ],
