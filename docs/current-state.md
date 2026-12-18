@@ -1,8 +1,21 @@
 # Current state
 
-最終更新: 2026-12-17
+最終更新: 2026-12-18
 
 アプリと開発ツールのソースコードに [MIT License](../LICENSE) を適用した。尺度データと転載項目については [README のライセンス欄](../README.md#ライセンス) を参照。
+
+## v0.158.0 の追加（WLIS-J、SL-7 使用研究、関係2件）
+
+- 179概念・233尺度・282使用研究・115選択ガイド・55関係。概念は178から179。尺度は232から233。使用研究は281から282。選択ガイドは114から115（新概念に選択ガイド1件）。関係は53から55（+2）。`meta.version` は `0.158.0`。`meta.updated` は 2026-12-18。`meta.scope` は `179概念・233尺度`。開発論文は使用研究に入れない。機能用とデータ用で版を分けない。`app.js`、`items.js`、`index.html`、CSS、`relations.js`、`relation-model.js`、`question-match.js`、`verify-*.mjs` は変えていない。項目本文は載せていない（14尺度・160項目のまま）。
+- 概念 `work-life-integration`（ワーク・ライフ・インテグレーション）と尺度 `uchiyama-wlis-j-17`（WLIS-J）を追加した。分野は「組織行動・人的資源」。定義は、仕事と私生活（家庭）を厳密に切り離すのではなく、双方の相互干渉・負担・充実を含む役割統合のあり方を包括的に捉える概念。WFCとは合算しない。`relatedConcepts` は存在する `work-family-conflict`、`job-satisfaction`、`burnout`、`work-engagement`。相手側への逆リンクは足していない。関係レコードは新概念には追加していない。
+- WLIS-J は Uchiyama、Takagi、Wakashima、Sunaga、Hoshino、Nonaka、Kumar（2026）。PLOS One, 21(9), e0356695。DOI `10.1371/journal.pone.0356695`。`sourceUrl` は DOI のみ。Crossref で著者7名・題名・21巻9号・e0356695・issued 2026-09-11・license CC BY 4.0 が一致。原典略称は WLIS-J。17項目・3因子（IWF 8・WFS 6・WFE 3）。7件法（1＝not at all applicable～7＝most applicable）。逆転なし。原版は Kumar & Sarkar（2021、未登録）の17項目4因子。ISPOR に従い翻訳し、日本標本では4因子不適合のため3因子を採用。`versionType` は `translated`。`parentScaleId` は空。EFA N=704 で KMO=0.91、累積説明率55.616%。CFA は同一標本で3因子適合（χ²(47)=30.533、CFI=1.000、RMSEA=0.00、SRMR=.0111）。全体α=.85、次元別 .88／.89／.80。再検査 n=283 で ICC .749／.730／.597。`usagePermission` は `open`（論文および S1／S2 Appendix が CC BY 4.0 と本文に明記）。`itemPublicationStatus` は `source-open`。項目本文は転載しない。`items` は空。`usageStudies` は空。`japaneseVersionStatus` は `validated`。`verifiedAt` は 2026-12-18。
+- SL-7（`liden-sl-7`）の使用研究は1件から2件。旗艦の7項目・7件法・日本語 related-version・`usagePermission`（unknown）は変えていない。尺度の `verifiedAt` は 2026-12-18。
+- Zhang、Yin、Su（2024）。BMC Psychology, 12, 178。DOI `10.1186/s40359-024-01669-x`。`url` は DOI のみ。Crossref で著者3名・題名・article-number 178・issued 2024-03-28・license CC BY 4.0 が一致。中国の若手公務員。2時点有効 N=416。Liden et al.（2015）の SL-7 を中国語翻訳。5件法（原版7件法とは異なる点を明記）。この標本の α=.836。PSM が部分媒介、役割アイデンティティが調整。開発者は著者に含まれない。検証研究ではない。
+- 関係2件（`kind: "association"`・`level: "concept"`）：(1) `brand-experience` → `brand-loyalty`（De Oliveira Santini ら 2018。DOI `10.1057/s41262-018-0104-6`。k=37、56効果量、N=11,987、MNα=.543。scaleIds は `brand-experience-scale`）。(2) `psychological-empowerment` → `job-satisfaction`（Li ら 2026。DOI `10.1186/s12913-026-14080-6`。看護師10コホート、N=4,103、r=.33。scaleIds は `spreitzer-psychological-empowerment-scale`）。
+- `brand-experience` の `typicalOutcomes` に `brand-loyalty` を追加（`brand-loyalty.typicalAntecedents` には既にあるため重複追加なし）。`psychological-empowerment` の `typicalOutcomes` に `job-satisfaction` を追加。`job-satisfaction` の `typicalAntecedents` に `psychological-empowerment` を追加。
+- 日本語の検証済みは28から29（追加した WLIS-J が `validated`）。未確認157・関連版14・使用例18は不変。登録版そのものが3・4項目は32のまま。使用研究側の3・4項目は29のまま（追加は17項目と7項目。SL-7 には既に7項目の旗艦がある）。
+- `verify-question-match.mjs` の向き付きカバレッジは **82→82**（何か175→176・なし3は不変。総概念178→179）。
+- HOLD：CETSCALE の Shava 2024（5項目短縮のためフル版使用に数えず見送り）は継続。Uchiyama ら 2026 の HOLD は本版で解消。確認は [2026-12-18ログ](dev/logs/2026-12-18-wlis-sl7-relations.md)。
 
 ## v0.157.0 の追加（LMWB-10、CCB-16 使用研究、関係2件）
 
