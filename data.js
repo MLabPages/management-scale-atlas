@@ -2,10 +2,10 @@
 // DOI、原典、項目数、下位次元は原著論文または公式資料で確認。
 const ATLAS_DATA = {
   meta: {
-    version: "0.158.0",
+    version: "0.159.0",
     status: "initial-real-data",
-    updated: "2026-12-18",
-    scope: "179概念・233尺度",
+    updated: "2026-12-19",
+    scope: "180概念・233尺度",
   },
 
   // 既存記録と本文確認済みの追加根拠を整理。個々の確認日は出典のverifiedAtに記録。
@@ -1047,6 +1047,42 @@ const ATLAS_DATA = {
         },
       ],
     },
+    {
+      id: "psychological-safety-employee-voice-meta",
+      conceptIds: ["psychological-safety", "employee-voice"],
+      kind: "association",
+      level: "concept",
+      scaleIds: ["edmondson-team-psychological-safety-scale"],
+      assembledAt: "2026-12-19",
+      summary: "Frazierら（2017、Personnel Psychology, 70(1), 113–165）のメタ分析（Table 1・個人水準）。心理的安全性と発言行動（voice）の統合相関はk=8、N=4,758で観測平均相関r̄=.27、信頼性補正後相関ρ̂=.31（95% CI [.26, .35]、標本誤差説明率44.01%）。",
+      caveat: "個人水準の相関中心の概念水準統合であり、特定尺度ペア間の因果効果ではない。同論文の集団水準メタ分析では発言行動の統合推定は報告されていない。",
+      sources: [
+        {
+          scaleId: "edmondson-team-psychological-safety-scale",
+          collection: "applicationEvidence",
+          sourceUrl: "https://doi.org/10.1111/peps.12183",
+          sourceLabel: "メタ分析：心理的安全性→発言行動",
+        },
+      ],
+    },
+    {
+      id: "perceived-usefulness-purchase-intention-meta",
+      conceptIds: ["perceived-usefulness", "purchase-intention"],
+      kind: "association",
+      level: "concept",
+      scaleIds: ["davis-perceived-usefulness-scale"],
+      assembledAt: "2026-12-19",
+      summary: "Tyrväinen & Karjaluoto（2022、Telematics and Informatics, 71, 101839）のオンライン食料品購買に関するメタ分析（ランダム効果・Table 5）。知覚有用性とオンライン食料品購買意向の標本重みづけ信頼性補正平均相関はk=31、N=10,713でrc=.540（p<.01、95% CI [.417, .643]、Q=1,196、I²=97.909%、FSN=7,877）。メタ分析SEM（Table 6）での直接パスはβ=.219（p=.001、95% CI [.174, .266]）。",
+      caveat: "オンライン食料品購買（online grocery shopping）文脈に限定された概念水準統合であり、一般の購買意向全体や特定尺度ペアの因果効果ではない。異質性が高い（I²=97.9%）。",
+      sources: [
+        {
+          scaleId: "davis-perceived-usefulness-scale",
+          collection: "applicationEvidence",
+          sourceUrl: "https://doi.org/10.1016/j.tele.2022.101839",
+          sourceLabel: "メタ分析：知覚有用性→購買意向",
+        },
+      ],
+    },
   ],
 
   concepts: [
@@ -1587,7 +1623,7 @@ const ATLAS_DATA = {
       definitionJa: "対人的なリスクを取っても安全であるという、チーム成員に共有された信念。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["organizational-justice", "work-engagement", "thriving-at-work"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["employee-voice"],
       decisionGuide: {
         question: "チームの心理的安全性を、どの尺度で測りますか？",
         choices: [
@@ -1630,7 +1666,7 @@ const ATLAS_DATA = {
       definitionJa: "特定の情報システムを使うことで、自分の仕事や課題の成果が高まると利用者が信じる程度。",
       domain: "技術受容・情報システム",
       relatedConcepts: ["perceived-ease-of-use", "social-influence", "facilitating-conditions"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-ease-of-use"], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-ease-of-use"], typicalOutcomes: ["purchase-intention"],
       references: ["10.2307/249008"],
       workplacePhrases: [
         "このシステムを使っても成果が上がらない",
@@ -1857,7 +1893,7 @@ const ATLAS_DATA = {
       definitionJa: "特定の製品・サービス・ブランドを将来購入しようとする、意識的な計画や可能性の自己評価。実際の購買行動とは区別する。",
       domain: "消費者意思決定",
       relatedConcepts: ["perceived-value", "consumer-involvement", "brand-loyalty"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-value", "consumer-involvement", "perceived-risk", "electronic-word-of-mouth", "service-quality"], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-value", "consumer-involvement", "perceived-risk", "electronic-word-of-mouth", "service-quality", "perceived-usefulness"], typicalOutcomes: [],
       references: ["10.1080/10641734.2004.10505164"],
       workplacePhrases: [
         "買う気になってくれない",
@@ -2393,7 +2429,7 @@ const ATLAS_DATA = {
       definitionJa: "公式の役割要件を超えて、単なる批判ではなく改善のために建設的な提案や異議を表明する、促進的（promotive）な役割外行動。Van Dyne & LePine（1998）は、同一論文の helping（援助的な役割外行動）および役割内行動とは別の構成概念として voice を測る。組織市民行動（OCB）そのものではない。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["organizational-citizenship-behavior"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["psychological-safety"], typicalOutcomes: [],
       references: ["10.2307/256902"],
       workplacePhrases: [
         "改善提案が出てこない",
@@ -4811,6 +4847,31 @@ const ATLAS_DATA = {
         "仕事と家庭の充実感を把握したい",
         "ワークライフの負担と充実を分けて見たい",
         "仕事と家庭の相互干渉を減らしたい",
+      ],
+    },
+{
+      id: "ambidextrous-job-crafting",
+      nameJa: "両利きジョブ・クラフティング",
+      nameEn: "Ambidextrous Job Crafting",
+      definitionJa: "従業員が促進志向（promotion-oriented）と予防志向（prevention-oriented）の2つのジョブ・クラフティング方略を組み合わせて仕事に働きかける行動方略を指す概念。既存のジョブ・クラフティング（job-crafting）と合算しない。",
+      domain: "組織行動・人的資源",
+      relatedConcepts: ["job-crafting", "meaningful-work", "burnout", "turnover-intention", "work-engagement"],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      decisionGuide: {
+        question: "測りたいのは、促進志向と予防志向を組み合わせた両利きジョブ・クラフティングですか、既存のジョブ・クラフティング（JCS等）ですか？",
+        choices: [
+          { label: "促進志向19・予防志向22の10下位因子41項目で測る → Dai ら（2026）", scaleId: "dai-ajc-41", recommendation: "AJC-41", reason: "Dai ら（2026）の Ambidextrous Job Crafting（AJC）。41項目・2上位次元×5下位次元＝10下位因子。5件法。既存 JCS（Tims ら）とは得点化が異なり合算しない。項目本文は掲載しない。" },
+        ],
+        caution: "開発標本は中国の就業者です。適合度は弱め（Sample 1.3 の CFI .852、TLI .842。Study 2 の CFI .793、TLI .779。著者は acceptable と書くが慣例的基準 .90 未満）。共著者に既存 JCS の開発者 Maria Tims が含まれます。論文は CC BY 4.0 ですが、尺度の利用許諾の明記はありません。項目本文は掲載しません。日本語版は未確認です。関係レコードは新概念には追加しません。既存概念への逆リンクは足していません。",
+      },
+      references: ["10.3389/fpsyg.2026.1767375"],
+      workplacePhrases: [
+        "伸ばす工夫と守る工夫の両方で仕事を変えたい",
+        "促進と予防のジョブクラフティングを分けて測りたい",
+        "両利きで仕事のやり方を工夫したい",
+        "リスクを避けつつ仕事を作り変えたい",
+        "伸びしろを増やすクラフティングを測りたい",
+        "守りながら仕事を組み立て直したい",
       ],
     },
 {
@@ -7241,6 +7302,13 @@ const ATLAS_DATA = {
         { title: "The Relationship between Psychological Safety and Management Team Effectiveness: The Mediating Role of Behavioral Integration", authors: "Mogård, Rørstad, & Bang", year: 2023, context: "ノルウェーの経営チーム", sample: "160経営チームのリーダー1,150名", itemCount: 4, responseFormat: "7件法", language: "本文で明示確認できず（ノルウェー調査）", adaptation: "Edmondsonらを基礎にした5項目から、行動統合との交差負荷を示した1項目を除外。", result: "α=.90。心理的安全性とチーム有効性の関係を行動統合が媒介。", doi: "10.3390/ijerph20010406", url: "https://doi.org/10.3390/ijerph20010406" },
       ],
       applicationEvidence: [
+        {
+          label: "メタ分析：心理的安全性→発言行動", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Frazier, Fainshmidt, Klinger, Pezeshkan, & Vracheva（2017）。Personnel Psychology, 70(1), 113–165。Table 1・個人水準：心理的安全性と voice の統合相関 k=8、N=4,758、r̄=.27、ρ̂=.31（95% CI [.26, .35]、標本誤差説明率44.01%）。特定尺度ペアではない。",
+          title: "Psychological Safety: A Meta-Analytic Review and Extension", year: 2017,
+          doi: "10.1111/peps.12183", url: "https://doi.org/10.1111/peps.12183",
+          sourceLocator: "Personnel Psychology, 70(1), 113–165。Table 1（個人水準 voice）。DOI 10.1111/peps.12183", verifiedAt: "2026-12-19",
+        },
         { label: "後続研究で確認された4項目版", itemCounts: [4], evidenceType: "empirical-short-use", summary: "ICU多職種チームとノルウェーの経営チームで、文脈調整または項目削除後の4項目構成が使用されています。原版7項目と同一ではないため、採用時は内容範囲を確認してください。", title: "Four-item applications of team psychological safety", year: 2023, doi: "10.3390/ijerph20010406", url: "https://doi.org/10.3390/ijerph20010406" },
       ],
       psychometricEvidence: [
@@ -7248,7 +7316,7 @@ const ATLAS_DATA = {
         { label: "日本語版の検証", sample: "日本人労働者287名（1か月後236名）", methods: "内的整合性、ICC、確認的因子分析、関連尺度との相関", result: "α=.91／.88、ICC=.87で、許容可能な信頼性・妥当性を報告", url: "https://doi.org/10.2486/indhealth.2021-0130" },
       ],
       itemPublicationStatus: "not-published", items: [],
-      notes: "個人の性格特性ではなく、チーム内で対人的リスクを取る安全性の共有知覚を測る。",
+      notes: "個人の性格特性ではなく、チーム内で対人的リスクを取る安全性の共有知覚を測る。applicationEvidence に Frazier ら（2017）のメタ分析（DOI 10.1111/peps.12183）を追加。",
       recordStatus: "verified-metadata",
     },
     {
@@ -7390,6 +7458,13 @@ const ATLAS_DATA = {
         { label: "原著の尺度開発", sample: "4つの業務用アプリケーションを評価した利用者計152名", methods: "内容妥当性の予備検討、2研究での信頼性・構成概念妥当性検討", result: "知覚有用性6項目の信頼性・妥当性を支持", url: "https://doi.org/10.2307/249008" },
       ],
       applicationEvidence: [
+        {
+          label: "メタ分析：知覚有用性→購買意向", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Tyrväinen & Karjaluoto（2022）。Telematics and Informatics, 71, 101839。オンライン食料品購買のメタ分析（Table 5）：知覚有用性→購買意向 k=31、N=10,713、rc=.540（p<.01、95% CI [.417, .643]、Q=1,196、I²=97.909%、FSN=7,877）。MASEM（Table 6）直接パス β=.219（p=.001）。一般購買意向全体や Davis 6項目特定ペアではない。",
+          title: "Online grocery shopping before and during the COVID-19 pandemic: A meta-analytical review", year: 2022,
+          doi: "10.1016/j.tele.2022.101839", url: "https://doi.org/10.1016/j.tele.2022.101839",
+          sourceLocator: "Telematics and Informatics, 71, 101839。Table 5・Table 6。DOI 10.1016/j.tele.2022.101839", verifiedAt: "2026-12-19",
+        },
         { label: "原版と日本語の応用研究例", itemCounts: [6, 3], evidenceType: "usage-study", summary: "Davis原版は6項目。日本のモバイルアプリ研究ではTAMを援用し、関連する知覚利便性を3項目で測定しています。これは公式3項目版ではなく、研究文脈に合わせた応用版です。", title: "オムニチャネル・ショッパーによる知覚オムニチャネル統合度がモバイル・アプリケーション受容行動等に与える影響", year: 2022, doi: "10.7222/marketing.2022.015", url: "https://doi.org/10.7222/marketing.2022.015" },
       ],
       usageStudies: [
@@ -7397,8 +7472,8 @@ const ATLAS_DATA = {
         { title: "Exploring User Acceptance of Online Virtual Reality Exhibition Technologies: A Case Study of Liangzhu Museum", authors: "Liu et al.", year: 2024, context: "オンラインVR博物館", sample: "中国の一般利用者、有効回答314件", itemCount: 4, responseFormat: "5件法", language: "Chinese", adaptation: "Davisらを基礎に、博物館理解・訪問効率・展示情報・重要性へ文脈調整。", result: "α=.742、CR=.853、AVE=.659。", doi: "10.1371/journal.pone.0308267", url: "https://doi.org/10.1371/journal.pone.0308267" },
         { title: "オムニチャネル・ショッパーによる知覚オムニチャネル統合度がモバイル・アプリケーション受容行動等に与える影響", year: 2022, context: "日本のモバイルアプリ", sample: "日本のオムニチャネル・ショッパー（詳細は本文参照）", itemCount: 3, responseFormat: "本文参照", language: "Japanese", adaptation: "TAMを援用した知覚利便性3項目。Davisの公式短縮版ではなく文脈調整版。", doi: "10.7222/marketing.2022.015", url: "https://doi.org/10.7222/marketing.2022.015" },
       ],
-      itemPublicationStatus: "not-published", items: [], verifiedAt: "2026-07-13",
-      notes: "同じ原著の知覚容易性尺度と組み合わせてTAMの主要信念を測定する。",
+      itemPublicationStatus: "not-published", items: [], verifiedAt: "2026-12-19",
+      notes: "同じ原著の知覚容易性尺度と組み合わせてTAMの主要信念を測定する。applicationEvidence に Tyrväinen & Karjaluoto（2022）のメタ分析（DOI 10.1016/j.tele.2022.101839）を追加。",
       recordStatus: "verified-metadata",
     },
     {
@@ -7693,9 +7768,9 @@ const ATLAS_DATA = {
     },
     {
       id: "dai-ajc-41",
-      name: "Ambidextrous Job Crafting Scale（両利きのジョブ・クラフティング：促進志向・予防志向）",
+      name: "Ambidextrous Job Crafting Scale（両利きジョブ・クラフティング）",
       abbreviation: "AJC-41",
-      conceptId: "job-crafting",
+      conceptId: "ambidextrous-job-crafting",
       authors: ["Yiming Dai", "Wenjin Wang", "Maria Tims", "Xiaoyu Guan", "Haibo Yu"],
       year: 2026,
       sourceTitle: "Employee ambidextrous job crafting in organizations: theoretical model, scale development, and dual-path effects mechanisms",
@@ -7715,11 +7790,11 @@ const ATLAS_DATA = {
         "Prevention-focused cognitive crafting（Pre-CC・認知・4項目）",
         "Prevention-focused relational crafting（Pre-RC・関係・4項目）",
       ],
-      responseFormat: "5件法（1＝strongly disagree～5＝strongly agree）。現在または過去の仕事行動に当てはまるか",
+      responseFormat: "5件法リッカート（1＝strongly disagree～5＝strongly agree）",
       reverseItems: [],
-      scoring: "41項目・10次元（促進志向19＝Pro-SC5＋Pro-CC4＋Pro-TC4＋Pro-EC3＋Pro-RC3、予防志向22＝Pre-EC5＋Pre-SC5＋Pre-TC4＋Pre-CC4＋Pre-RC4）。二次因子は促進志向（ProJC）と予防志向（PreJC）。得点は促進・予防の各下位尺度平均。両利き性は差（ProJC−PreJC）と積（ProJC×PreJC）で表す。既存 JCS（Tims ら）とは得点化が異なる。合算しない。逆転項目の記載なし。項目本文は転載しない。",
-      targetPopulation: ["就業者（中国。MBA/MPA・国有企業従業員）"],
-      language: "中国（中国語での実施。論文の項目表記は英語の付録）",
+      scoring: "41項目・10下位因子（促進志向19＝Pro-SC5＋Pro-CC4＋Pro-TC4＋Pro-EC3＋Pro-RC3、予防志向22＝Pre-EC5＋Pre-SC5＋Pre-TC4＋Pre-CC4＋Pre-RC4）。二次因子は促進志向（ProJC）と予防志向（PreJC）。得点は促進・予防の各下位尺度平均。両利き性は差（ProJC−PreJC）と積（ProJC×PreJC）で表す。既存のジョブ・クラフティング（job-crafting／JCS）とは合算しない。逆転項目なし。項目本文は転載しない。",
+      targetPopulation: ["就業者（中国。MBA/MPA・北京および河南の組織・国有企業従業員）"],
+      language: "中国語での実施。論文の項目表記は英語の付録",
       versionType: "original",
       parentScaleId: null,
       japaneseVersionStatus: "unconfirmed",
@@ -7727,25 +7802,34 @@ const ATLAS_DATA = {
       japaneseEvidence: [],
       validationStudies: [],
       usagePermission: "unknown",
-      usagePermissionNote: "論文は CC BY 4.0。尺度の利用許諾の明記はない。",
+      usagePermissionNote: "論文は CC BY 4.0（2026-05-01発行）。尺度自体の許諾条件の単独明記は未確認（LMWB-10 と同じ扱い）。",
       usageEvidence: [],
       psychometricEvidence: [
         {
-          label: "原典・10因子（EFA Sample 1.2 N=344 の α .68～.87、CFA Sample 1.3 N=461 の α .720～.869、Study 2 N=387 の α .628～.803・全体 .831）",
-          sample: "中国。Study 1 合計 1,424（自由記述 MBA/MPA 有効118、EFA Sample 1.2 N=344、CFA Sample 1.3 N=461）。Study 2 国有企業 N=387（時間差3時点）。再検査は24日。issued 2026-05-01。",
-          methods: "Ambidextrous Job Crafting（AJC）。原典の略称は AJC。アトラス側の表示略称は AJC-41（項目数を付記）。2志向×5領域＝10次元（促進19・予防22）。二次因子は促進志向・予防志向。5件法（1＝strongly disagree～5＝strongly agree）。現在または過去の仕事行動。逆転項目の記載なし。sourceUrl は DOI のみ。Crossref は著者 Yiming Dai、Wenjin Wang、Maria Tims、Xiaoyu Guan、Haibo Yu（5名）、題名、Frontiers in Psychology、17巻、article 1767375、issued 2026-05-01、license CC BY 4.0。共著者に既存 JCS（job-crafting-scale-tims）の開発者 Maria Tims が含まれる。Appendix A に項目がある。転載しない。",
-          result: "EFA（Sample 1.2, N=344）の10因子 α .68～.87。CFA（Sample 1.3, N=461）α .720（Pre-RC）～.869（Pro-SC）。Study 2（N=387）α .628（Pre-EC）～.803（Pro-SC）、全体 α .831。再検査（24日）r 促進 .543・予防 .502。Sample 1.3 の二次10因子モデル χ2/df 2.354、CFI .852、TLI .842、NFI .769、RMSEA .054。Study 2 では CFI .793、TLI .779、RMSEA .068。著者は acceptable と記載しているが、CFI/TLI は慣例的基準 .90 未満であることを事実として注記する。項目本文は転載しない。",
+          label: "原典・Study 1（項目生成・EFA・CFA。10一次因子→2二次因子）",
+          sample: "Sample 1.1：中国・就業中 MBA/MPA 学生 N=118（項目生成）。Sample 1.2：中国・北京および河南の11組織 N=344（EFA）。Sample 1.3：N=461（CFA）。",
+          methods: "Ambidextrous Job Crafting（AJC）。原典の略称は AJC。表示略称 AJC-41 は項目数を付記。2上位次元（促進志向19・予防志向22）×5下位次元（認知・感情・スキル・タスク・関係）＝10下位因子。5件法。逆転なし。sourceUrl は DOI のみ。Crossref は著者 Yiming Dai、Wenjin Wang、Maria Tims、Xiaoyu Guan、Haibo Yu、題名・Frontiers in Psychology 17巻・1767375・issued 2026-05-01・license CC BY 4.0。共著者に既存 JCS（job-crafting-scale-tims）の開発者 Maria Tims が含まれる。Appendix A に項目がある。転載しない。",
+          result: "EFA（Sample 1.2, N=344）は10因子で分散62.44%説明、因子別 α=.68〜.87。CFA（Sample 1.3, N=461）の10一次因子→2二次因子モデル（Model 7）は χ²(768)=1808.182, χ²/df=2.354, CFI=.852, TLI=.842, RMSEA=.054。因子別 α=.720（Pre-RC）〜.869（Pro-SC）。CFI/TLI は慣例的基準 .90 未満であることを事実として注記する（著者は acceptable と記載）。項目本文は転載しない。",
           url: "https://doi.org/10.3389/fpsyg.2026.1767375",
-          sourceLocator: "Frontiers in Psychology, 17, 1767375。DOI 10.3389/fpsyg.2026.1767375。issued 2026-05-01。CC BY 4.0。方法・結果、Appendix A。項目本文は転載しない",
-          verifiedAt: "2026-11-30",
+          sourceLocator: "Frontiers in Psychology, 17, 1767375。DOI 10.3389/fpsyg.2026.1767375。issued 2026-05-01。CC BY 4.0。Study 1・Appendix A。項目本文は転載しない",
+          verifiedAt: "2026-12-19",
+        },
+        {
+          label: "原典・Study 2（3時点ラグ。全体α=.831）",
+          sample: "中国・河南省の国有企業従業員 N=387（12日間隔の3時点ラグ調査）。",
+          methods: "CFA。信頼性。",
+          result: "CFA χ²(768)=2133.010, χ²/df=2.777, CFI=.793, TLI=.779, RMSEA=.068。全体 α=.831、因子別 α=.628（Pre-EC）〜.803（Pro-SC）。CFI/TLI は慣例的基準 .90 未満。項目本文は転載しない。",
+          url: "https://doi.org/10.3389/fpsyg.2026.1767375",
+          sourceLocator: "Frontiers in Psychology, 17, 1767375。Study 2。項目本文は転載しない",
+          verifiedAt: "2026-12-19",
         },
       ],
       applicationEvidence: [
         {
-          label: "Dai らの41項目（AJC-41）を、既存概念 job-crafting の候補尺度にする",
+          label: "Dai らの41項目（AJC-41）を、両利きジョブ・クラフティングの旗艦にする",
           itemCounts: [41],
           evidenceType: "scale-development",
-          summary: "既存概念 job-crafting に追加する。新概念は作らない。41項目・10次元（促進19・予防22）。5件法。中国標本で検証。既存 JCS とは得点化が異なり合算しない。開発論文は使用研究にしない。項目本文は転載しない。日本語版は未確認。選択ガイドは既存概念への尺度追加のため足さない。",
+          summary: "新概念 ambidextrous-job-crafting に紐づける（v0.148.0 では job-crafting 配下だったが、既存 JC と合算しない方針で移管）。41項目・10下位因子。5件法。逆転なし。開発論文は使用研究にしない。項目本文は転載しない。日本語版は未確認。",
           title: "Employee ambidextrous job crafting in organizations: theoretical model, scale development, and dual-path effects mechanisms",
           year: 2026,
           doi: "10.3389/fpsyg.2026.1767375",
@@ -7755,8 +7839,8 @@ const ATLAS_DATA = {
       usageStudies: [],
       itemPublicationStatus: "source-open",
       items: [],
-      verifiedAt: "2026-11-30",
-      notes: "Dai, Y., Wang, W., Tims, M., Guan, X., & Yu, H.（2026）。Employee ambidextrous job crafting in organizations: theoretical model, scale development, and dual-path effects mechanisms。Frontiers in Psychology, 17, 1767375。DOI 10.3389/fpsyg.2026.1767375。sourceUrl は https://doi.org/10.3389/fpsyg.2026.1767375 のみ。Crossref で著者 Yiming Dai、Wenjin Wang、Maria Tims、Xiaoyu Guan、Haibo Yu（5名）・題名・17巻・article 1767375・issued 2026-05-01・license CC BY 4.0 が一致。versionType は original。parentScaleId は空。既存概念 job-crafting（ジョブ・クラフティング）に追加する。新概念は作らない。原典の略称は AJC（ambidextrous job crafting）。アトラス側の表示略称は AJC-41（項目数を付記した旨）。日本語の説明では「両利きのジョブ・クラフティング（促進志向・予防志向）」と併記。41項目。2志向×5領域＝10次元：促進志向 Pro-SC 5、Pro-CC 4、Pro-TC 4、Pro-EC 3、Pro-RC 3（計19）／予防志向 Pre-EC 5、Pre-SC 5、Pre-TC 4、Pre-CC 4、Pre-RC 4（計22）。二次因子は促進志向・予防志向。5件法（1＝strongly disagree～5＝strongly agree）。現在または過去の仕事行動。逆転項目の記載なし。reverseItems は空。得点は促進・予防の各下位尺度平均。両利き性は差（ProJC−PreJC）と積（ProJC×PreJC）。既存 JCS とは得点化が異なる。合算しない。適合度は弱め：Sample 1.3 の二次10因子モデル CFI .852、TLI .842（慣例的基準 .90 未満）。著者は acceptable と記載。共著者に既存 JCS（job-crafting-scale-tims）の開発者 Maria Tims が含まれる。usagePermission は unknown。論文は CC BY 4.0 だが、尺度の利用許諾の明記はない。itemPublicationStatus は source-open。Appendix A に項目がある。転載しない。items は空。開発論文は使用研究に入れない。usageStudies は空。日本語は unconfirmed。recordStatus は verified-metadata。verifiedAt は 2026-11-30。選択ガイドは既存概念への尺度追加のため足さない（107のまま）。relatedConcepts／関係レコードは追加しない。",
+      verifiedAt: "2026-12-19",
+      notes: "Dai, Y., Wang, W., Tims, M., Guan, X., & Yu, H.（2026）。Employee ambidextrous job crafting in organizations: theoretical model, scale development, and dual-path effects mechanisms。Frontiers in Psychology, 17, 1767375。DOI 10.3389/fpsyg.2026.1767375。sourceUrl は https://doi.org/10.3389/fpsyg.2026.1767375 のみ。Crossref で著者5名・題名・17巻・1767375・issued 2026-05-01・license CC BY 4.0 が一致。versionType は original。parentScaleId は空。v0.148.0 で job-crafting 配下に登録していたが、v0.159.0 で新概念 ambidextrous-job-crafting（両利きジョブ・クラフティング）へ移管。既存 JC と合算しない。原典略称は AJC。表示略称 AJC-41。41項目・2上位×5下位＝10下位因子（Pro-SC5, Pro-CC4, Pro-TC4, Pro-EC3, Pro-RC3, Pre-EC5, Pre-SC5, Pre-TC4, Pre-CC4, Pre-RC4）。5件法。逆転なし。Study 1 EFA 分散62.44%、CFA Model 7 χ²(768)=1808.182 等。Study 2 全体α=.831。適合度は弱め（CFI/TLI が .90 未満）。usagePermission は unknown。itemPublicationStatus は source-open。items は空。usageStudies は空。日本語は unconfirmed。verifiedAt は 2026-12-19。relatedConcepts は存在する job-crafting、meaningful-work、burnout、turnover-intention、work-engagement。相手側への逆リンクは足していない。",
       recordStatus: "verified-metadata",
     },
     {
@@ -9780,10 +9864,26 @@ const ATLAS_DATA = {
       ],
       usageStudies: [
         { title: "Examining the Link Between Ethical Leadership and Employee Misconduct: The Mediating Role of Ethical Climate", authors: "Mayer, Kuenzi, & Greenbaum", year: 2010, context: "米国南東部の複数業種における部署単位の倫理的リーダーシップ、倫理的風土、従業員の不正行為。Journal of Business Ethics, 95(S1), 7–16。刊行は2010年9月、オンライン公開は2011年2月", sample: "300 work units（従業員1,525名と監督者。従業員回答が3名以上の部署と監督者調査を対応づけた最終標本）", itemCount: 10, responseFormat: "5件法（1＝強く不同意～5＝強く同意）", language: "English", adaptation: "部下が Brown et al.（2005）の10項目倫理的リーダーシップ尺度をフル使用。研究内の6項目短縮、本橋の和訳、商用のMLQ、Lidenらの倫理的行動次元ではない。Brown et al.（2005）の開発論文そのものではない。", result: "倫理的リーダーシップのα=.97（Table I、N=300）。SEMの測定モデルは倫理的リーダーシップ10指標、倫理的風土6指標、不正行為7指標の計23指標（RMSEA=.09、CFI=.97、SRMR=.06、df=227）。完全媒介モデルで倫理的リーダーシップから倫理的風土への標準化パスは.59。", doi: "10.1007/s10551-011-0794-0", url: "https://davemayer.me/wp-content/uploads/sites/11/2019/07/Mayer-Kuenzi-Greenbaum-JBE-2010.pdf" },
+        {
+          title: "Ethical leadership and nurses’ job performance: the mediating role of self-compassion",
+          authors: "Xingxing Liu, Fang He, Tian Tian, Fangli Guo, Jun Zhang, Yuexia Zhong",
+          year: 2025,
+          context: "中国・西安市の三次病院看護師における倫理的リーダーシップ、自己慈悲、職務遂行",
+          sample: "中国・西安市の三次病院4施設の看護師 N=968（2024年4〜5月調査）。開発者（Brown, Treviño, Harrison）は著者に含まれない。",
+          itemCount: 10,
+          responseFormat: "5件法（1＝never～5＝always。原版 ELS-10 の同意度表記とは異なる点を明記）",
+          language: "Chinese",
+          adaptation: "Brown, Treviño, & Harrison（2005）の ELS-10（10項目・単一次元）を使用。回答形式のアンカーは本文表記 1＝never〜5＝always であり、旗艦の同意度表記とは異なる。項目削除版ではない。検証研究ではない。旗艦の5件法同意・日本語・usagePermission は変えない。項目本文は転載しない。",
+          result: "この標本の α=.87。倫理的リーダーシップは自己慈悲（r=.631, p<.01）および職務遂行（r=.688, p<.01）と正の相関。自己慈悲が職務遂行への影響（総合 β=.680、直接 β=.499、間接 β=.181、媒介割合26.62%）を部分媒介。",
+          doi: "10.3389/fpubh.2024.1535065",
+          url: "https://doi.org/10.3389/fpubh.2024.1535065",
+          sourceLocator: "Frontiers in Public Health, 12, 1535065。DOI 10.3389/fpubh.2024.1535065。Crossref issued 2025-01-08。CC BY 4.0",
+          verifiedAt: "2026-12-19",
+        },
       ],
       itemPublicationStatus: "not-published", items: [],
-      verifiedAt: "2026-09-27",
-      notes: "Brown, Treviño, & Harrison（2005）のフル10項目。単一次元、5件法、対象は部下による直属上司評定。変革型リーダーシップのMLQ（Bass & Avolio。商用）およびその理想化影響とは別尺度。LidenらのSL-28／SL-7にある「Behaving ethically（倫理的行動）」次元とも別概念。後続研究で見られる研究内の6項目短縮は、本レコードのフル10項目ではない。本橋（2020）経営行動科学27の経営トップ6項目（Brown and Trevino 2006の質問文の和訳、6件法、α=.902）と、本橋（2021）経営行動科学28の上司評定8項目（同系統、6件法、α=.965／.937）、および本橋（2023）『人と組織がいきる倫理マネジメント』（白桃書房）はフル ELS-10 ではない。KalshovenらのELWやYuklらのEthical Leadership Questionnaireも別尺度。開発論文は使用研究に含めない。使用研究は Mayer, Kuenzi, & Greenbaum（2010）のフル10項目・5件法・α=.97のみ。日本語状況は未確認のまま。項目本文は転載許諾未確認のため収録しない。",
+      verifiedAt: "2026-12-19",
+      notes: "Brown, Treviño, & Harrison（2005）のフル10項目。単一次元、5件法、対象は部下による直属上司評定。変革型リーダーシップのMLQ（Bass & Avolio。商用）およびその理想化影響とは別尺度。LidenらのSL-28／SL-7にある「Behaving ethically（倫理的行動）」次元とも別概念。後続研究で見られる研究内の6項目短縮は、本レコードのフル10項目ではない。本橋（2020）経営行動科学27の経営トップ6項目（Brown and Trevino 2006の質問文の和訳、6件法、α=.902）と、本橋（2021）経営行動科学28の上司評定8項目（同系統、6件法、α=.965／.937）、および本橋（2023）『人と組織がいきる倫理マネジメント』（白桃書房）はフル ELS-10 ではない。KalshovenらのELWやYuklらのEthical Leadership Questionnaireも別尺度。開発論文は使用研究に含めない。使用研究は Mayer, Kuenzi, & Greenbaum（2010）のフル10項目・5件法・α=.97と、Liu, He, Tian, Guo, Zhang, & Zhong（2025）のフル10項目（DOI 10.3389/fpubh.2024.1535065。Frontiers in Public Health, 12, 1535065。Crossref issued 2025-01-08。CC BY 4.0。西安三次病院看護師 N=968、α=.87。アンカーは never〜always）。日本語状況は未確認のまま。項目本文は転載許諾未確認のため収録しない。",
       recordStatus: "verified-metadata",
     },
     {

@@ -1,8 +1,21 @@
 # Current state
 
-最終更新: 2026-12-18
+最終更新: 2026-12-19
 
 アプリと開発ツールのソースコードに [MIT License](../LICENSE) を適用した。尺度データと転載項目については [README のライセンス欄](../README.md#ライセンス) を参照。
+
+## v0.159.0 の追加（AJC-41 概念独立、ELS-10 使用研究、関係2件）
+
+- 180概念・233尺度・283使用研究・116選択ガイド・57関係。概念は179から180。尺度は233のまま（`dai-ajc-41` は v0.148.0 で `job-crafting` 配下に登録済みのため、本版では新概念へ移管のみ。件数は増やさない）。使用研究は282から283。選択ガイドは115から116（新概念に選択ガイド1件）。関係は55から57（+2）。`meta.version` は `0.159.0`。`meta.updated` は 2026-12-19。`meta.scope` は `180概念・233尺度`。開発論文は使用研究に入れない。機能用とデータ用で版を分けない。`app.js`、`items.js`、`index.html`、CSS、`relations.js`、`relation-model.js`、`question-match.js`、`verify-*.mjs` は変えていない。項目本文は載せていない（14尺度・160項目のまま）。
+- 概念 `ambidextrous-job-crafting`（両利きジョブ・クラフティング）を追加し、既存尺度 `dai-ajc-41`（AJC-41）をこの概念へ移管した。分野は「組織行動・人的資源」。定義は、促進志向と予防志向の2つのジョブ・クラフティング方略を組み合わせて仕事に働きかける行動方略。既存のジョブ・クラフティング（`job-crafting`）と合算しない。`relatedConcepts` は存在する `job-crafting`、`meaningful-work`、`burnout`、`turnover-intention`、`work-engagement`。相手側への逆リンクは足していない。関係レコードは新概念には追加していない。
+- AJC-41 は Dai、Wang、Tims、Guan、Yu（2026）。Frontiers in Psychology, 17, 1767375。DOI `10.3389/fpsyg.2026.1767375`。`sourceUrl` は DOI のみ。原典略称は AJC。表示略称は AJC-41。41項目・2上位次元（促進19・予防22）×5下位次元＝10下位因子。5件法。逆転なし。Study 1：EFA N=344 で分散62.44%、CFA N=461 の Model 7 で χ²(768)=1808.182, CFI=.852, TLI=.842, RMSEA=.054。Study 2：N=387、全体 α=.831。`usagePermission` は `unknown`（論文は CC BY 4.0 だが尺度許諾の単独明記は未確認）。`itemPublicationStatus` は `source-open`。項目本文は転載しない。`items` は空。`usageStudies` は空。`japaneseVersionStatus` は `unconfirmed`。`verifiedAt` は 2026-12-19。
+- ELS-10（`brown-els-10`）の使用研究は1件から2件。旗艦の10項目・5件法同意・日本語 unconfirmed・`usagePermission`（unknown）は変えていない。尺度の `verifiedAt` は 2026-12-19。
+- Liu、He、Tian、Guo、Zhang、Zhong（2025）。Frontiers in Public Health, 12, 1535065。DOI `10.3389/fpubh.2024.1535065`。`url` は DOI のみ。Crossref issued 2025-01-08・CC BY 4.0。西安市三次病院4施設の看護師 N=968。Brown ら（2005）の ELS-10。本文アンカーは 1＝never〜5＝always（原版の同意度表記と異なる点を明記）。この標本の α=.87。自己慈悲が職務遂行への影響を部分媒介。開発者は著者に含まれない。検証研究ではない。
+- 関係2件（`kind: "association"`・`level: "concept"`）：(1) `psychological-safety` → `employee-voice`（Frazier ら 2017。DOI `10.1111/peps.12183`。個人水準 k=8、N=4,758、r̄=.27、ρ̂=.31。scaleIds は `edmondson-team-psychological-safety-scale`）。(2) `perceived-usefulness` → `purchase-intention`（Tyrväinen & Karjaluoto 2022。DOI `10.1016/j.tele.2022.101839`。オンライン食料品 k=31、N=10,713、rc=.540。scaleIds は `davis-perceived-usefulness-scale`）。
+- `employee-voice` の `typicalAntecedents` に `psychological-safety` を追加。`psychological-safety` の `typicalOutcomes` に `employee-voice` を追加。`purchase-intention` の `typicalAntecedents` に `perceived-usefulness` を追加。`perceived-usefulness` の `typicalOutcomes` に `purchase-intention` を追加。
+- 日本語の未確認157・検証済み29・関連版14・使用例18は不変（AJC-41 は移管前から `unconfirmed`）。登録版そのものが3・4項目は32のまま。使用研究側の3・4項目は29のまま（追加は10項目。ELS-10 には既に10項目の旗艦がある）。
+- `verify-question-match.mjs` の向き付きカバレッジは **82→83**（何か176→177・なし3は不変。総概念179→180）。
+- HOLD：SFA-18（Li ら 2025 PLOS One、DOI `10.1371/journal.pone.0324989`。回答形式未記載のため見送り）。CETSCALE の Shava 2024（5項目短縮）は継続。確認は [2026-12-19ログ](dev/logs/2026-12-19-ajc-els-relations.md)。
 
 ## v0.158.0 の追加（WLIS-J、SL-7 使用研究、関係2件）
 
