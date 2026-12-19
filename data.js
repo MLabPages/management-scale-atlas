@@ -2,9 +2,9 @@
 // DOI、原典、項目数、下位次元は原著論文または公式資料で確認。
 const ATLAS_DATA = {
   meta: {
-    version: "0.158.0",
+    version: "0.159.0",
     status: "initial-real-data",
-    updated: "2026-12-18",
+    updated: "2026-12-19",
     scope: "179概念・233尺度",
   },
 
@@ -1047,6 +1047,42 @@ const ATLAS_DATA = {
         },
       ],
     },
+    {
+      id: "psychological-safety-employee-voice-meta",
+      conceptIds: ["psychological-safety", "employee-voice"],
+      kind: "association",
+      level: "concept",
+      scaleIds: ["edmondson-team-psychological-safety-scale"],
+      assembledAt: "2026-12-19",
+      summary: "Frazierら（2017、Personnel Psychology, 70(1), 113–165）のメタ分析（Table 1・個人水準）。心理的安全性と発言行動（voice）の統合相関はk=8、N=4,758で観測平均相関r̄=.27、信頼性補正後相関ρ̂=.31（95% CI [.26, .35]、標本誤差説明率44.01%）。",
+      caveat: "個人水準の相関中心の概念水準統合であり、特定尺度ペア間の因果効果ではない。同論文の集団水準メタ分析では発言行動の統合推定は報告されていない。",
+      sources: [
+        {
+          scaleId: "edmondson-team-psychological-safety-scale",
+          collection: "applicationEvidence",
+          sourceUrl: "https://doi.org/10.1111/peps.12183",
+          sourceLabel: "メタ分析：心理的安全性→発言行動",
+        },
+      ],
+    },
+    {
+      id: "perceived-usefulness-purchase-intention-meta",
+      conceptIds: ["perceived-usefulness", "purchase-intention"],
+      kind: "association",
+      level: "concept",
+      scaleIds: ["davis-perceived-usefulness-scale"],
+      assembledAt: "2026-12-19",
+      summary: "Tyrväinen & Karjaluoto（2022、Telematics and Informatics, 71, 101839）のオンライン食料品購買に関するメタ分析（ランダム効果・Table 5）。知覚有用性とオンライン食料品購買意向の標本重みづけ信頼性補正平均相関はk=31、N=10,713でrc=.540（p<.01、95% CI [.417, .643]、Q=1,196、I²=97.909%、FSN=7,877）。メタ分析SEM（Table 6）での直接パスはβ=.219（p=.001、95% CI [.174, .266]）。",
+      caveat: "オンライン食料品購買（online grocery shopping）文脈に限定された概念水準統合であり、一般の購買意向全体や特定尺度ペアの因果効果ではない。異質性が高い（I²=97.9%）。",
+      sources: [
+        {
+          scaleId: "davis-perceived-usefulness-scale",
+          collection: "applicationEvidence",
+          sourceUrl: "https://doi.org/10.1016/j.tele.2022.101839",
+          sourceLabel: "メタ分析：知覚有用性→購買意向",
+        },
+      ],
+    },
   ],
 
   concepts: [
@@ -1587,7 +1623,7 @@ const ATLAS_DATA = {
       definitionJa: "対人的なリスクを取っても安全であるという、チーム成員に共有された信念。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["organizational-justice", "work-engagement", "thriving-at-work"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["employee-voice"],
       decisionGuide: {
         question: "チームの心理的安全性を、どの尺度で測りますか？",
         choices: [
@@ -1630,7 +1666,7 @@ const ATLAS_DATA = {
       definitionJa: "特定の情報システムを使うことで、自分の仕事や課題の成果が高まると利用者が信じる程度。",
       domain: "技術受容・情報システム",
       relatedConcepts: ["perceived-ease-of-use", "social-influence", "facilitating-conditions"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-ease-of-use"], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-ease-of-use"], typicalOutcomes: ["purchase-intention"],
       references: ["10.2307/249008"],
       workplacePhrases: [
         "このシステムを使っても成果が上がらない",
@@ -1857,7 +1893,7 @@ const ATLAS_DATA = {
       definitionJa: "特定の製品・サービス・ブランドを将来購入しようとする、意識的な計画や可能性の自己評価。実際の購買行動とは区別する。",
       domain: "消費者意思決定",
       relatedConcepts: ["perceived-value", "consumer-involvement", "brand-loyalty"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-value", "consumer-involvement", "perceived-risk", "electronic-word-of-mouth", "service-quality"], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["perceived-value", "consumer-involvement", "perceived-risk", "electronic-word-of-mouth", "service-quality", "perceived-usefulness"], typicalOutcomes: [],
       references: ["10.1080/10641734.2004.10505164"],
       workplacePhrases: [
         "買う気になってくれない",
@@ -2393,7 +2429,7 @@ const ATLAS_DATA = {
       definitionJa: "公式の役割要件を超えて、単なる批判ではなく改善のために建設的な提案や異議を表明する、促進的（promotive）な役割外行動。Van Dyne & LePine（1998）は、同一論文の helping（援助的な役割外行動）および役割内行動とは別の構成概念として voice を測る。組織市民行動（OCB）そのものではない。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["organizational-citizenship-behavior"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["psychological-safety"], typicalOutcomes: [],
       references: ["10.2307/256902"],
       workplacePhrases: [
         "改善提案が出てこない",
@@ -7241,6 +7277,13 @@ const ATLAS_DATA = {
         { title: "The Relationship between Psychological Safety and Management Team Effectiveness: The Mediating Role of Behavioral Integration", authors: "Mogård, Rørstad, & Bang", year: 2023, context: "ノルウェーの経営チーム", sample: "160経営チームのリーダー1,150名", itemCount: 4, responseFormat: "7件法", language: "本文で明示確認できず（ノルウェー調査）", adaptation: "Edmondsonらを基礎にした5項目から、行動統合との交差負荷を示した1項目を除外。", result: "α=.90。心理的安全性とチーム有効性の関係を行動統合が媒介。", doi: "10.3390/ijerph20010406", url: "https://doi.org/10.3390/ijerph20010406" },
       ],
       applicationEvidence: [
+        {
+          label: "メタ分析：心理的安全性→発言行動", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Frazier, Fainshmidt, Klinger, Pezeshkan, & Vracheva（2017）。Personnel Psychology, 70(1), 113–165。Table 1・個人水準：心理的安全性と voice の統合相関 k=8、N=4,758、r̄=.27、ρ̂=.31（95% CI [.26, .35]、標本誤差説明率44.01%）。特定尺度ペアではない。",
+          title: "Psychological Safety: A Meta-Analytic Review and Extension", year: 2017,
+          doi: "10.1111/peps.12183", url: "https://doi.org/10.1111/peps.12183",
+          sourceLocator: "Personnel Psychology, 70(1), 113–165。Table 1（個人水準 voice）。DOI 10.1111/peps.12183", verifiedAt: "2026-12-19",
+        },
         { label: "後続研究で確認された4項目版", itemCounts: [4], evidenceType: "empirical-short-use", summary: "ICU多職種チームとノルウェーの経営チームで、文脈調整または項目削除後の4項目構成が使用されています。原版7項目と同一ではないため、採用時は内容範囲を確認してください。", title: "Four-item applications of team psychological safety", year: 2023, doi: "10.3390/ijerph20010406", url: "https://doi.org/10.3390/ijerph20010406" },
       ],
       psychometricEvidence: [
@@ -7248,7 +7291,7 @@ const ATLAS_DATA = {
         { label: "日本語版の検証", sample: "日本人労働者287名（1か月後236名）", methods: "内的整合性、ICC、確認的因子分析、関連尺度との相関", result: "α=.91／.88、ICC=.87で、許容可能な信頼性・妥当性を報告", url: "https://doi.org/10.2486/indhealth.2021-0130" },
       ],
       itemPublicationStatus: "not-published", items: [],
-      notes: "個人の性格特性ではなく、チーム内で対人的リスクを取る安全性の共有知覚を測る。",
+      notes: "個人の性格特性ではなく、チーム内で対人的リスクを取る安全性の共有知覚を測る。applicationEvidence に Frazier ら（2017）のメタ分析（DOI 10.1111/peps.12183）を追加。",
       recordStatus: "verified-metadata",
     },
     {
@@ -7390,6 +7433,13 @@ const ATLAS_DATA = {
         { label: "原著の尺度開発", sample: "4つの業務用アプリケーションを評価した利用者計152名", methods: "内容妥当性の予備検討、2研究での信頼性・構成概念妥当性検討", result: "知覚有用性6項目の信頼性・妥当性を支持", url: "https://doi.org/10.2307/249008" },
       ],
       applicationEvidence: [
+        {
+          label: "メタ分析：知覚有用性→購買意向", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Tyrväinen & Karjaluoto（2022）。Telematics and Informatics, 71, 101839。オンライン食料品購買のメタ分析（Table 5）：知覚有用性→購買意向 k=31、N=10,713、rc=.540（p<.01、95% CI [.417, .643]、Q=1,196、I²=97.909%、FSN=7,877）。MASEM（Table 6）直接パス β=.219（p=.001）。一般購買意向全体や Davis 6項目特定ペアではない。",
+          title: "Online grocery shopping before and during the COVID-19 pandemic: A meta-analytical review", year: 2022,
+          doi: "10.1016/j.tele.2022.101839", url: "https://doi.org/10.1016/j.tele.2022.101839",
+          sourceLocator: "Telematics and Informatics, 71, 101839。Table 5・Table 6。DOI 10.1016/j.tele.2022.101839", verifiedAt: "2026-12-19",
+        },
         { label: "原版と日本語の応用研究例", itemCounts: [6, 3], evidenceType: "usage-study", summary: "Davis原版は6項目。日本のモバイルアプリ研究ではTAMを援用し、関連する知覚利便性を3項目で測定しています。これは公式3項目版ではなく、研究文脈に合わせた応用版です。", title: "オムニチャネル・ショッパーによる知覚オムニチャネル統合度がモバイル・アプリケーション受容行動等に与える影響", year: 2022, doi: "10.7222/marketing.2022.015", url: "https://doi.org/10.7222/marketing.2022.015" },
       ],
       usageStudies: [
@@ -7397,8 +7447,8 @@ const ATLAS_DATA = {
         { title: "Exploring User Acceptance of Online Virtual Reality Exhibition Technologies: A Case Study of Liangzhu Museum", authors: "Liu et al.", year: 2024, context: "オンラインVR博物館", sample: "中国の一般利用者、有効回答314件", itemCount: 4, responseFormat: "5件法", language: "Chinese", adaptation: "Davisらを基礎に、博物館理解・訪問効率・展示情報・重要性へ文脈調整。", result: "α=.742、CR=.853、AVE=.659。", doi: "10.1371/journal.pone.0308267", url: "https://doi.org/10.1371/journal.pone.0308267" },
         { title: "オムニチャネル・ショッパーによる知覚オムニチャネル統合度がモバイル・アプリケーション受容行動等に与える影響", year: 2022, context: "日本のモバイルアプリ", sample: "日本のオムニチャネル・ショッパー（詳細は本文参照）", itemCount: 3, responseFormat: "本文参照", language: "Japanese", adaptation: "TAMを援用した知覚利便性3項目。Davisの公式短縮版ではなく文脈調整版。", doi: "10.7222/marketing.2022.015", url: "https://doi.org/10.7222/marketing.2022.015" },
       ],
-      itemPublicationStatus: "not-published", items: [], verifiedAt: "2026-07-13",
-      notes: "同じ原著の知覚容易性尺度と組み合わせてTAMの主要信念を測定する。",
+      itemPublicationStatus: "not-published", items: [], verifiedAt: "2026-12-19",
+      notes: "同じ原著の知覚容易性尺度と組み合わせてTAMの主要信念を測定する。applicationEvidence に Tyrväinen & Karjaluoto（2022）のメタ分析（DOI 10.1016/j.tele.2022.101839）を追加。",
       recordStatus: "verified-metadata",
     },
     {
@@ -9780,10 +9830,26 @@ const ATLAS_DATA = {
       ],
       usageStudies: [
         { title: "Examining the Link Between Ethical Leadership and Employee Misconduct: The Mediating Role of Ethical Climate", authors: "Mayer, Kuenzi, & Greenbaum", year: 2010, context: "米国南東部の複数業種における部署単位の倫理的リーダーシップ、倫理的風土、従業員の不正行為。Journal of Business Ethics, 95(S1), 7–16。刊行は2010年9月、オンライン公開は2011年2月", sample: "300 work units（従業員1,525名と監督者。従業員回答が3名以上の部署と監督者調査を対応づけた最終標本）", itemCount: 10, responseFormat: "5件法（1＝強く不同意～5＝強く同意）", language: "English", adaptation: "部下が Brown et al.（2005）の10項目倫理的リーダーシップ尺度をフル使用。研究内の6項目短縮、本橋の和訳、商用のMLQ、Lidenらの倫理的行動次元ではない。Brown et al.（2005）の開発論文そのものではない。", result: "倫理的リーダーシップのα=.97（Table I、N=300）。SEMの測定モデルは倫理的リーダーシップ10指標、倫理的風土6指標、不正行為7指標の計23指標（RMSEA=.09、CFI=.97、SRMR=.06、df=227）。完全媒介モデルで倫理的リーダーシップから倫理的風土への標準化パスは.59。", doi: "10.1007/s10551-011-0794-0", url: "https://davemayer.me/wp-content/uploads/sites/11/2019/07/Mayer-Kuenzi-Greenbaum-JBE-2010.pdf" },
+        {
+          title: "Ethical leadership and nurses’ job performance: the mediating role of self-compassion",
+          authors: "Xingxing Liu, Fang He, Tian Tian, Fangli Guo, Jun Zhang, Yuexia Zhong",
+          year: 2025,
+          context: "中国・西安市の三次病院看護師における倫理的リーダーシップ、自己慈悲、職務遂行",
+          sample: "中国・西安市の三次病院4施設の看護師 N=968（2024年4〜5月調査）。開発者（Brown, Treviño, Harrison）は著者に含まれない。",
+          itemCount: 10,
+          responseFormat: "5件法（1＝never～5＝always。原版 ELS-10 の同意度表記とは異なる点を明記）",
+          language: "Chinese",
+          adaptation: "Brown, Treviño, & Harrison（2005）の ELS-10（10項目・単一次元）を使用。回答形式のアンカーは本文表記 1＝never〜5＝always であり、旗艦の同意度表記とは異なる。項目削除版ではない。検証研究ではない。旗艦の5件法同意・日本語・usagePermission は変えない。項目本文は転載しない。",
+          result: "この標本の α=.87。倫理的リーダーシップは自己慈悲（r=.631, p<.01）および職務遂行（r=.688, p<.01）と正の相関。自己慈悲が職務遂行への影響（総合 β=.680、直接 β=.499、間接 β=.181、媒介割合26.62%）を部分媒介。",
+          doi: "10.3389/fpubh.2024.1535065",
+          url: "https://doi.org/10.3389/fpubh.2024.1535065",
+          sourceLocator: "Frontiers in Public Health, 12, 1535065。DOI 10.3389/fpubh.2024.1535065。Crossref issued 2025-01-08。CC BY 4.0",
+          verifiedAt: "2026-12-19",
+        },
       ],
       itemPublicationStatus: "not-published", items: [],
-      verifiedAt: "2026-09-27",
-      notes: "Brown, Treviño, & Harrison（2005）のフル10項目。単一次元、5件法、対象は部下による直属上司評定。変革型リーダーシップのMLQ（Bass & Avolio。商用）およびその理想化影響とは別尺度。LidenらのSL-28／SL-7にある「Behaving ethically（倫理的行動）」次元とも別概念。後続研究で見られる研究内の6項目短縮は、本レコードのフル10項目ではない。本橋（2020）経営行動科学27の経営トップ6項目（Brown and Trevino 2006の質問文の和訳、6件法、α=.902）と、本橋（2021）経営行動科学28の上司評定8項目（同系統、6件法、α=.965／.937）、および本橋（2023）『人と組織がいきる倫理マネジメント』（白桃書房）はフル ELS-10 ではない。KalshovenらのELWやYuklらのEthical Leadership Questionnaireも別尺度。開発論文は使用研究に含めない。使用研究は Mayer, Kuenzi, & Greenbaum（2010）のフル10項目・5件法・α=.97のみ。日本語状況は未確認のまま。項目本文は転載許諾未確認のため収録しない。",
+      verifiedAt: "2026-12-19",
+      notes: "Brown, Treviño, & Harrison（2005）のフル10項目。単一次元、5件法、対象は部下による直属上司評定。変革型リーダーシップのMLQ（Bass & Avolio。商用）およびその理想化影響とは別尺度。LidenらのSL-28／SL-7にある「Behaving ethically（倫理的行動）」次元とも別概念。後続研究で見られる研究内の6項目短縮は、本レコードのフル10項目ではない。本橋（2020）経営行動科学27の経営トップ6項目（Brown and Trevino 2006の質問文の和訳、6件法、α=.902）と、本橋（2021）経営行動科学28の上司評定8項目（同系統、6件法、α=.965／.937）、および本橋（2023）『人と組織がいきる倫理マネジメント』（白桃書房）はフル ELS-10 ではない。KalshovenらのELWやYuklらのEthical Leadership Questionnaireも別尺度。開発論文は使用研究に含めない。使用研究は Mayer, Kuenzi, & Greenbaum（2010）のフル10項目・5件法・α=.97と、Liu, He, Tian, Guo, Zhang, & Zhong（2025）のフル10項目（DOI 10.3389/fpubh.2024.1535065。Frontiers in Public Health, 12, 1535065。Crossref issued 2025-01-08。CC BY 4.0。西安三次病院看護師 N=968、α=.87。アンカーは never〜always）。日本語状況は未確認のまま。項目本文は転載許諾未確認のため収録しない。",
       recordStatus: "verified-metadata",
     },
     {
