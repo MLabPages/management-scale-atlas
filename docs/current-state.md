@@ -1,8 +1,21 @@
 # Current state
 
-最終更新: 2026-12-19
+最終更新: 2026-12-22
 
 アプリと開発ツールのソースコードに [MIT License](../LICENSE) を適用した。尺度データと転載項目については [README のライセンス欄](../README.md#ライセンス) を参照。
+
+## v0.160.0 の追加（WGS-10、Voice 使用研究、関係2件）
+
+- 180概念・234尺度・284使用研究・116選択ガイド・59関係。概念は179から180。尺度は233から234。使用研究は283から284。選択ガイドは115から116（新概念に選択ガイド1件）。関係は57から59（+2）。`meta.version` は `0.160.0`。`meta.updated` は 2026-12-22。`meta.scope` は `180概念・234尺度`。開発論文は使用研究に入れない。機能用とデータ用で版を分けない。`app.js`、`items.js`、`index.html`、CSS、`relations.js`、`relation-model.js`、`question-match.js`、`verify-*.mjs` は変えていない。項目本文は載せていない（14尺度・160項目のまま）。
+- 概念 `work-gratitude`（職場における感謝）と尺度 `wgs-10`（WGS-10）を追加した。分野は「組織行動・人的資源」。定義は職場文脈の多次元的な感謝（感謝の評価・他者への感謝・意図的な感謝の態度）。特性感謝・心理的資本・ワーク・エンゲイジメントとは合算しない。`relatedConcepts` は存在する `psychological-capital`、`work-engagement`、`job-satisfaction`、`organizational-citizenship-behavior`。相手側への逆リンクは足していない。関係レコードは新概念には追加していない。
+- WGS-10 は Youssef-Morgan、van Zyl、Ahrens（2022）。Frontiers in Psychology, 12, 795328。DOI `10.3389/fpsyg.2021.795328`。`sourceUrl` は DOI のみ。Crossref で著者3名・題名・12巻・795328・issued 2022-01-05・license CC BY 4.0 が一致。原典略称は WGS。表示略称は WGS-10。10項目・3次元（Grateful appraisal 3・Gratitude toward others 4・Intentional attitude of gratitude 3。2次因子モデルが最良適合）。7件法（1＝Strongly Disagree～7＝Strongly Agree）。Table 6（N=625）で全体 α=.82（ω=.82、ρ=.82、AVE=.68）、次元別 α=.88／.88／.88。`usagePermission` は `unknown`（論文は CC BY 4.0 だが尺度の商業利用・転載許諾の明示記載なし）。`itemPublicationStatus` は `source-open`。項目本文は転載しない。`items` は空。`usageStudies` は空。`japaneseVersionStatus` は `unconfirmed`。`verifiedAt` は 2026-12-22。
+- Van Dyne–LePine Voice Scale（`van-dyne-lepine-voice-6`）の使用研究は1件から2件。旗艦の6項目・7件法・日本語 unconfirmed・`usagePermission`（unknown）は変えていない。尺度の `verifiedAt` は 2026-12-22。
+- Bai & He（2025）。Frontiers in Psychology, 16, 1560554。DOI `10.3389/fpsyg.2025.1560554`。`url` は DOI のみ。Crossref issued 2025-05-23・CC BY 4.0。中国・大連の企業13社従業員 N=624（配布800→T1 720→T2有効624）。LePine & Van Dyne（1998）の1次元6項目（原版 Van Dyne & LePine 1998 AMJ と同一）を中国語訳。5件法（原版7件法とは異なる点を明記）。この標本の α=.925。共有リーダーシップの両面効果。開発者は著者に含まれない。検証研究ではない。
+- 関係2件（`kind: "association"`・`level: "concept"`）：(1) `authentic-leadership` → `work-engagement`（Decuypere & Schaufeli 2021。DOI `10.3390/ijerph18168592`。Table 2：k=21、N=7,656、r=.39、r_c=.43、ρ=.43。scaleIds は `walumbwa-alq-16`）。(2) `consumer-involvement` → `purchase-intention`（Ismagilova ら 2020。DOI `10.1007/s10796-019-09924-y`。Table 3：k=4、Avg(r)=.494。scaleIds は `personal-involvement-inventory-20`）。
+- `authentic-leadership` の `typicalOutcomes` に `work-engagement` を追加。`work-engagement` の `typicalAntecedents` に `authentic-leadership` を追加。`consumer-involvement` の `typicalOutcomes` と `purchase-intention` の `typicalAntecedents` は既に相手概念を含んでいたため重複追加なし。
+- 日本語の未確認は157から158（追加した WGS-10 が `unconfirmed`）。検証済み29・関連版14・使用例18は不変。登録版そのものが3・4項目は32のまま。使用研究側の3・4項目は29のまま（追加は6項目。Voice には既に6項目の旗艦がある）。
+- `verify-question-match.mjs` の向き付きカバレッジは **83→84**（何か176→177・なし3は不変。総概念179→180）。
+- HOLD：Shen & Shen 2025（DOI `10.3389/fpsyg.2025.1681910`）。Van Dyne & LePine 1998 尺度の使用項目数が本文未記載のため見送り。確認は [2026-12-22ログ](dev/logs/2026-12-22-wgs-voice-relations.md)。
 
 ## v0.159.0 の追加（ELS-10 使用研究、関係2件）
 
