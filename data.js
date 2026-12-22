@@ -2,10 +2,10 @@
 // DOI、原典、項目数、下位次元は原著論文または公式資料で確認。
 const ATLAS_DATA = {
   meta: {
-    version: "0.159.0",
+    version: "0.160.0",
     status: "initial-real-data",
-    updated: "2026-12-19",
-    scope: "179概念・233尺度",
+    updated: "2026-12-22",
+    scope: "180概念・234尺度",
   },
 
   // 既存記録と本文確認済みの追加根拠を整理。個々の確認日は出典のverifiedAtに記録。
@@ -1083,6 +1083,42 @@ const ATLAS_DATA = {
         },
       ],
     },
+    {
+      id: "authentic-leadership-work-engagement-meta",
+      conceptIds: ["authentic-leadership", "work-engagement"],
+      kind: "association",
+      level: "concept",
+      scaleIds: ["walumbwa-alq-16"],
+      assembledAt: "2026-12-22",
+      summary: "Decuypere & Schaufeli（2021、International Journal of Environmental Research and Public Health, 18(16), 8592）のリーダーシップ–エンゲイジメント・ネクサスに関するメタ分析（Table 2）。真正なリーダーシップとワーク・エンゲイジメントの関連はk=21研究、合計N=7,656で、bare-bones平均相関r=.39、信頼性補正済みr_c=.43、出版バイアス補正済みρ=.43（SE=.07、95% CI [.30, .55]、80% CR [.08, .77]、p<.0001、Q=603.91）。一次研究の76%が Walumbwa ら（2008）の ALQ を使用。",
+      caveat: "尺度混在の概念水準統合であり、ALQ-16とUWES等の特定尺度ペアの効果ではない。主に横断研究の統合であり因果としない。異質性が高い（Q=603.91）。",
+      sources: [
+        {
+          scaleId: "walumbwa-alq-16",
+          collection: "applicationEvidence",
+          sourceUrl: "https://doi.org/10.3390/ijerph18168592",
+          sourceLabel: "メタ分析：真正なリーダーシップ→ワーク・エンゲイジメント",
+        },
+      ],
+    },
+    {
+      id: "consumer-involvement-purchase-intention-meta",
+      conceptIds: ["consumer-involvement", "purchase-intention"],
+      kind: "association",
+      level: "concept",
+      scaleIds: ["personal-involvement-inventory-20"],
+      assembledAt: "2026-12-22",
+      summary: "Ismagilova, Slade, Rana, & Dwivedi（2020、Information Systems Frontiers, 22(5), 1203–1226）のeWOMと購買意向に関するメタ分析（Table 3）。eWOM文脈における消費者関与（Involvement）と購買意向（Intention to buy）の関連はk=4検定、累積平均相関Avg(r)=.494（p(ES)=.000、Z=6.387、95% CI [.359, .609]）。",
+      caveat: "eWOM研究文脈での尺度混在・概念水準統合であり、PII-20と特定購買意向尺度ペアの効果ではない。検定数がk=4と少数である。横断研究主体であり因果としない。",
+      sources: [
+        {
+          scaleId: "personal-involvement-inventory-20",
+          collection: "applicationEvidence",
+          sourceUrl: "https://doi.org/10.1007/s10796-019-09924-y",
+          sourceLabel: "メタ分析：消費者関与→購買意向",
+        },
+      ],
+    },
   ],
 
   concepts: [
@@ -1648,7 +1684,7 @@ const ATLAS_DATA = {
       definitionJa: "活力、熱意、没頭によって特徴づけられる、持続的で充実した仕事関連の心理状態。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["job-satisfaction", "psychological-safety", "organizational-commitment", "turnover-intention", "job-characteristics", "workaholism", "thriving-at-work"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: ["transformational-leadership", "leader-member-exchange"], typicalOutcomes: ["job-satisfaction", "organizational-commitment"],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: ["transformational-leadership", "leader-member-exchange", "authentic-leadership"], typicalOutcomes: ["job-satisfaction", "organizational-commitment"],
       references: ["10.1177/0013164405282471"],
       workplacePhrases: [
         "いきいき働いてほしい",
@@ -2521,7 +2557,7 @@ const ATLAS_DATA = {
       definitionJa: "自己認識、関係の透明性、内面化された道徳的視点、均衡のとれた情報処理から捉えるリーダーシップ。Walumbwa らの ALQ は高次の多次元尺度で、倫理的リーダーシップや変革型リーダーシップを超える増分妥当性が要旨で述べられる。",
       domain: "組織行動・人的資源",
       relatedConcepts: ["ethical-leadership", "transformational-leadership", "servant-leadership", "leader-member-exchange"],
-      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: ["work-engagement"],
       decisionGuide: {
         question: "真正性を、4次元の ALQ で測りますか？",
         choices: [
@@ -4850,6 +4886,31 @@ const ATLAS_DATA = {
       ],
     },
 {
+      id: "work-gratitude",
+      nameJa: "職場における感謝",
+      nameEn: "Work Gratitude",
+      definitionJa: "職場文脈における感謝の多次元的な心理状態・態度。仕事上の経験・資源・機会を感謝として評価する認知（grateful appraisal）、職場の他者への感謝（gratitude toward others）、感謝を意図的に保とうとする態度（intentional attitude of gratitude）を含む。一般的な特性感謝や、単発の感謝行動そのもの、心理的資本・ワーク・エンゲイジメントとは合算しない。",
+      domain: "組織行動・人的資源",
+      relatedConcepts: ["psychological-capital", "work-engagement", "job-satisfaction", "organizational-citizenship-behavior"],
+      parentConcepts: [], childConcepts: [], typicalAntecedents: [], typicalOutcomes: [],
+      decisionGuide: {
+        question: "測りたいのは、職場文脈の多次元的な感謝（評価・他者・意図的態度）ですか？",
+        choices: [
+          { label: "感謝の評価・他者への感謝・意図的態度の10項目で測る → Youssef-Morgan ら（2022）", scaleId: "wgs-10", recommendation: "WGS-10", reason: "Youssef-Morgan, van Zyl, & Ahrens（2022）の Work Gratitude Scale（WGS）。10項目・3次元（Grateful appraisal 3・Gratitude toward others 4・Intentional attitude of gratitude 3）。7件法。2次因子モデルが最良適合。一般的な特性感謝尺度や心理的資本・ワーク・エンゲイジメントとは合算しない。項目本文は掲載しない。" },
+        ],
+        caution: "開発標本は米国中規模学区の多様な職種の職員です。論文は CC BY 4.0 ですが、尺度の商業利用・転載許諾の明示記載はないため利用条件は unknown です。項目本文は掲載しません。日本語版は未確認です。関係レコードは新概念には追加しません。既存概念への逆リンクは足していません。",
+      },
+      references: ["10.3389/fpsyg.2021.795328"],
+      workplacePhrases: [
+        "職場で感謝が感じられない",
+        "仕事への感謝の気持ちを測りたい",
+        "同僚への感謝が薄い",
+        "感謝の態度を高めたい",
+        "ありがたいと思える働き方にしたい",
+        "職場の感謝文化を把握したい",
+      ],
+    },
+{
       "id": "memorable-tourism-experience",
       "nameJa": "記憶に残る観光体験",
       "nameEn": "Memorable Tourism Experience",
@@ -5211,6 +5272,18 @@ const ATLAS_DATA = {
       ],
       "applicationEvidence": [
         {
+          "label": "メタ分析：消費者関与→購買意向",
+          "itemCounts": [],
+          "evidenceType": "meta-analysis",
+          "summary": "Ismagilova, Slade, Rana, & Dwivedi（2020）。Information Systems Frontiers, 22(5), 1203–1226。Table 3：eWOM文脈の Involvement と Intention to buy は k=4、Avg(r)=.494（p(ES)=.000、Z=6.387、95% CI [.359, .609]）。特定尺度ペアではない。",
+          "title": "The Effect of Electronic Word of Mouth Communications on Intention to Buy: A Meta-Analysis",
+          "year": 2020,
+          "doi": "10.1007/s10796-019-09924-y",
+          "url": "https://doi.org/10.1007/s10796-019-09924-y",
+          "sourceLocator": "Information Systems Frontiers, 22(5), 1203–1226。Table 3。DOI 10.1007/s10796-019-09924-y。Crossref issued 2019-05-09。CC BY 4.0",
+          "verifiedAt": "2026-12-22"
+        },
+        {
           "label": "原版20項目と改訂10項目を区別する",
           "itemCounts": [
             20
@@ -5245,7 +5318,7 @@ const ATLAS_DATA = {
           "verifiedAt": "2026-10-02"
         }
       ],
-      "notes": "著者公式PDFの本文・Appendix Aを確認。意味微分の反転を省略しない。項目本文・項目番号対応表の転載は行わない。CIP、MPII-16、独自10項目削除版とは別。日本語根拠は旧RPII-10から版を訂正して移した。",
+      "notes": "著者公式PDFの本文・Appendix Aを確認。意味微分の反転を省略しない。項目本文・項目番号対応表の転載は行わない。CIP、MPII-16、独自10項目削除版とは別。日本語根拠は旧RPII-10から版を訂正して移した。applicationEvidence に Ismagilova ら（2020）のメタ分析（DOI 10.1007/s10796-019-09924-y）を追加。",
       "reverseItems": [],
       "validationStudies": [],
       "usagePermission": "unknown",
@@ -9882,10 +9955,26 @@ const ATLAS_DATA = {
       ],
       usageStudies: [
         { title: "The Role of Transformational Leadership in the Relationship between Proactive Personality and Employee Voice", authors: "Kalenychenko, Mozalov, Petukhova, & Yevchenko", year: 2023, context: "公共部門従業員のプロアクティブ・パーソナリティ、変革型リーダーシップ、発言行動。International Journal of Organizational Leadership, 12(Second Special Issue), 18–28", sample: "公共部門従業員のオンライン調査。回収410、無効除外後の有効356名（男性263名、平均年齢39.83歳）", itemCount: 6, responseFormat: "5件法（1＝almost never～5＝almost always）。原版7件法からの適応", language: "調査言語は論文から明確でない（方法節の例示は英語の自己評定文言）", adaptation: "Van Dyne & LePine（1998）の Voice 6項目を自己評定文言（I）に適応。原典の同僚／上司評定主語からの変更。Helping 7項目、Liangらの促進的／抑制的発言、Farhらの発言尺度、Williams–AndersonのOCBI/OCBOは使用していない。LePine & Van Dyne（1998）Journal of Applied Psychology の引用研究ではない。開発論文そのものではない。", result: "方法節で six-item / Van Dyne and LePine (1998) を明示。本文の Cronbach α=.84。Table 1 の対角（Voice of Employees）は .74 で、本文と不一致。3因子測定モデル（プロアクティブ・パーソナリティ、発言、変革型リーダーシップ）は CFI=.90、RMSEA=.05。プロアクティブ・パーソナリティと発言の相関は r=.49。", doi: "10.33844/ijol.2023.60355", url: "https://doi.org/10.33844/ijol.2023.60355" },
+        {
+          title: "The “double-edged sword” effect of shared leadership on employee voice behavior",
+          authors: "Yina Bai & Haoran He",
+          year: 2025,
+          context: "共有リーダーシップが従業員の発言行動に及ぼす両面効果（エンパワーメント経路と負担経路）。Frontiers in Psychology, 16, 1560554",
+          sample: "中国・大連の企業13社（国有企業・欧米多国籍企業等）の従業員。配布800→T1 720→T2有効624（1か月間隔の2時点調査）。開発者（Van Dyne, LePine）は著者に含まれない。",
+          itemCount: 6,
+          responseFormat: "5件法（1＝strongly disagree～5＝strongly agree。原版 Van Dyne & LePine 1998 の7件法とは異なる点を明記）",
+          language: "Chinese",
+          adaptation: "LePine & Van Dyne（1998, J. Appl. Psychol. 83, 853–868）の1次元6項目発言行動尺度を中国語訳で実施。原版 Van Dyne & LePine（1998, AMJ）と同一の6項目尺度。項目削除版ではない。検証研究ではない。旗艦の6項目・7件法・日本語・usagePermission は変えない。項目本文は転載しない。",
+          result: "この標本の Cronbach's α=.925。共有リーダーシップが従業員の発言行動に及ぼす両面効果（エンパワーメント経路と負担経路）を検証。",
+          doi: "10.3389/fpsyg.2025.1560554",
+          url: "https://doi.org/10.3389/fpsyg.2025.1560554",
+          sourceLocator: "Frontiers in Psychology, 16, 1560554。DOI 10.3389/fpsyg.2025.1560554。Crossref issued 2025-05-23。CC BY 4.0",
+          verifiedAt: "2026-12-22",
+        },
       ],
       itemPublicationStatus: "not-published", items: [],
-      verifiedAt: "2026-09-28",
-      notes: "Van Dyne & LePine（1998）の voice 6項目。DOI は 10.2307/256902。Crossref は 10.5465/256902 を別名として返す。同一論文の Helping は7項目であり、本レコードには含めない。開発論文は使用研究に含めない。Liang, Farh, & Farh の促進的／抑制的発言、Farhらの発言尺度、Williams–AndersonのOCBI/OCBOとは別尺度。組織市民行動の下位尺度としても扱わない。αの範囲は原典を引用する尺度解説に依る。使用研究は Kalenychenko, Mozalov, Petukhova, & Yevchenko（2023）のフル6項目のみ。自己評定への主語適応と、原版7件法から5件法（almost never～almost always）への変更がある。本文α=.84と Table 1 対角 .74 は不一致のため両方を残す。項目本文は転載許諾未確認のため収録しない。",
+      verifiedAt: "2026-12-22",
+      notes: "Van Dyne & LePine（1998）の voice 6項目。DOI は 10.2307/256902。Crossref は 10.5465/256902 を別名として返す。同一論文の Helping は7項目であり、本レコードには含めない。開発論文は使用研究に含めない。Liang, Farh, & Farh の促進的／抑制的発言、Farhらの発言尺度、Williams–AndersonのOCBI/OCBOとは別尺度。組織市民行動の下位尺度としても扱わない。αの範囲は原典を引用する尺度解説に依る。使用研究は Kalenychenko, Mozalov, Petukhova, & Yevchenko（2023）のフル6項目と、Bai & He（2025）のフル6項目（DOI 10.3389/fpsyg.2025.1560554。Frontiers in Psychology, 16, 1560554。Crossref issued 2025-05-23。CC BY 4.0。中国・大連13社従業員 N=624、α=.925。5件法同意。原版7件法とは異なる）。項目本文は転載許諾未確認のため収録しない。",
       recordStatus: "verified-metadata",
     },
     {
@@ -10745,12 +10834,19 @@ const ATLAS_DATA = {
         { label: "Mind Garden が示す16項目と許諾の分離", sample: "製品ページ。マニュアル標本は未開封", methods: "配布条件の確認", result: "Length は16項目。尺度名は Self Awareness、Transparency、Ethical/Moral、Balanced Processing。非商用の研究は Research Permission、実施ライセンスは License to Administer と分かれる。項目本文は転載しない。", url: "https://www.mindgarden.com/69-authentic-leadership-questionnaire" },
       ],
       applicationEvidence: [
+        {
+          label: "メタ分析：真正なリーダーシップ→ワーク・エンゲイジメント", itemCounts: [], evidenceType: "meta-analysis",
+          summary: "Decuypere & Schaufeli（2021）。International Journal of Environmental Research and Public Health, 18(16), 8592。Table 2：真正なリーダーシップとワーク・エンゲイジメント k=21、N=7,656、bare-bones r=.39、信頼性補正 r_c=.43、出版バイアス補正 ρ=.43（SE=.07、95% CI [.30, .55]、80% CR [.08, .77]、p<.0001、Q=603.91）。一次研究の76%が Walumbwa ら（2008）の ALQ を使用。特定尺度ペアではない。",
+          title: "Exploring the Leadership–Engagement Nexus: A Moderated Meta-Analysis and Review of Explaining Mechanisms", year: 2021,
+          doi: "10.3390/ijerph18168592", url: "https://doi.org/10.3390/ijerph18168592",
+          sourceLocator: "International Journal of Environmental Research and Public Health, 18(16), 8592。Table 2。DOI 10.3390/ijerph18168592。Crossref issued 2021-08-14。CC BY 4.0", verifiedAt: "2026-12-22",
+        },
         { label: "商用の16項目・4次元を旗艦にする", itemCounts: [16], evidenceType: "scale-development", summary: "倫理的リーダーシップの ELS-10、MLQ の変革型、サーバント・リーダーシップの倫理的行動とは別。次元配分の二次例は確定内訳にしない。ライセンスなしの項目転載は不可。", title: "Authentic Leadership: Development and Validation of a Theory-Based Measure", year: 2008, doi: "10.1177/0149206307308913", url: "https://doi.org/10.1177/0149206307308913" },
       ],
       usageStudies: [],
       itemPublicationStatus: "not-published", items: [],
       verifiedAt: "2026-09-30",
-      notes: "Walumbwa, Avolio, Gardner, Wernsing, & Peterson（2008）。Journal of Management, 34(1), 89–126。DOI 10.1177/0149206307308913。オンライン公開は2007-10-26、印刷は2008年2月。16項目・4次元は Mind Garden（https://www.mindgarden.com/69-authentic-leadership-questionnaire）の Length と尺度名で確認。研究許可と License to Administer は分離。usagePermission は commercial。ライセンスなしの項目転載は不可。項目本文は収録しない。二次ソースの配分例（4/5/4/3）は確定しない。ELS-10 と MLQ とは別。開発論文は使用研究に含めない。使用研究は空。日本語は翻訳一覧にあるが品質未保証のため unconfirmed。",
+      notes: "Walumbwa, Avolio, Gardner, Wernsing, & Peterson（2008）。Journal of Management, 34(1), 89–126。DOI 10.1177/0149206307308913。オンライン公開は2007-10-26、印刷は2008年2月。16項目・4次元は Mind Garden（https://www.mindgarden.com/69-authentic-leadership-questionnaire）の Length と尺度名で確認。研究許可と License to Administer は分離。usagePermission は commercial。ライセンスなしの項目転載は不可。項目本文は収録しない。二次ソースの配分例（4/5/4/3）は確定しない。ELS-10 と MLQ とは別。開発論文は使用研究に含めない。使用研究は空。日本語は翻訳一覧にあるが品質未保証のため unconfirmed。applicationEvidence に Decuypere & Schaufeli（2021）のメタ分析（DOI 10.3390/ijerph18168592）を追加。",
       recordStatus: "verified-metadata",
     },
     {
@@ -17666,6 +17762,67 @@ const ATLAS_DATA = {
       items: [],
       verifiedAt: "2026-12-18",
       notes: "Uchiyama, A., Takagi, G., Wakashima, K., Sunaga, N., Hoshino, T., Nonaka, K., & Kumar, S.（2026）。Development of the Japanese version of the work-life integration scale: Focusing on the work environment in Japan。PLOS One, 21(9), e0356695。DOI 10.1371/journal.pone.0356695。sourceUrl は https://doi.org/10.1371/journal.pone.0356695 のみ。Crossref で著者7名・題名・21巻9号・e0356695・issued 2026-09-11・license CC BY 4.0 が一致。原典略称は WLIS-J。表示略称 WLIS-J。versionType は translated。parentScaleId は空（原版 Kumar & Sarkar 2021、IJICBM 22(4) 461、DOI 10.1504/ijicbm.2021.114980 は未登録）。新概念 work-life-integration（ワーク・ライフ・インテグレーション）に追加。分野は組織行動・人的資源。17項目・3因子（IWF 8・WFS 6・WFE 3）。7件法（1＝not at all applicable～7＝most applicable）。逆転なし。EFA N=704 で KMO=0.91、累積説明率55.616%。CFA は同一標本で原版4因子不適合・3因子適合。全体α=.85、次元別 .88／.89／.80。再検査 n=283 で ICC .749／.730／.597。usagePermission は open（論文および S1／S2 Appendix が CC BY 4.0 と本文に明記）。itemPublicationStatus は source-open。項目本文は転載しない。items は空。開発論文は使用研究に入れない。usageStudies は空。日本語は validated。recordStatus は verified-metadata。verifiedAt は 2026-12-18。関係レコードは新概念には追加しない。relatedConcepts は存在する work-family-conflict、job-satisfaction、burnout、work-engagement。相手側への逆リンクは足していない。",
+      recordStatus: "verified-metadata",
+    },
+    {
+      id: "wgs-10",
+      name: "Work Gratitude Scale (WGS)（職場における感謝）",
+      abbreviation: "WGS-10",
+      conceptId: "work-gratitude",
+      authors: ["Carolyn M. Youssef-Morgan", "Llewellyn E. van Zyl", "Barbara L. Ahrens"],
+      year: 2022,
+      sourceTitle: "The Work Gratitude Scale: Development and Evaluation of a Multidimensional Measure",
+      journal: "Frontiers in Psychology, 12, 795328",
+      doi: "10.3389/fpsyg.2021.795328",
+      sourceUrl: "https://doi.org/10.3389/fpsyg.2021.795328",
+      itemCount: 10,
+      dimensions: [
+        "Grateful appraisal（感謝の評価・3項目）",
+        "Gratitude toward others（他者への感謝・4項目）",
+        "Intentional attitude of gratitude（意図的な感謝の態度・3項目）",
+      ],
+      responseFormat: "7件法リッカート（1＝Strongly Disagree～7＝Strongly Agree）",
+      reverseItems: [],
+      scoring: "10項目・3次元（2次因子モデルが最良適合）。一般的な特性感謝尺度・心理的資本・ワーク・エンゲイジメントとは合算しない。項目本文は転載しない。",
+      targetPopulation: ["米国中規模学区の多様な職種の職員（開発・評価標本 N=625）"],
+      language: "English",
+      versionType: "original",
+      parentScaleId: null,
+      japaneseVersionStatus: "unconfirmed",
+      japaneseStatusNote: "日本語は未確認。査読済みの日本語版は確認していない。",
+      japaneseEvidence: [],
+      validationStudies: [],
+      usagePermission: "unknown",
+      usagePermissionNote: "論文は CC BY 4.0。尺度の商業利用・転載許諾の明示記載はない。",
+      usageEvidence: [],
+      psychometricEvidence: [
+        {
+          label: "原典・2次因子モデルの信頼性（Table 6。N=625）",
+          sample: "米国中規模学区の多様な職種の職員 N=625",
+          methods: "3次元・2次因子モデル。7件法。sourceUrl は DOI のみ。Crossref は著者 Carolyn M. Youssef-Morgan、Llewellyn E. van Zyl、Barbara L. Ahrens、題名・Frontiers in Psychology 12巻・795328・issued 2022-01-05・license CC BY 4.0。項目本文は転載しない。",
+          result: "全体（Work gratitude）α=.82（ω=.82、ρ=.82、AVE=.68）。Grateful appraisal α=.88（ω=.89、ρ=.89、AVE=.73）。Gratitude toward others α=.88（ω=.88、ρ=.89、AVE=.67）。Intentional attitude of gratitude α=.88（ω=.88、ρ=.88、AVE=.72）。項目本文は転載しない。",
+          url: "https://doi.org/10.3389/fpsyg.2021.795328",
+          sourceLocator: "Frontiers in Psychology, 12, 795328。DOI 10.3389/fpsyg.2021.795328。issued 2022-01-05。CC BY 4.0。Table 6。項目本文は転載しない",
+          verifiedAt: "2026-12-22",
+        },
+      ],
+      applicationEvidence: [
+        {
+          label: "Youssef-Morgan らの10項目（WGS）を、職場における感謝の旗艦にする",
+          itemCounts: [10],
+          evidenceType: "scale-development",
+          summary: "新概念 work-gratitude に追加する。10項目・3次元。7件法。2次因子モデルが最良適合。旗艦の信頼性は Table 6（N=625）。開発論文は使用研究にしない。項目本文は転載しない。日本語版は未確認。",
+          title: "The Work Gratitude Scale: Development and Evaluation of a Multidimensional Measure",
+          year: 2022,
+          doi: "10.3389/fpsyg.2021.795328",
+          url: "https://doi.org/10.3389/fpsyg.2021.795328",
+        },
+      ],
+      usageStudies: [],
+      itemPublicationStatus: "source-open",
+      items: [],
+      verifiedAt: "2026-12-22",
+      notes: "Youssef-Morgan, C. M., van Zyl, L. E., & Ahrens, B. L.（2022）。The Work Gratitude Scale: Development and Evaluation of a Multidimensional Measure。Frontiers in Psychology, 12, 795328。DOI 10.3389/fpsyg.2021.795328。sourceUrl は https://doi.org/10.3389/fpsyg.2021.795328 のみ。Crossref で著者3名・題名・12巻・795328・issued 2022-01-05・license CC BY 4.0 が一致。原典略称は WGS。表示略称 WGS-10 は項目数を付記。versionType は original。parentScaleId は空。新概念 work-gratitude（職場における感謝）に追加。分野は組織行動・人的資源。10項目・3次元（Grateful appraisal 3・Gratitude toward others 4・Intentional attitude of gratitude 3）。7件法。2次因子モデルが最良適合。Table 6（N=625）の信頼性は全体 α=.82、次元別 .88／.88／.88。usagePermission は unknown。論文は CC BY 4.0 だが尺度の商業利用・転載許諾の明示記載はない。itemPublicationStatus は source-open。項目本文は転載しない。items は空。開発論文は使用研究に入れない。usageStudies は空。日本語は unconfirmed。recordStatus は verified-metadata。verifiedAt は 2026-12-22。関係レコードは新概念には追加しない。relatedConcepts は存在する psychological-capital、work-engagement、job-satisfaction、organizational-citizenship-behavior。相手側への逆リンクは足していない。",
       recordStatus: "verified-metadata",
     },
   ],
