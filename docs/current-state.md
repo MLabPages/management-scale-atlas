@@ -1,8 +1,21 @@
 # Current state
 
-最終更新: 2026-12-22
+最終更新: 2026-12-23
 
 アプリと開発ツールのソースコードに [MIT License](../LICENSE) を適用した。尺度データと転載項目については [README のライセンス欄](../README.md#ライセンス) を参照。
+
+## v0.161.0 の追加（NSPS-44、ALQ-16 使用研究、関係2件）
+
+- 181概念・235尺度・285使用研究・117選択ガイド・61関係。概念は180から181。尺度は234から235。使用研究は284から285。選択ガイドは116から117（新概念に選択ガイド1件）。関係は59から61（+2）。`meta.version` は `0.161.0`。`meta.updated` は 2026-12-23。`meta.scope` は `181概念・235尺度`。開発論文は使用研究に入れない。機能用とデータ用で版を分けない。`app.js`、`items.js`、`index.html`、CSS、`relations.js`、`relation-model.js`、`question-match.js`、`verify-*.mjs` は変えていない。項目本文は載せていない（14尺度・160項目のまま）。
+- 概念 `nursing-staff-presenteeism`（看護職員のプレゼンティーズム）と尺度 `nsps-44`（NSPS-44）を追加した。分野は「組織行動・人的資源」。定義は看護職員が身体的・精神的な不調や誘因を抱えながら出勤し、職務遂行に影響が生じている状態・程度。欠勤やバーンアウトとは合算しない。`relatedConcepts` は存在する `burnout`、`work-engagement`、`job-satisfaction`、`turnover-intention`。相手側への逆リンクは足していない。関係レコードは新概念には追加していない。
+- NSPS-44 は Hung、Ming、Chang、Wang、Jeng（2024）。PLOS ONE, 19(4), e0301787。DOI `10.1371/journal.pone.0301787`。`sourceUrl` は DOI のみ。Crossref で著者5名・題名・19巻4号・e0301787・issued 2024-04-16・license CC BY 4.0 が一致。原典略称は NSPS。表示略称は NSPS-44。44項目・3次元（Physical or mental discomfort 18・Work performance 15・Predisposing factors 11）。5件法（1＝never～5＝always）。台湾3病院の常勤看護師 合計 N=500（EFA N=200、CFA N=300）。EFA 累積説明分散 63.14%。全体 α=.953、次元別 .966／.936／.886。再検査 Spearman r=.85（N=30）。CFA：χ²/df=4.12、RMSEA=.076、SRMR=.071、GFI=.859、AGFI=.864、CFI・TLI・NFI > .90。`usagePermission` は `unknown`（論文は CC BY 4.0 だが尺度の商業利用・転載許諾の明示記載なし）。`itemPublicationStatus` は `source-open`。項目本文は転載しない。`items` は空。`usageStudies` は空。`japaneseVersionStatus` は `unconfirmed`。`verifiedAt` は 2026-12-23。
+- ALQ-16（`walumbwa-alq-16`）の使用研究は0件から1件。旗艦の16項目・通例5件法頻度0–4・日本語 unconfirmed・`usagePermission`（commercial）は変えていない。尺度の `verifiedAt` は 2026-12-23。
+- Liu、Oubibi、Xu、Li（2025）。Frontiers in Psychology, 16, 1581513。DOI `10.3389/fpsyg.2025.1581513`。`url` は DOI のみ。Crossref issued 2025-09-04・CC BY 4.0。中国企業従業員（北京・深圳中心）有効 N=378。Walumbwa ら（2008）の16項目・4次元の中国語版。5件法（1＝very inconsistent～5＝very consistent。旗艦の0–4頻度とは異なる点を明記）。この標本の全体 α=.849、次元別 .848／.879／.853／.801（Table 3）。開発者は著者に含まれない。検証研究ではない。
+- 関係2件（`kind: "association"`・`level: "concept"`）：(1) `humble-leadership` → `employee-voice`（Luo ら 2022。DOI `10.3389/fpsyg.2022.980322`。Table 4：k=13、N=4,050、r=.31、ρ=.34。scaleIds は `owens-expressed-humility-9`）。(2) `perceived-ease-of-use` → `purchase-intention`（Ismagilova ら 2020。DOI `10.1007/s10796-019-09924-y`。Table 3：k=6、Avg(r)=.341。scaleIds は `davis-perceived-ease-of-use-scale`）。
+- `humble-leadership` の `typicalOutcomes` に `employee-voice` を追加。`employee-voice` の `typicalAntecedents` に `humble-leadership` を追加。`perceived-ease-of-use` の `typicalOutcomes` に `purchase-intention` を追加。`purchase-intention` の `typicalAntecedents` に `perceived-ease-of-use` を追加。
+- 日本語の未確認は158から159（追加した NSPS-44 が `unconfirmed`）。検証済み29・関連版14・使用例18は不変。登録版そのものが3・4項目は32のまま。使用研究側の3・4項目は29のまま（追加は16項目。ALQ-16 には既に16項目の旗艦がある）。
+- `verify-question-match.mjs` の向き付きカバレッジは **84→85**（何か177→178・なし3は不変。総概念180→181）。
+- HOLD：v0.160.0 の Shen & Shen 2025（DOI `10.3389/fpsyg.2025.1681910`）は継続。確認は [2026-12-23ログ](dev/logs/2026-12-23-nsps-alq-relations.md)。
 
 ## v0.160.0 の追加（WGS-10、Voice 使用研究、関係2件）
 
