@@ -1,8 +1,21 @@
 # Current state
 
-最終更新: 2026-12-23
+最終更新: 2026-12-24
 
 アプリと開発ツールのソースコードに [MIT License](../LICENSE) を適用した。尺度データと転載項目については [README のライセンス欄](../README.md#ライセンス) を参照。
+
+## v0.162.0 の追加（EWCS-20、PCQ-24 使用研究、関係2件）
+
+- 182概念・236尺度・286使用研究・118選択ガイド・63関係。概念は181から182。尺度は235から236。使用研究は285から286。選択ガイドは117から118（新概念に選択ガイド1件）。関係は61から63（+2）。`meta.version` は `0.162.0`。`meta.updated` は 2026-12-24。`meta.scope` は `182概念・236尺度`。開発論文は使用研究に入れない。機能用とデータ用で版を分けない。`app.js`、`items.js`、`index.html`、CSS、`relations.js`、`relation-model.js`、`question-match.js`、`verify-*.mjs` は変えていない。項目本文は載せていない（14尺度・160項目のまま）。
+- 概念 `workplace-cyberloafing`（職場におけるサイバーローフィング）と尺度 `nurtjahjanti-ewcs-20`（EWCS-20）を追加した。分野は「組織行動・人的資源」。定義は勤務時間中の業務と無関係な私的インターネット／デジタル機器利用。反生産的行動・離脱と気分転換・資源回復の両側面が議論される。`relatedConcepts` は存在する `job-satisfaction`、`work-engagement`、`burnout`、`psychological-capital`。相手側への逆リンクは足していない。関係レコードは新概念には追加していない。
+- EWCS-20 は Nurtjahjanti、Hidayat、Indrayanti（2024）。Heliyon, 10(20), e39376。DOI `10.1016/j.heliyon.2024.e39376`。`sourceUrl` は DOI のみ（フルテキスト PMC11530923）。Crossref で著者3名・題名・10巻20号・e39376・issued 2024-10・license CC BY 4.0 が一致。原典略称は EWCS。表示略称は EWCS-20。20項目・4次元（Entertainment 10・Interaction 5・Transaction 3・Recreation 2）。5件法（1＝Never～5＝Always）。インドネシア・スマランの国立大学7校事務職員 合計 N=726（EFA N=300、CFA N=426）。EFA 全体 α=.935（KMO=.931、累積説明分散 66.90%）。次元別 α=.975／.950／.927／.918、AVE=.801／.792／.818／.849。4因子 CFA：χ²=611.538、RMSEA=.079、CFI=.961、TLI=.955、SRMR=.025。`usagePermission` は `unknown`（論文は CC BY 4.0 だが尺度の商用利用・転載許諾の個別記載なし）。`itemPublicationStatus` は `source-open`。項目本文は転載しない。`items` は空。`usageStudies` は空。`japaneseVersionStatus` は `unconfirmed`。`verifiedAt` は 2026-12-24。
+- PCQ-24（`luthans-pcq-24`）の使用研究は1件から2件。旗艦の24項目・6件法・日本語 unconfirmed・`usagePermission`（commercial）は変えていない。尺度の `verifiedAt` は 2026-12-24。
+- Zhu（2026）。Frontiers in Psychology, 17, 1956847。DOI `10.3389/fpsyg.2026.1956847`。`url` は DOI、`fullTextUrl` は PMC13683004。Crossref issued 2026-10-07・CC BY 4.0。中国・長江デルタ（合肥・上海・蘇州）の観光企業フロントライン従業員 有効 N=200（配布240・83.3%）。Luthans ら（2007）の24項目・4次元。5件法（原版6件法とは異なる点を明記）。観光文脈の軽微な表現調整。次元別 α=.823／.866／.779／.803、CR .790〜.868、AVE .397〜.524。同論文のサーバント・リーダーシップは Liden ら（2008）から6項目改変のため SL-28 使用研究には登録しない。開発者は著者に含まれない。検証研究ではない。
+- 関係2件（`kind: "association"`・`level: "concept"`）：(1) `workplace-ostracism` → `job-satisfaction`（Li ら 2021。DOI `10.3389/fpsyg.2021.641302`。Table 2：k=12、N=2,363、r̄=−0.333、ρ=−0.377。scaleIds は `ferris-wos-10`、`job-satisfaction-survey`）。(2) `customer-satisfaction` → `brand-loyalty`（Wang & Li 2023。DOI `10.1371/journal.pone.0283963`。Table 2：M=140、r=0.636。scaleIds は `acsi-customer-satisfaction`、`brand-loyalty-chaudhuri-holbrook-4`）。
+- `workplace-ostracism` の `typicalOutcomes` に `job-satisfaction` を追加。`job-satisfaction` の `typicalAntecedents` に `workplace-ostracism` を追加。`customer-satisfaction` の `typicalOutcomes` に `brand-loyalty` を追加。`brand-loyalty` の `typicalAntecedents` は既に `customer-satisfaction` を含んでいたため重複追加なし。
+- 日本語の未確認は159から160（追加した EWCS-20 が `unconfirmed`）。検証済み29・関連版14・使用例18は不変。登録版そのものが3・4項目は32のまま。使用研究側の3・4項目は29のまま（追加は24項目。PCQ-24 には既に24項目の旗艦がある）。
+- `verify-question-match.mjs` の向き付きカバレッジは **85→86**（何か178→179・なし3は不変。総概念181→182）。
+- HOLD：v0.160.0 の Shen & Shen 2025（DOI `10.3389/fpsyg.2025.1681910`）は継続。確認は [2026-12-24ログ](dev/logs/2026-12-24-ewcs-pcq-relations.md)。
 
 ## v0.161.0 の追加（NSPS-44、ALQ-16 使用研究、関係2件）
 
