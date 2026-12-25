@@ -1,8 +1,21 @@
 # Current state
 
-最終更新: 2026-12-24
+最終更新: 2026-12-25
 
 アプリと開発ツールのソースコードに [MIT License](../LICENSE) を適用した。尺度データと転載項目については [README のライセンス欄](../README.md#ライセンス) を参照。
+
+## v0.163.0 の追加（CWVS-33、IWB-6 使用研究、関係2件）
+
+- 183概念・237尺度・287使用研究・119選択ガイド・65関係。概念は182から183。尺度は236から237。使用研究は286から287。選択ガイドは118から119（新概念に選択ガイド1件）。関係は63から65（+2）。`meta.version` は `0.163.0`。`meta.updated` は 2026-12-25。`meta.scope` は `183概念・237尺度`。開発論文は使用研究に入れない。機能用とデータ用で版を分けない。`app.js`、`items.js`、`index.html`、CSS、`relations.js`、`relation-model.js`、`question-match.js`、`verify-*.mjs` は変えていない。項目本文は載せていない（14尺度・160項目のまま）。
+- 概念 `work-values`（仕事価値観）と尺度 `schneider-cwvs-33`（CWVS-33）を追加した。分野は「組織行動・人的資源」。定義は個人にとって仕事や職場生活において重要とみなされる目標・望ましい状態の認知的表象。Schwartz の価値の円環構造に基づく11領域。`relatedConcepts` は存在する `meaningful-work`、`person-organization-fit`、`job-satisfaction`、`work-engagement`、`organizational-commitment`。相手側への逆リンクは足していない。関係レコードは新概念には追加していない。
+- CWVS-33 は Schneider、Striebing、Hochfeld、Lorenz（2024）。Frontiers in Psychology, 15, 1296282。DOI `10.3389/fpsyg.2024.1296282`。`sourceUrl` は DOI のみ（フルテキスト PMC11026680）。Crossref で著者4名・題名・15巻・1296282・issued 2024-04-05・license CC BY 4.0 が一致。原典略称は CWVS。表示略称は CWVS-33。33項目・11次元（各3項目）。7件法（1＝completely unimportant～7＝very important）。ドイツの週20時間以上就労者（18〜69歳）オンラインパネル最終標本 N=1,048（要旨表記は N=1,049、Table 2/3・§3.1 は N=1,048）。ドイツ語版として開発（Table 5 に独語・英語対訳）。次元別 α=.61〜.92、ω=.61〜.93。全体 α は原典に非記載のため未登録。訓練／検証 CFA とバイファクター・MDS の適合度を Table 6 から記録。`usagePermission` は `unknown`（論文は CC BY 4.0 だが尺度の商用利用・転載許諾の個別記載なし）。`itemPublicationStatus` は `source-open`。項目本文は転載しない。`items` は空。`usageStudies` は空。`japaneseVersionStatus` は `unconfirmed`。`verifiedAt` は 2026-12-25。
+- IWB-6（`scott-bruce-iwb-6`）の使用研究は1件から2件。旗艦の6項目・上司評定・5件法・日本語 unconfirmed・`usagePermission`（unknown）は変えていない。尺度の `verifiedAt` は 2026-12-25。
+- Liu & Tong（2022）。Frontiers in Psychology, 13, 814154。DOI `10.3389/fpsyg.2022.814154`。`url` は DOI、`fullTextUrl` は PMC9252464。Crossref issued 2022-06-20・CC BY 4.0。中国の複数組織従業員・2時点一致有効 N=244。Scott & Bruce（1994）6項目を Brislin（1986）で中国語訳・自己評定・7件法（原版の上司評定・5件法から評定者・件法が異なる点を明記）。EFA 説明分散 79.06%、α=0.95。開発者は著者に含まれない。検証研究ではない。
+- 関係2件（`kind: "association"`・`level: "concept"`）：(1) `thriving-at-work` → `burnout`（Kleine ら 2019。DOI `10.1002/job.2375`。全体 K=73、N=21,739、r_c=−.53。バーンアウト単独の k・N は公開要旨に非記載のため未登録。scaleIds は `porath-thriving-10`、`maslach-burnout-inventory-general-survey`）。(2) `brand-love` → `brand-loyalty`（Khamitov ら 2019。DOI `10.1093/jcr/ucz006`。255文献・290研究・588弾力性、n=348,541、ブランド関係全体の弾力性 .439。brand love 単独の弾力性・k・N は公開要旨に非記載のため未登録。scaleIds は `brand-love-carroll-ahuvia-10`、`brand-loyalty-chaudhuri-holbrook-4`）。
+- `thriving-at-work` の `typicalOutcomes` に `burnout` を追加。`burnout` の `typicalAntecedents` に `thriving-at-work` を追加。`brand-loyalty` の `typicalAntecedents` に `brand-love` を追加（`brand-love` の `typicalOutcomes` には既に `brand-loyalty` があるため重複追加なし）。
+- 日本語の未確認は160から161（追加した CWVS-33 が `unconfirmed`）。検証済み29・関連版14・使用例18は不変。登録版そのものが3・4項目は32のまま。使用研究側の3・4項目は29のまま（追加は6項目。IWB-6 には既に6項目の旗艦がある）。
+- `verify-question-match.mjs` の向き付きカバレッジは **86→86**（何か179→180・なし3は不変。総概念182→183）。新概念 `work-values` は typical リンクなしのため向き付きは増えない。thriving／brand-love 側は既に向き付き候補があった。
+- HOLD：v0.160.0 の Shen & Shen 2025（DOI `10.3389/fpsyg.2025.1681910`）は継続。確認は [2026-12-25ログ](dev/logs/2026-12-25-cwvs-iwb-relations.md)。
 
 ## v0.162.0 の追加（EWCS-20、PCQ-24 使用研究、関係2件）
 
