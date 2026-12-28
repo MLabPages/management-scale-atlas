@@ -1,8 +1,21 @@
 # Current state
 
-最終更新: 2026-12-25
+最終更新: 2026-12-28
 
 アプリと開発ツールのソースコードに [MIT License](../LICENSE) を適用した。尺度データと転載項目については [README のライセンス欄](../README.md#ライセンス) を参照。
+
+## v0.164.0 の追加（UPFAS-37、GREEN 使用研究、関係2件）
+
+- 184概念・238尺度・288使用研究・120選択ガイド・67関係。概念は183から184。尺度は237から238。使用研究は287から288。選択ガイドは119から120（新概念に選択ガイド1件）。関係は65から67（+2）。`meta.version` は `0.164.0`。`meta.updated` は 2026-12-28。`meta.scope` は `184概念・238尺度`。開発論文は使用研究に入れない。機能用とデータ用で版を分けない。`app.js`、`items.js`、`index.html`、CSS、`relations.js`、`relation-model.js`、`question-match.js`、`verify-*.mjs` は変えていない。項目本文は載せていない（14尺度・160項目のまま）。
+- 概念 `ultra-processed-food-acceptance`（超加工食品の受容）と尺度 `calvo-porral-upfas-37`（UPFAS-37）を追加した。分野は「消費者意思決定」。定義は超加工食品（UPF）を品質・時間節約・低価格・手間の少なさ・利便・快楽・マーケティング影響の側面から受け入れ、満足し購買しようとする消費者の多次元的な受容。一般的な購買意向や顧客満足の単独尺度とは合算しない。`relatedConcepts` は存在する `purchase-intention`、`customer-satisfaction`、`perceived-value`、`shopping-value`、`hedonic-utilitarian-attitude`。相手側への逆リンクは足していない。関係レコードは新概念には追加していない。
+- UPFAS-37 は Calvo-Porral、Rivaroli、Orosa-González（2024）。Foods, 13(10), 1481。DOI `10.3390/foods13101481`。`sourceUrl` は DOI のみ。Crossref で著者3名・題名・13巻10号・1481・issued 2024-05-10・license CC BY 4.0 が一致。原典に正式略称なし。表示略称は UPFAS-37（アトラス便宜）。37項目・9次元（Quality 3・Saves time 5・Low price 5・Effortless preparation 6・Convenience 3・Hedonism 7・Marketing strategies 2・Purchase intention 3・Satisfaction 3）。7件法（1＝strongly disagree～7＝strongly agree）。スペインのオンライン消費者 N=478。EFA 累積説明分散 71.32%（KMO=.974）。Table 4 次元別 α=.916／.921／.925／.927／.763／.921／.828／.930／.913。CFA：χ²/df=2.208、RMSEA=.050、CFI=.955、TLI=.950。全体 α は原典に非記載のため未登録。本文の EFA 後42項目表記と最終37、EFA 表 Ment4 の扱いは寄せない。`usagePermission` は `unknown`。`itemPublicationStatus` は `source-open`。項目本文は転載しない。`items` は空。`usageStudies` は空。`japaneseVersionStatus` は `unconfirmed`。`verifiedAt` は 2026-12-28。
+- GREEN（`haws-green-6`）の使用研究は1件から2件。旗艦の6項目・日本語 unconfirmed・`usagePermission`（unknown）は変えていない。尺度の `verifiedAt` は 2026-12-28。
+- Zamzow & Basso（2022）。Frontiers in Sustainable Food Systems, 6, 997590。DOI `10.3389/fsufs.2022.997590`。`url` は DOI、`fullTextUrl` は Frontiers 全文。Crossref issued 2022-09-28・CC BY 4.0。英国 Prolific 最終 N=267。Haws ら（2014）の GREEN 6項目をフル使用・平均合成・7件法。この標本の α=.91。乳製品の環境情報実験の調整変数。開発者は著者に含まれない。検証研究ではない。
+- 関係2件（`kind: "association"`・`level: "concept"`）：(1) `servant-leadership` → `job-satisfaction`（Fuller ら 2022。DOI `10.3389/fpsyg.2022.872568`。Table 3：k=38、N=11,655、r̄=.47、ρ=.52。scaleIds は `liden-sl-28`、`job-satisfaction-survey`）。(2) `brand-trust` → `purchase-intention`（Khamitov ら 2024。DOI `10.1093/jcr/ucad065`。Table 5 フルモデル：購買意向 k=249、b=.377。scaleIds は `brand-trust-chaudhuri-holbrook-4`、`purchase-intention-spears-singh-5`。消費者信頼全般の概念水準である旨を caveat に記載）。
+- `servant-leadership` の `typicalOutcomes` に `job-satisfaction` を追加。`job-satisfaction` の `typicalAntecedents` に `servant-leadership` を追加。`brand-trust` の `typicalOutcomes` に `purchase-intention` を追加。`purchase-intention` の `typicalAntecedents` に `brand-trust` を追加。
+- 日本語の未確認は161から162（追加した UPFAS-37 が `unconfirmed`）。検証済み29・関連版14・使用例18は不変。登録版そのものが3・4項目は32のまま。使用研究側の3・4項目は29のまま（追加は6項目。GREEN には既に6項目の旗艦がある）。
+- `verify-question-match.mjs` の向き付きカバレッジは **86→86**（何か180→181・なし3は不変。総概念183→184）。新概念は typical リンクなしのため向き付きは増えない。SL／brand-trust 側は既に向き付き候補があった。
+- HOLD：CDR 消費者視点尺度（Fazli 2025、DOI `10.1007/s44265-025-00067-4`）は Springer 全文表が取得できず次元別項目数が閉じないため見送り。Shen & Shen 2025（DOI `10.3389/fpsyg.2025.1681910`）は継続。確認は [2026-12-28ログ](dev/logs/2026-12-28-upfas-green-relations.md)。
 
 ## v0.163.0 の追加（CWVS-33、IWB-6 使用研究、関係2件）
 
