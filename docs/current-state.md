@@ -1,8 +1,21 @@
 # Current state
 
-最終更新: 2026-12-28
+最終更新: 2026-12-30
 
 アプリと開発ツールのソースコードに [MIT License](../LICENSE) を適用した。尺度データと転載項目については [README のライセンス欄](../README.md#ライセンス) を参照。
+
+## v0.165.0 の追加（QWL-48、RCBS 使用研究、関係2件）
+
+- 185概念・239尺度・289使用研究・121選択ガイド・69関係。概念は184から185。尺度は238から239。使用研究は288から289。選択ガイドは120から121（新概念に選択ガイド1件）。関係は67から69（+2）。`meta.version` は `0.165.0`。`meta.updated` は 2026-12-30。`meta.scope` は `185概念・239尺度`。開発論文は使用研究に入れない。機能用とデータ用で版を分けない。`app.js`、`items.js`、`index.html`、CSS、`relations.js`、`relation-model.js`、`question-match.js`、`verify-*.mjs` は変えていない。項目本文は載せていない（14尺度・160項目のまま）。
+- 概念 `quality-of-working-life`（労働生活の質）と尺度 `jenaro-qwl-48`（QWL-48）を追加した。分野は「組織行動・人的資源」。定義は客観的な労働条件と主観的評価、組織・社会的文脈の相互作用から生じる仕事に関する生活の質の多次元的評価。職務満足やワーク・エンゲイジメントの単独尺度とは合算しない。`relatedConcepts` は存在する `job-satisfaction`、`work-engagement`、`perceived-organizational-support`、`organizational-justice`、`burnout`。相手側への逆リンクは足していない。関係レコードは新概念には追加していない。
+- QWL-48 は Jenaro、Flores Robaina、Clavero、Rodríguez（2026）。Frontiers in Psychology, 17, 1810409。DOI `10.3389/fpsyg.2026.1810409`。`sourceUrl` は DOI のみ。Crossref で著者4名・題名・17巻・1810409・issued 2026-04-13・license CC BY 4.0 が一致。原典に正式略称 QWL-48 の印刷なし。表示略称は QWL-48（アトラス便宜）。48項目・6次元（組織支援・自律・参加19・労働条件と職務適合5・内発的コミットメントの動機・経験5・専門的発達とキャリア展望5・社会的風土と対人支援6・組織的公正・公平・一貫性8）＋高次 QWL 因子。6件法（両端アンカーの数値付き文言は原典本文に非記載）。スペインの非営利社会サービス組織 N=407。Table 1 次元別 ordinal α=.97／.82／.89／.89／.89／.91、全体 ordinal α=.98。階層 CFA：CFI=.90、TLI=.90、RMSEA=.096、SRMR=.078。全体のクロンバック α は原典に非記載のため未登録。EFA と CFA は同一標本。`usagePermission` は `unknown`。`itemPublicationStatus` は `source-open`。項目本文は転載しない。`items` は空。`usageStudies` は空。`japaneseVersionStatus` は `unconfirmed`。`verifiedAt` は 2026-12-30。
+- RCBS（`ridgway-rcbs-6`）の使用研究は1件から2件。旗艦の6項目・日本語 unconfirmed・`usagePermission`（unknown）は変えていない。尺度の `verifiedAt` は 2026-12-30。
+- Huțul、Antoniac、Karner-Huțuleac、Huțul、Burlacu（2025）。Psychological Studies, 70, 471–481。DOI `10.1007/s12646-025-00859-w`。`url` は DOI、`fullTextUrl` は Springer 全文。Crossref issued 2025-09・CC BY 4.0。ルーマニア女性 N=230。Ridgway ら（2008）の6項目をフル使用（論文表記 CBS）。逆翻訳でルーマニア語。6項目すべてを同意度7件法（1＝strongly disagree～7＝strongly agree）として実施（旗艦が二次で報告する同意・頻度混在とは異なる点を明記）。この標本の α=.83。開発者は著者に含まれない。検証研究ではない。
+- 関係2件（`kind: "association"`・`level: "concept"`）：(1) `empowering-leadership` → `work-engagement`（Decuypere & Schaufeli 2021。DOI `10.3390/ijerph18168592`。Table 2：k=8、N=1,568、r=.38、r_c=.42、ρ=.46。scaleIds は `ahearne-leb-10`）。(2) `perceived-csr` → `brand-loyalty`（Chi & Phan 2025。DOI `10.3390/su17104304`。H4：k=21、N=8,984、r=.398。scaleIds は `turker-perceived-csr-17`、`brand-loyalty-chaudhuri-holbrook-4`。結果変数は顧客ロイヤルティ全般である旨を caveat に記載）。
+- `empowering-leadership` の `typicalOutcomes` に `work-engagement` を追加。`work-engagement` の `typicalAntecedents` に `empowering-leadership` を追加。`perceived-csr` の `typicalOutcomes` に `brand-loyalty` を追加。`brand-loyalty` の `typicalAntecedents` に `perceived-csr` を追加。
+- 日本語の未確認は162から163（追加した QWL-48 が `unconfirmed`）。検証済み29・関連版14・使用例18は不変。登録版そのものが3・4項目は32のまま。使用研究側の3・4項目は29のまま（追加は6項目。RCBS には既に6項目の旗艦がある）。
+- `verify-question-match.mjs` の向き付きカバレッジは **86→88**（何か181→182・なし3は不変。総概念184→185）。新概念は typical リンクなしのため向き付きは増えない。empowering／CSR 側の typical 追記で向き付きが+2。
+- HOLD：Organizational Healing Scale（Karsantık & Çayak 2025、DOI `10.3389/fpsyg.2024.1491182`）は原典本文に回答形式（件法・アンカー）の記載がなく見送り。Fazli 2025 CDR・Shen & Shen 2025 は継続。確認は [2026-12-30ログ](dev/logs/2026-12-30-qwl-rcbs-relations.md)。
 
 ## v0.164.0 の追加（UPFAS-37、GREEN 使用研究、関係2件）
 
