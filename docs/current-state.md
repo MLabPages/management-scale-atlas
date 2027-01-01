@@ -1,8 +1,21 @@
 # Current state
 
-最終更新: 2026-12-30
+最終更新: 2027-01-01
 
 アプリと開発ツールのソースコードに [MIT License](../LICENSE) を適用した。尺度データと転載項目については [README のライセンス欄](../README.md#ライセンス) を参照。
+
+## v0.166.0 の追加（ABP-8、FoMO 使用研究、関係2件）
+
+- 186概念・240尺度・290使用研究・122選択ガイド・71関係。概念は185から186。尺度は239から240。使用研究は289から290。選択ガイドは121から122（新概念に選択ガイド1件）。関係は69から71（+2）。`meta.version` は `0.166.0`。`meta.updated` は 2027-01-01。`meta.scope` は `186概念・240尺度`。開発論文は使用研究に入れない。機能用とデータ用で版を分けない。`app.js`、`items.js`、`index.html`、CSS、`relations.js`、`relation-model.js`、`question-match.js`、`verify-*.mjs` は変えていない。項目本文は載せていない（14尺度・160項目のまま）。
+- 概念 `activist-brand-perception`（アクティビスト・ブランド知覚）と尺度 `saracevic-abp-8`（ABP-8）を追加した。分野は「広告・ブランド評価」。定義はブランド（またはブランドに結びつく個人）が分断的な社会・政治問題について公に立場を取る行為に対する、消費者側の多次元的な知覚（真正性・誠実さと公的コミットメント）。知覚CSRや広告態度そのものとは合算しない。`relatedConcepts` は存在する `perceived-csr`、`brand-attitude`、`brand-trust`、`advertising-skepticism`。相手側への逆リンクは足していない。関係レコードは新概念には追加していない。
+- ABP-8 は Saracevic & Schlegelmilch（2024）。Journal of Business Research, 180, 114732。DOI `10.1016/j.jbusres.2024.114732`。`sourceUrl` は DOI のみ。Crossref で著者2名・題名・180巻・114732・issued 2024-07・license CC BY 4.0 が一致。原典略称は ABP。表示略称は ABP-8（アトラス便宜・項目数付記）。8項目・2次元（Authenticity of brand activism 5・Public commitment to brand activism 3）。7件法（1＝strongly disagree～7＝strongly agree）。最終CFA・信頼性は Studies 5–6 の Prolific 英語ネイティブ成人 N=387。次元別 α=.890／.863、CR=.936／.928、AVE=.748／.810。2因子 CFA：χ²/df=1.468、RMSEA=.049、CFI=.990、GFI=.975、SRMR=.041。記述統計節の「purified seven ABP items」表記は要旨・CFA の8項目と寄せない。`usagePermission` は `unknown`。`itemPublicationStatus` は `source-open`。項目本文は転載しない。`items` は空。`usageStudies` は空。`japaneseVersionStatus` は `unconfirmed`。`verifiedAt` は 2027-01-01。
+- FoMO（`przybylski-fomo-10`）の使用研究は1件から2件。旗艦の10項目・5件法・日本語 unconfirmed・`usagePermission` は変えていない。尺度の `verifiedAt` は 2027-01-01。
+- Yang、Liu、Gao、Wang、Liu（2024）。Behavioral Sciences, 14(8), 683。DOI `10.3390/bs14080683`。`url` は DOI、`fullTextUrl` は MDPI 全文。Crossref issued 2024-08-06・CC BY 4.0。中国の大学生 有効 N=806。Przybylski ら（2013）の10項目をフル使用。5件法（1＝not at all true of me～5＝extremely true of me）。この標本の α=.87。自尊感情→FoMO→PMPU の媒介研究。開発者は著者に含まれない。検証研究ではない。
+- 関係2件（`kind: "association"`・`level: "concept"`）：(1) `job-insecurity` → `job-satisfaction`（Sverke, Hellgren, & Näswall 2002。DOI `10.1037/1076-8998.7.3.242`。要旨で職務満足を含む帰結への負の関連を確認。ペアの k・N・ρ/r は原表未確認のため未登録。scaleIds は `vander-elst-jis-4`、`job-satisfaction-survey`）。(2) `attitude-toward-the-ad` → `brand-attitude`（Brown & Stayman 1992。DOI `10.1086/209284`。要旨で広告態度とブランド態度の関連および二重媒介モデルを確認。ペアの k・N・ρ/r は原表未確認のため未登録。scaleIds は `mackenzie-lutz-aad-3`、`brand-attitude-spears-singh-5`）。
+- `job-insecurity` の `typicalOutcomes` に `job-satisfaction` を追加。`job-satisfaction` の `typicalAntecedents` に `job-insecurity` を追加。`brand-attitude` の `typicalAntecedents` に `attitude-toward-the-ad` を追加（`attitude-toward-the-ad` の `typicalOutcomes` には既に `brand-attitude` があるため重複追加なし）。`vander-elst-jis-4` と `mackenzie-lutz-aad-3` に meta-analysis の `applicationEvidence` を追加。
+- 日本語の未確認は163から164（追加した ABP-8 が `unconfirmed`）。検証済み29・関連版14・使用例18は不変。登録版そのものが3・4項目は32のまま。使用研究側の3・4項目は29のまま（追加は10項目。FoMO には既に10項目の旗艦がある）。
+- `verify-question-match.mjs` の向き付きカバレッジは **88→88**（何か182→183・なし3は不変。総概念185→186）。新概念は typical リンクなしのため向き付きは増えない。JIS／Aad 側は既に向き付き候補があった。
+- HOLD：食品産業のブランド・パーソナリティ尺度（Frontiers in Communication、DOI `10.3389/fcomm.2025.1600664`）は回答形式（件法・アンカー）が本文で閉じず見送り。継続 HOLD：静かな解雇 QF（Anand ほか 2023）、Fazli 2025 CDR、Organizational Healing Scale（DOI `10.3389/fpsyg.2024.1491182`）、Shen & Shen 2025、Zeng ほか 2025、CETSCALE 5項目短縮（Shava 2024）。確認は [2027-01-01ログ](dev/logs/2027-01-01-abp-fomo-relations.md)。
 
 ## v0.165.0 の追加（QWL-48、RCBS 使用研究、関係2件）
 
